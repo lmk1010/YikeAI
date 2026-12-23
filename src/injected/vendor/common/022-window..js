@@ -1,0 +1,7 @@
+/*
+ * vendor: 来自智客AI v3.0.75 的注入脚本（逆向提取，仅内部研究用）
+ * 原始片段: 022-window..js (1192 字符)
+ * 分组: common
+ * 由 scripts/vendorize.js 自动导入，请勿手工修改。
+ */
+(function(){try{var foot=document.querySelector('div.chat-foot-tool');if(!foot)return 'ERR:no-foot';var arr=Array.prototype.slice.call(foot.querySelectorAll('span.tool-icon[clstag]'));var want=@IDX;if(arr.length<=want)return 'ERR:no-tool:'+arr.length;var tool=arr[want];if(!tool)return 'ERR:no-such-tool';var proto=HTMLInputElement.prototype;if(!window.__jdOrigInputClick){window.__jdOrigInputClick=proto.click;}proto.click=function(){try{if(this&&this.classList&&this.classList.contains('FORM_INPUT')){window.__jdBlockedClick=(window.__jdBlockedClick||0)+1;return;}}catch(e){}return window.__jdOrigInputClick.apply(this,arguments);};window.__jdRestoreClick=function(){try{HTMLInputElement.prototype.click=window.__jdOrigInputClick;}catch(e){}return '1';};clearTimeout(window.__jdRestoreTimer);window.__jdRestoreTimer=setTimeout(window.__jdRestoreClick,8000);var seq=['pointerdown','mousedown','pointerup','mouseup','click'];for(var i=0;i<seq.length;i++){try{tool.dispatchEvent(new MouseEvent(seq[i],{bubbles:true,cancelable:true,view:window}));}catch(e){}}return 'OK:clicked:'+arr.length+':'+want+':'+(tool.getAttribute('clstag')||'');}catch(e){return 'ERR:'+(e&&e.message?e.message:e);}})()

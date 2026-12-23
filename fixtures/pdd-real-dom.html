@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>拼多多客服页（按 vendor 真实选择器构造）</title>
+<style>
+  body{font:13px/1.6 -apple-system,"PingFang SC",sans-serif;margin:0;display:flex;height:100vh;background:#f5f6f8}
+  .left-panel{width:260px;background:#fff;border-right:1px solid #e6e8eb;overflow:auto}
+  .panel-tab-header{padding:8px 12px;color:#888;font-size:12px;border-bottom:1px solid #eee;display:flex;gap:6px;align-items:center}
+  .i.status{width:7px;height:7px;border-radius:50%;background:#28c76f;display:inline-block}
+  .chat-item-box{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid #f2f3f5;cursor:pointer}
+  .chat-item-box:hover{background:#f7f8fa}
+  .chat-item-box.active{background:#eef4ff}
+  .user-name{font-weight:600;flex:1}
+  .content{color:#8a8f99;font-size:12px}
+  .unread{background:#ff4d4f;color:#fff;border-radius:9px;padding:0 5px;font-size:11px}
+  .right{flex:1;display:flex;flex-direction:column}
+  .message-item{max-width:70%;margin:8px 14px;padding:8px 11px;background:#fff;border:1px solid #e6e8eb;border-radius:10px}
+  .message-item[data-role="seller"]{margin-left:auto;background:#d9e7ff}
+  .composer{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #e6e8eb}
+  textarea{flex:1;height:54px;border:1px solid #dcdfe6;border-radius:8px;padding:8px;font:inherit}
+  .send-btn{padding:0 18px;border:0;border-radius:8px;background:#ff5000;color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+  <div class="left-panel">
+    <div class="header panel-tab-header"><i class="status"></i> 在线</div>
+
+    <div class="chat-item-box transition active" data-uid="1001" data-user-id="u1001">
+      <div class="user-name">小鹿要装修</div>
+      <div class="content">这个沙发能送货上门吗</div>
+      <span class="unread">2</span>
+    </div>
+    <div class="chat-item-box transition" data-uid="1002" data-user-id="u1002">
+      <div class="user-name">阿May</div>
+      <div class="content">昨天拍的什么时候发货</div>
+      <span class="unread">1</span>
+    </div>
+    <div class="chat-item-box transition" data-uid="1003" data-user-id="u1003">
+      <div class="user-name">老王</div>
+      <div class="content">谢谢，收到了</div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="messages" data-chat-id="1001" style="flex:1;overflow:auto">
+      <div class="message-item" data-role="buyer">你好，这个沙发能送货上门吗？</div>
+      <div class="message-item" data-role="seller">亲，可以送货上门的，您家在几楼有无电梯呢？</div>
+      <div class="message-item" data-role="buyer">六楼，有电梯</div>
+    </div>
+    <div class="composer">
+      <textarea placeholder="输入回复…"></textarea>
+      <button class="send-btn" id="send">发送</button>
+    </div>
+  </div>
+
+<script>
+  const ta = document.querySelector('textarea');
+  const list = document.querySelector('.messages');
+  document.getElementById('send').addEventListener('click', () => {
+    const text = ta.value.trim(); if (!text) return;
+    const n = document.createElement('div');
+    n.className = 'message-item'; n.setAttribute('data-role', 'seller'); n.dataset.serverId='fixture-sent-'+(list.children.length+1); n.textContent = text;
+    list.appendChild(n); ta.value = '';
+  });
+  document.querySelectorAll('.chat-item-box').forEach((el) => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.chat-item-box').forEach((x) => x.classList.remove('active'));
+      el.classList.add('active');
+      const u = el.querySelector('.unread'); if (u) u.remove();
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/*
+ * vendor: 来自智客AI v3.0.75 的注入脚本（逆向提取，仅内部研究用）
+ * 原始片段: 139-window..js (1335 字符)
+ * 分组: common
+ * 由 scripts/vendorize.js 自动导入，请勿手工修改。
+ */
+(function(d){var e=document.getElementById('zk-download-progress');if(e)e.remove();var p=Math.max(0,Math.min(100,Number(d.percent)||0));var f=function(v){if(!v)return'0 B';var u=['B','KB','MB','GB','TB'],i=Math.min(Math.floor(Math.log(v)/Math.log(1024)),u.length-1);return(v/Math.pow(1024,i)).toFixed(i?1:0)+' '+u[i];};var n=d.name||'下载文件';var c=n+'  '+p+'%';if(d.total>0)c+='  '+f(d.current)+' / '+f(d.total);if(d.state===0){var o={id:'zk-download-progress-toast',content:c,duration:3,stack:true},now=Date.now(),isNew=window.__zkDownloadActiveName!==n;if(isNew&&window.__zkDownloadToastId){try{Toast.close(window.__zkDownloadToastId);}catch(x){}window.__zkDownloadToastId=null;}if(!window.__zkDownloadToastId||isNew){window.__zkDownloadActiveName=n;window.__zkDownloadToastUpdatedAt=now;window.__zkDownloadToastId=Toast.warning(o);return;}if(now-(window.__zkDownloadToastUpdatedAt||0)<1500)return;window.__zkDownloadToastUpdatedAt=now;window.__zkDownloadToastId=Toast.warning(o);}else{if(window.__zkDownloadToastId){try{Toast.close(window.__zkDownloadToastId);}catch(x){}window.__zkDownloadToastId=null;}window.__zkDownloadActiveName=null;window.__zkDownloadToastUpdatedAt=0;if(d.state===1){Toast.success({content:(d.name||'文件')+' 下载完成',duration:2});}else if(d.state===2){Toast.error({content:(d.name||'文件')+' 下载失败',duration:3});}}})(

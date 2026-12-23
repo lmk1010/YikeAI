@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!package.json
+!package-lock.json
+!store.js
+!mysql-store.js
+!configured-store.js
+!server.js
+!admin.js

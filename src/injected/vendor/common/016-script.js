@@ -1,0 +1,7 @@
+/*
+ * vendor: 来自智客AI v3.0.75 的注入脚本（逆向提取，仅内部研究用）
+ * 原始片段: 016-script.js (1264 字符)
+ * 分组: common
+ * 由 scripts/vendorize.js 自动导入，请勿手工修改。
+ */
+(function(){var name='@标题';function txt(e){return (e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();}function c(e){if(!e)return false;try{e.scrollIntoView({block:'center'});}catch(x){}try{e.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,cancelable:true,view:window}));e.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,cancelable:true,view:window}));e.click();}catch(x){}return true;}var rows=Array.prototype.slice.call(document.querySelectorAll('div.alluser-item'));var hit=null;for(var i=0;i<rows.length;i++){var ns=rows[i].querySelector('span.alluser-item-name');if(ns&&((ns.getAttribute('title')||'')==name||txt(ns).indexOf(name)>=0)){hit=rows[i];break;}}if(!hit){for(var j=0;j<rows.length;j++){if(txt(rows[j]).indexOf(name)>=0){hit=rows[j];break;}}}if(!hit){var cand=Array.prototype.slice.call(document.querySelectorAll('span[title],[title]'));for(var k=0;k<cand.length;k++){var e2=cand[k];if((e2.getAttribute('title')||'')==name||txt(e2).indexOf(name)>=0){hit=e2.closest('div.alluser-item')||e2;break;}}}if(!hit)return '0';try{Array.prototype.forEach.call(document.querySelectorAll('div.alluser-item[data-zk-hit]'),function(e){e.removeAttribute('data-zk-hit');});hit.setAttribute('data-zk-hit','1');}catch(x){}return c(hit)?'1':'0';})()

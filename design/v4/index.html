@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>易客 AI · 设计稿 v4</title>
+<base href="../shared/">
+<link rel="stylesheet" href="../v4/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="o-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></symbol>
+  <symbol id="o-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="o-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="o-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="o-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+  <symbol id="o-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8m0-4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16m0 4v-4h-4"/></symbol>
+  <symbol id="o-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+  <symbol id="o-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="o-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
+  <symbol id="o-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="o-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-2.5z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="o-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="o-emoji" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5s1.2 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01"/></symbol>
+  <symbol id="o-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 16-5-5-8 8.5"/></symbol>
+</svg>
+
+<template id="tpl-tb">
+  <div class="lights"><i></i><i></i><i></i></div>
+  <div class="find"><svg class="i s"><use href="#o-search"/></svg>搜买家、订单号、店铺<kbd>⌘K</kbd></div>
+  <div class="r"><span class="duty"><i></i>小易当班中</span><button class="ib"><svg class="i"><use href="#o-bell"/></svg><span class="dot"></span></button></div>
+</template>
+<template id="tpl-rail">
+  <div class="t" data-k="duty"><img src="assets/ic-bot.webp" alt="">值守<b>4</b></div>
+  <div class="t" data-k="shop"><img src="assets/ic-store.webp" alt="">店铺</div>
+  <div class="t" data-k="learn"><img src="assets/ic-book.webp" alt="">知识</div>
+  <div class="t" data-k="log"><img src="assets/ic-chat.webp" alt="">记录</div>
+  <div class="sp"></div>
+  <div class="t" data-k="set"><img src="assets/ic-gear.webp" alt="">设置</div>
+  <div class="me"><img src="assets/a2.webp" alt=""></div>
+</template>
+
+<div class="page-title"><b>易客 AI · 设计稿 v4</b><span>值守优先：小易当班，你只处理它交上来的几件事</span></div>
+
+<!-- ① 值守 -->
+<div class="lbl">① 值守（打开易客看到的第一屏）<i>左边是「需要你」，只放小易拿不准或动钱的事；右边是小易当班的状态。官方页面不在这里</i></div>
+<div class="win" data-rail="duty">
+  <div class="tb"></div><div class="rail"></div>
+  <div class="home">
+    <div class="sheet">
+      <div class="q-h"><h2>需要你</h2><span class="n">4</span>
+        <div class="r"><span><kbd class="k">J</kbd> <kbd class="k">K</kbd> 上下</span><span><kbd class="k">⏎</kbd> 发送</span><span><kbd class="k">E</kbd> 改一下</span></div></div>
+
+      <div class="it open">
+        <div class="av"><img src="assets/a3.webp" alt=""><img class="pf" src="assets/pdd.png" alt=""></div>
+        <div><div class="l1"><b>李先生</b><span class="shop">示例车衣旗舰店</span><span class="why unsure">没把握</span></div></div>
+        <div class="tm late">等了 1 分 40 秒</div>
+        <div class="ex">
+          <div class="talk">
+            <p class="by">这款哑光车衣能贴 Model Y 2025 款吗？听说新款前杠改了</p>
+            <p class="yi"><img src="assets/yi-type.webp" alt="">已先回「亲稍等，我帮您确认下版型」，回复时效不受影响</p>
+          </div>
+          <div class="because"><img src="assets/ic-learn.webp" alt="">商品资料只写到 Model Y 2024 款，没写 2025 款前杠能不能贴</div>
+          <div class="draft">
+            <div class="who"><img src="assets/yi-think.webp" alt="">小易想这样回<button class="ib" title="换一版"><svg class="i s"><use href="#o-refresh"/></svg></button></div>
+            <p>能贴的亲～2025 款 Model Y 我们已经出了新版型，前杠单独一片。下单时备注「Model Y 2025」，就按新版型裁好发您。<span class="cur"></span></p>
+          </div>
+          <div class="acts">
+            <button class="btn pri">发送<kbd>⏎</kbd></button>
+            <button class="btn sec"><svg class="i s"><use href="#o-edit"/></svg>改一下</button>
+            <span class="ck on"><i></i>记住，以后同类问题直接回</span>
+            <span class="sp"></span>
+            <button class="btn txt mu">去拼多多自己回<svg class="i s"><use href="#o-ext"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="it">
+        <div class="av"><img src="assets/a1.webp" alt=""><img class="pf" src="assets/douyin.png" alt=""></div>
+        <div><div class="l1"><b>王女士</b><span class="shop">示例汽车用品店</span><span class="why money">退款 ¥189</span></div>
+          <p class="l2">膜贴完有气泡，我要退款　<span style="color:var(--faint)">· 小易已安抚，退款要你在抖店后台点</span></p></div>
+        <div class="tm">3 分钟前</div>
+      </div>
+      <div class="it">
+        <div class="av"><img src="assets/a6.webp" alt=""><img class="pf" src="assets/pdd.png" alt=""></div>
+        <div><div class="l1"><b>张师傅</b><span class="shop">示例车衣旗舰店</span><span class="why human">要找人</span></div>
+          <p class="l2">别发机器人了，叫个真人来　<span style="color:var(--faint)">· 小易已回「马上帮您叫店长」</span></p></div>
+        <div class="tm">5 分钟前</div>
+      </div>
+      <div class="it">
+        <div class="av"><img src="assets/a4.webp" alt=""><img class="pf" src="assets/douyin.png" alt=""></div>
+        <div><div class="l1"><b>陈女士</b><span class="shop">示例改色膜店</span><span class="why angry">说要差评</span></div>
+          <p class="l2">等了一周还没到，再不到就差评　<span style="color:var(--faint)">· 物流卡在杭州中转站 2 天</span></p></div>
+        <div class="tm">12 分钟前</div>
+      </div>
+
+      <div class="topics">
+        <div class="tp-h"><img src="assets/yi-ok.webp" alt=""><span>今天其余 <b>1,231</b> 位，小易已经回完了</span><button class="btn txt">看记录</button></div>
+        <div class="tp-g">
+          <div class="tp"><span>发货时间</span><i><b style="width:100%"></b></i><em>412</em></div>
+          <div class="tp"><span>施工店在哪</span><i><b style="width:20%"></b></i><em>83</em></div>
+          <div class="tp"><span>车型能不能贴</span><i><b style="width:70%"></b></i><em>288</em></div>
+          <div class="tp"><span>发票</span><i><b style="width:23%"></b></i><em>96</em></div>
+          <div class="tp"><span>质保和发黄</span><i><b style="width:40%"></b></i><em>164</em></div>
+          <div class="tp"><span>其他</span><i><b style="width:46%"></b></i><em>188</em></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div>
+        <div class="me-st"><img src="assets/yi-type.webp" alt=""><h3>小易在当班</h3><p>连续 9 小时 · 5 家店 · 12 人在聊</p><span class="sw on"></span></div>
+      </div>
+      <div>
+        <div class="nums"><div><b>1,284</b><span>今天接待</span></div><div><b>96<small>%</small></b><span>小易自己回完</span></div><div><b>6<small>秒</small></b><span>平均回复</span></div></div>
+        <div class="bars" id="bars"></div>
+        <div class="bars-x"><span>0 点</span><em>夜里 213 位，全是小易接的</em><span>现在</span></div>
+      </div>
+      <div>
+        <div class="sec-h"><b>店铺</b><span>5 家</span></div>
+        <div class="row"><img class="lg" src="assets/pdd.png" alt=""><span class="n">示例贴膜工具店</span><span class="m bad">掉线了</span><button class="btn wh sm">重新登录</button></div>
+        <div class="row"><img class="lg" src="assets/douyin.png" alt=""><span class="n">示例改色膜店</span><span class="m warn">官方显示小休</span><svg class="i"><use href="#o-right"/></svg></div>
+        <div class="row"><span class="stack"><img src="assets/pdd.png" alt=""><img src="assets/douyin.png" alt=""><img src="assets/douyin.png" alt=""></span><span class="n">其余 3 家正常</span><svg class="i"><use href="#o-right"/></svg></div>
+      </div>
+      <div>
+        <div class="sec-h"><b>小易还在做</b></div>
+        <div class="row"><img src="assets/ic-pay.webp" alt=""><span class="n">催付</span><span class="m">今天催 18 单，回款 ¥1,240</span><svg class="i"><use href="#o-right"/></svg></div>
+        <div class="row"><img src="assets/ic-return.webp" alt=""><span class="n">盯售后</span><span class="m">5 单仅退款在途</span><svg class="i"><use href="#o-right"/></svg></div>
+        <div class="row"><img src="assets/ic-learn.webp" alt=""><span class="n">新学会</span><span class="m warn">2 条等你确认</span><svg class="i"><use href="#o-right"/></svg></div>
+      </div>
+      <div>
+        <div class="sec-h"><b>刚刚</b><button class="btn txt sm">全部记录</button></div>
+        <div class="feed">
+          <div><time>14:41</time><span><b>王女士</b> 问发货 → 今天 16 点前发</span></div>
+          <div><time>14:40</time><span><b>赵先生</b> 待付款 ¥2,680 → 已催付</span></div>
+          <div><time>14:39</time><span><b>刘同学</b> 问发票 → 确认收货后在订单页申请</span></div>
+          <div><time>14:38</time><span><b>郑大爷</b> 发了图片 → 识别为大灯膜，发了施工视频</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ② 接管 -->
+<div class="lbl">② 你自己去回（少数情况）<i>点「去拼多多自己回」才会到官方页。顶上一条说清是你在接；右边小易仍给建议。示意页，待换真截图</i></div>
+<div class="win" data-rail="duty">
+  <div class="tb"></div><div class="rail"></div>
+  <div class="take">
+    <div class="take-main">
+      <div class="crumb">
+        <button class="btn txt mu"><svg class="i s"><use href="#o-left"/></svg>需要你</button>
+        <img class="lg" src="assets/pdd.png" alt=""><b>示例车衣旗舰店</b>
+        <span style="margin-left:14px;display:flex;align-items:center;gap:7px;color:#2D7A62;font-weight:600"><img src="assets/a3.webp" alt="" style="width:20px;height:20px;border-radius:50%">你在接李先生，小易先不回他</span>
+        <div class="r"><button class="btn wh sm">交还小易</button><button class="ib"><svg class="i"><use href="#o-refresh"/></svg></button><button class="ib"><svg class="i"><use href="#o-ext"/></svg></button></div>
+      </div>
+      <div class="web">
+        <div class="pg">
+          <div class="hd"><img src="assets/pdd.png" alt=""><b>商家客服</b><div class="t"><span class="on">待回复 (1)</span><span>已回复</span><span>全部</span></div><span class="u">示例-小美 · 接待中</span></div>
+          <div class="ls">
+            <div class="it2 on"><img src="assets/a3.webp" alt=""><b>李先生</b><time>14:39</time><p>听说新款前杠改了</p></div>
+            <div class="it2"><img src="assets/a6.webp" alt=""><b>张师傅</b><time>14:36</time><p>马上帮您叫店长</p></div>
+            <div class="it2"><img src="assets/a9.webp" alt=""><b>郑大爷</b><time>14:38</time><p>[视频] 大灯膜施工</p></div>
+            <div class="it2"><img src="assets/a7.webp" alt=""><b>赵女士</b><time>14:20</time><p>好的，星空灰下单了</p></div>
+            <div class="it2"><img src="assets/a5.webp" alt=""><b>刘同学</b><time>14:12</time><p>谢谢</p></div>
+          </div>
+          <div class="cv">
+            <div class="ch"><b>李先生</b><span>第 2 次购买</span><a>查看订单</a></div>
+            <div class="ms">
+              <div class="m"><img src="assets/a3.webp" alt=""><div class="gd"><img src="assets/p2.webp" alt=""><div>示例 哑光 TPU 车衣 全车 7.5mil<em>¥2,680</em></div></div></div>
+              <div class="m"><img src="assets/a3.webp" alt=""><div class="b">这款哑光车衣能贴 Model Y 2025 款吗？</div></div>
+              <div class="m"><img src="assets/a3.webp" alt=""><div class="b">听说新款前杠改了</div></div>
+              <div class="m s"><img src="assets/yike-mark.svg" alt=""><div class="b">亲稍等，我帮您确认下版型<small>小易 · 自动</small></div></div>
+            </div>
+            <div class="ip"><div class="tb"><svg class="i"><use href="#o-emoji"/></svg><svg class="i"><use href="#o-image"/></svg></div><div class="tx">输入回复内容…</div><span class="sb">发送</span></div>
+          </div>
+        </div>
+        <span class="mock-tag">示意 · 待换真截图</span>
+      </div>
+    </div>
+    <div class="aside">
+      <div class="buyer"><img src="assets/a3.webp" alt=""><div><b>李先生</b><span>老客 · 第 2 单 · 白色 Model Y</span></div></div>
+      <div>
+        <div class="sec-h"><b>订单</b><span>14:30 拍下</span></div>
+        <div class="ord"><img src="assets/p2.webp" alt=""><div><b>哑光 TPU 车衣 全车 7.5mil</b><span><em>¥2,680</em> · 待付款</span></div></div>
+        <p class="tip" style="margin-top:8px">没付的话，小易 15 分钟后去催</p>
+      </div>
+      <div class="facts"><div class="row"><img src="assets/ic-chat.webp" alt=""><span class="n">之前聊过</span><span class="m">2 次 · 上次问贴膜保养</span><svg class="i"><use href="#o-right"/></svg></div></div>
+      <div class="sug">
+        <div class="who"><img src="assets/yi-think.webp" alt="">小易建议</div>
+        <p>能贴的亲～2025 款 Model Y 我们已经出了新版型，前杠单独一片。下单时备注「Model Y 2025」，就按新版型裁好发您。</p>
+        <div class="acts"><button class="btn pri sm">填进输入框</button><button class="btn sec sm"><svg class="i s"><use href="#o-refresh"/></svg>换一版</button></div>
+      </div>
+      <p class="tip">你在这里回的话，小易会记下来，下次同样的问题它自己回。</p>
+      <div class="back"><img src="assets/yi-sleep.webp" alt=""><p>小易对李先生暂停中<br><span>你 5 分钟没回他，小易会接回来</span></p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ③ 加店 -->
+<div class="lbl">③ 加一家店<i>中间是拼多多官方登录页真截图。右边只告诉你三步之后小易就能上岗</i></div>
+<div class="win" data-rail="shop">
+  <div class="tb"></div><div class="rail"></div>
+  <div class="take">
+    <div class="take-main">
+      <div class="crumb">
+        <img class="lg" src="assets/pdd.png" alt=""><b>示例贴膜工具店</b><svg class="i s"><use href="#o-down"/></svg>
+        <span style="margin-left:8px">未登录</span>
+        <div class="r"><button class="ib"><svg class="i"><use href="#o-refresh"/></svg></button><button class="ib"><svg class="i"><use href="#o-more"/></svg></button></div>
+      </div>
+      <div class="web"><img class="shot" src="shots/pdd-1038.webp" alt="拼多多商家后台登录页"></div>
+    </div>
+    <div class="aside">
+      <div><h3 style="font-size:18px">让小易接这家店</h3><p class="tip" style="margin-top:4px">大约 5 分钟</p></div>
+      <div class="steps">
+        <div class="stp now"><span class="no">1</span><div><b>在左边登录拼多多</b><p>账号密码只交给拼多多，易客不经手。登录一次，这台电脑会记住。</p></div></div>
+        <div class="stp"><span class="no">2</span><div><b>小易读店</b><p>商品、运费、退换规则和最近 30 天的聊天</p></div></div>
+        <div class="stp"><span class="no">3</span><div><b>考考小易</b><p>拿 5 个真实买家问题试答，你点对错，然后上岗</p></div></div>
+      </div>
+      <div style="margin-top:auto;display:flex;align-items:flex-end;gap:10px">
+        <img src="assets/yi-wave.webp" alt="" style="width:84px;height:84px;margin-left:-8px">
+        <div class="safe" style="padding-bottom:12px"><svg class="i s"><use href="#o-shield"/></svg>登录状态只存在这台电脑</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ④ 考考小易 -->
+<div class="lbl">④ 考考小易，然后上岗<i>读完店后拿真实问题试答；右边定规则：什么时候当班、什么事交给你、怎么叫你</i></div>
+<div class="win" data-rail="shop">
+  <div class="tb"></div><div class="rail"></div>
+  <div class="exam">
+    <div class="sheet">
+      <div class="ex-h"><img src="assets/yi-think.webp" alt=""><div><h2>考考小易</h2><p>读完了：238 件商品 · 1,920 段聊天 · 运费和退换规则</p></div>
+        <div class="prog"><i class="ok"></i><i class="ok"></i><i class="bad"></i><i class="cur"></i><i></i><span style="margin-left:6px">4 / 5</span></div></div>
+      <div class="qa">
+        <div class="q"><img src="assets/a5.webp" alt="">TPU 车衣能保几年？会不会发黄<small>近 30 天被问 64 次</small></div>
+        <div class="a">质保 10 年，正常使用不发黄、不开裂，质保期内发黄免费重贴。</div>
+        <div class="src">依据 <u>商品详情 · 质保说明</u></div>
+        <div class="mark ok"><svg class="i s"><use href="#o-check"/></svg>对</div>
+      </div>
+      <div class="qa">
+        <div class="q"><img src="assets/a8.webp" alt="">今天下单什么时候发<small>被问 212 次</small></div>
+        <div class="a">下午 4 点前下单当天发，之后第二天发，默认中通。</div>
+        <div class="src">依据 <u>运费模板</u> · <u>历史聊天</u></div>
+        <div class="mark ok"><svg class="i s"><use href="#o-check"/></svg>对</div>
+      </div>
+      <div class="qa fixed">
+        <div class="q"><img src="assets/a7.webp" alt="">能开发票吗<small>被问 41 次</small></div>
+        <div class="a"><s>可以开的亲，下单后联系客服。</s> <ins>可以开电子普票，确认收货后在订单页申请，3 个工作日内开好。</ins></div>
+        <div class="src">你改过，已记下</div>
+        <div class="mark fix"><svg class="i s"><use href="#o-edit"/></svg>改过</div>
+      </div>
+      <div class="qa cur">
+        <div class="q"><img src="assets/a9.webp" alt="">贴膜要去哪贴？你们包施工吗<small>被问 37 次</small></div>
+        <div class="a">我们全国有 380 家合作施工店，下单后告诉我您在哪个城市，帮您约最近的一家，施工费另算。</div>
+        <div class="src">依据 <u>商品详情 · 施工说明</u></div>
+        <div class="judge"><button class="btn sec"><svg class="i s"><use href="#o-check"/></svg>对<kbd>⏎</kbd></button><button class="btn sec"><svg class="i s"><use href="#o-edit"/></svg>改一下<kbd>E</kbd></button></div>
+      </div>
+      <div class="qa" style="opacity:.45">
+        <div class="q"><img src="assets/a1.webp" alt="">白车贴哑光会不会显脏<small>被问 29 次</small></div>
+        <div class="a">哑光膜表面有疏水涂层，日常灰尘用清水一冲就掉……</div>
+      </div>
+      <div class="gaps">
+        <div class="sec-h"><b>资料里没有，这些先交给你</b><button class="btn txt sm">现在补</button></div>
+        <div class="row"><img src="assets/ic-learn.webp" alt=""><span class="n">Model Y 2025 款能不能贴</span><span class="m">近 30 天被问 18 次</span><svg class="i"><use href="#o-right"/></svg></div>
+        <div class="row"><img src="assets/ic-learn.webp" alt=""><span class="n">施工店覆盖哪些城市</span><span class="m">被问 11 次</span><svg class="i"><use href="#o-right"/></svg></div>
+        <div class="row"><img src="assets/ic-learn.webp" alt=""><span class="n">能不能开专票</span><span class="m">被问 6 次</span><svg class="i"><use href="#o-right"/></svg></div>
+      </div>
+    </div>
+    <div class="rules">
+      <div><h3>上岗规则</h3><p class="sub">以后随时能在设置里改</p></div>
+      <div class="rule"><b>什么时候当班</b><div class="seg"><span class="on">全天</span><span>下班后</span><span>自定义</span></div>
+        <p class="note">全天：你在电脑前也是小易先回，你只看「需要你」。</p></div>
+      <div class="rule"><b>这些交给我</b>
+        <div class="cks">
+          <span class="ck on"><i></i><span class="why money">退款、退货</span></span>
+          <span class="ck on"><i></i><span class="why human">买家要找人</span></span>
+          <span class="ck on"><i></i><span class="why unsure">小易没把握</span></span>
+          <span class="ck on"><i></i><span class="why angry">说要差评、投诉</span></span>
+          <span class="ck"><i></i>订单超过 ¥2,000</span>
+        </div>
+        <div class="lock"><svg class="i s"><use href="#o-lock"/></svg>退款、改地址、补发这些动钱的事，小易只安抚买家，不替你点。</div>
+      </div>
+      <div class="rule"><b>怎么叫我</b>
+        <div class="cks">
+          <span class="ck on"><i></i>易客弹窗</span>
+          <span class="ck on"><i></i>微信（已绑定）</span>
+          <span class="ck"><i></i>10 分钟没人管就打电话</span>
+        </div></div>
+      <div class="est"><b>上岗后预计</b><div class="big">小易自己回完 <em>约 9 成</em></div><div class="meter"><i style="width:91%"></i></div><p class="note">按考试和最近 30 天聊天估算；剩下的进「需要你」。补上左边 3 条资料能到 94%。</p></div>
+      <div class="go-row"><button class="btn pri lg">让小易上岗</button><button class="btn txt mu">先只起草，不自动发</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑤ 组件 -->
+<div class="lbl">⑤ 按钮和控件<i>一套四种按钮、三个尺寸；没有描边</i></div>
+<div class="kit">
+  <div>
+    <h4>按钮 · 常态 / 悬停 / 按下 / 不可用</h4>
+    <div class="g"><span class="cap">主</span><button class="btn pri">发送<kbd>⏎</kbd></button><button class="btn pri hv">发送<kbd>⏎</kbd></button><button class="btn pri pr">发送<kbd>⏎</kbd></button><button class="btn pri dis">发送</button></div>
+    <div class="g"><span class="cap">次</span><button class="btn sec"><svg class="i s"><use href="#o-edit"/></svg>改一下</button><button class="btn sec hv"><svg class="i s"><use href="#o-edit"/></svg>改一下</button><button class="btn sec pr"><svg class="i s"><use href="#o-edit"/></svg>改一下</button><button class="btn sec dis">改一下</button></div>
+    <div class="g"><span class="cap">窗框上</span><button class="btn wh">重新登录</button><button class="btn wh hv">重新登录</button><button class="btn wh sm">交还小易</button></div>
+    <div class="g"><span class="cap">文字</span><button class="btn txt">看记录</button><button class="btn txt hv">看记录</button><button class="btn txt mu">去拼多多自己回<svg class="i s"><use href="#o-ext"/></svg></button><button class="btn txt mu hv">去拼多多自己回<svg class="i s"><use href="#o-ext"/></svg></button></div>
+    <div class="g"><span class="cap">尺寸</span><button class="btn pri sm">填进输入框</button><button class="btn pri">发送</button><button class="btn pri lg">让小易上岗</button><span class="cap" style="margin-left:16px">图标</span><button class="ib"><svg class="i"><use href="#o-refresh"/></svg></button><button class="ib hv"><svg class="i"><use href="#o-refresh"/></svg></button><button class="ib"><svg class="i"><use href="#o-bell"/></svg><span class="dot"></span></button></div>
+
+    <h4 style="margin-top:28px">开关 · 分段 · 勾选 · 原因</h4>
+    <div class="g"><span class="sw on"></span><span class="sw"></span><span class="seg"><span class="on">全天</span><span>下班后</span><span>自定义</span></span><span class="ck on"><i></i>记住</span><span class="ck"><i></i>没勾</span></div>
+    <div class="g"><span class="why money">退款 ¥189</span><span class="why unsure">没把握</span><span class="why human">要找人</span><span class="why angry">说要差评</span><kbd class="k">⏎</kbd><kbd class="k">J</kbd><kbd class="k">K</kbd><kbd class="k">E</kbd></div>
+
+    <h4 style="margin-top:28px">小易的状态（代替转圈）</h4>
+    <div class="g" style="gap:22px">
+      <div style="text-align:center;font-size:12px;color:var(--muted)"><img src="assets/yi-type.webp" alt="" style="width:64px;height:64px">当班</div>
+      <div style="text-align:center;font-size:12px;color:var(--muted)"><img src="assets/yi-think.webp" alt="" style="width:64px;height:64px">在想</div>
+      <div style="text-align:center;font-size:12px;color:var(--muted)"><img src="assets/yi-ok.webp" alt="" style="width:64px;height:64px">回完了</div>
+      <div style="text-align:center;font-size:12px;color:var(--muted)"><img src="assets/yi-sleep.webp" alt="" style="width:64px;height:64px">暂停</div>
+      <div style="text-align:center;font-size:12px;color:var(--muted)"><img src="assets/yi-worry.webp" alt="" style="width:64px;height:64px">掉线</div>
+      <div style="text-align:center;font-size:12px;color:var(--muted)"><img src="assets/yi-wave.webp" alt="" style="width:64px;height:64px">打招呼</div>
+    </div>
+  </div>
+  <div>
+    <h4>规矩</h4>
+    <div class="rule-l">
+      <p><b>主按钮一屏一个</b>，藏青色，只给这一屏最要紧的那件事。</p>
+      <p><b>没有描边</b>：白底上的次按钮是淡底，窗框上的次按钮是白底。</p>
+      <p><b>文字按钮</b>给离开当前流程的动作：去官方后台、看记录。</p>
+      <p><b>动钱的事没有按钮</b>，只有「去后台处理」。</p>
+      <p><b>原因只用色点 + 字</b>：红是钱，橙是没把握，蓝是要人，玫红是情绪。</p>
+      <p><b>键盘能走完「需要你」</b>：J K 上下，⏎ 发送，E 改一下，Esc 收起。</p>
+      <p><b>易客的浮层不压官方页</b>：官方页是原生层，提示一律放在页面外的那条栏里。</p>
+    </div>
+    <h4 style="margin-top:28px">空状态</h4>
+    <div class="on-white">
+      <div class="empty"><img src="assets/yi-sleep.webp" alt=""><div><b>没有要你处理的</b><span>小易在当班，有事会叫你</span></div></div>
+    </div>
+    <div class="on-white" style="margin-top:12px">
+      <div class="empty"><img src="assets/yi-worry.webp" alt=""><div style="flex:1"><b>示例贴膜工具店掉线了</b><span>这家店的买家暂时没人回，已发微信提醒你</span></div><button class="btn pri">重新登录</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const T=id=>document.getElementById(id).content;
+document.querySelectorAll('.win').forEach(w=>{
+  w.querySelector('.tb').append(T('tpl-tb').cloneNode(true));
+  const r=w.querySelector('.rail');r.append(T('tpl-rail').cloneNode(true));
+  r.querySelector(`[data-k="${w.dataset.rail}"]`)?.classList.add('on');
+});
+// 今天每小时接待：夜里（0–8 点）全是小易，现在是 14 点
+const v=[22,18,11,7,5,6,14,38,52,61,74,88,92,70,81];
+const bars=document.getElementById('bars');
+for(let h=0;h<24;h++){const i=document.createElement('i');
+  if(h<v.length){i.style.height=Math.max(8,v[h])+'%';i.className=h<8?'h':(h===14?'now':'')}
+  else{i.style.height='8%';i.className='fut'}
+  bars.append(i)}
+</script>
+</body>
+</html>

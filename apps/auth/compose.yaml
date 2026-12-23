@@ -1,0 +1,16 @@
+name: yike-account-demo
+services:
+  auth:
+    build: .
+    ports:
+      - "127.0.0.1:4815:4815"
+    volumes:
+      - yike-accounts:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    pids_limit: 80
+    mem_limit: 320m
+volumes:
+  yike-accounts:

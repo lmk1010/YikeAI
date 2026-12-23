@@ -1,0 +1,43 @@
+/* 易客云 AI 算力：侧栏底部算力条 + 明细 / 提示弹窗。只用 theme.css 的 --yk-* 变量，深浅色自动跟随。 */
+.billing-meter{flex:none;display:grid;gap:5px;margin:0 var(--nav-inset,7px) 6px;padding:9px 10px 8px;border:1px solid var(--yk-line);border-radius:var(--nav-radius,7px);
+ background:var(--yk-surface);color:var(--yk-ink);font:inherit;text-align:left;cursor:pointer;transition:background-color .14s,border-color .14s}
+.billing-meter:hover{background:var(--yk-hover);border-color:var(--yk-stroke)}
+.billing-meter:focus-visible{outline:2px solid var(--yk-focus);outline-offset:1px}
+.billing-meter[hidden]{display:none}
+.billing-meter-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+.billing-meter-label{font-size:11.5px;color:var(--yk-muted);letter-spacing:.02em}
+.billing-meter-value{font-size:12.5px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--yk-ink);white-space:nowrap}
+.billing-meter-bar{position:relative;display:block;height:5px;border-radius:999px;background:var(--yk-inset);overflow:hidden}
+.billing-meter-fill{position:absolute;inset:0 auto 0 0;width:var(--billing-pct,0%);min-width:2px;border-radius:inherit;background:var(--yk-accent);transition:width .4s ease}
+.billing-meter-sub{font-size:11px;color:var(--yk-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.billing-meter[data-level=low] .billing-meter-fill,.billing-hero-bar[data-level=low] .billing-meter-fill{background:var(--yk-amber)}
+.billing-meter[data-level=low] .billing-meter-value{color:var(--yk-amber)}
+.billing-meter[data-level=empty]{border-color:var(--yk-danger)}
+.billing-meter[data-level=empty] .billing-meter-value{color:var(--yk-danger)}
+.rail-compact .billing-meter{display:none}
+
+.billing-sheet{width:min(440px,calc(100vw - 48px));padding:0;border:1px solid var(--yk-line);border-radius:var(--yk-radius-dialog,12px);background:var(--yk-raised);color:var(--yk-ink);
+ box-shadow:0 18px 48px var(--yk-shadow)}
+.billing-sheet::backdrop{background:var(--yk-scrim)}
+.billing-sheet-head{padding:18px 20px 4px}
+.billing-sheet-head h2{margin:0;font-size:15px;font-weight:650}
+.billing-sheet-body{padding:8px 20px 4px;display:grid;gap:12px}
+.billing-sheet-body h3{margin:4px 0 0;font-size:12px;font-weight:600;color:var(--yk-muted)}
+.billing-sheet-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px 18px}
+.billing-hero{display:grid;gap:6px;padding:14px;border-radius:9px;background:var(--yk-inset)}
+.billing-hero-label{font-size:12px;color:var(--yk-muted)}
+.billing-hero-value{font-size:28px;line-height:1.1;font-weight:680;font-variant-numeric:tabular-nums}
+.billing-hero-bar{height:7px;background:var(--yk-surface)}
+.billing-hero-sub{font-size:12px;color:var(--yk-secondary);font-variant-numeric:tabular-nums}
+.billing-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:0}
+.billing-facts div{display:grid;gap:2px;min-width:0}
+.billing-facts dt{font-size:11.5px;color:var(--yk-muted)}
+.billing-facts dd{margin:0;font-size:13px;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.billing-rule{margin:0;font-size:12px;line-height:1.55;color:var(--yk-secondary)}
+.billing-services{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.billing-services li{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--yk-line);border-radius:6px;font-size:12px}
+.billing-tag{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:999px}
+.billing-tag.soon{background:var(--yk-amber-bg);color:var(--yk-amber)}
+.billing-tag.service{background:var(--yk-teal-bg);color:var(--yk-teal)}
+.billing-alert-text{margin:0;font-size:13.5px;line-height:1.6;color:var(--yk-body)}
+.billing-alert[data-kind=recharge] .billing-sheet-head h2,.billing-alert[data-kind=device] .billing-sheet-head h2{color:var(--yk-danger)}

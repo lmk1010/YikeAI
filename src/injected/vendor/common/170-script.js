@@ -1,0 +1,7 @@
+/*
+ * vendor: 来自智客AI v3.0.75 的注入脚本（逆向提取，仅内部研究用）
+ * 原始片段: 170-script.js (1079 字符)
+ * 分组: common
+ * 由 scripts/vendorize.js 自动导入，请勿手工修改。
+ */
+(function(t){function v(e){if(!e)return false;var r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.display!='none'&&s.visibility!='hidden';}function c(e){if(!v(e))return false;try{e.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,cancelable:true,view:window}));e.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,cancelable:true,view:window}));}catch(x){}try{e.click();}catch(x){}return true;}function set(e,t){e.focus();var d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');d&&d.set?d.set.call(e,t):e.value=t;e.dispatchEvent(new InputEvent('input',{bubbles:true,composed:true,data:t}));e.dispatchEvent(new Event('change',{bubbles:true}));}var i=Array.from(document.querySelectorAll('textarea')).find(v);if(!i)return '0|no_textarea';set(i,t);var b=Array.from(document.querySelectorAll('div.footer button,button')).find(function(x){var s=(x.innerText||x.textContent||'').trim();return v(x)&&(s=='确定'||s=='确认'||s.indexOf('确定')>=0||s.indexOf('确认')>=0);});if(c(b))return '1|confirmed';return '0|no_confirm';})('替换内容')

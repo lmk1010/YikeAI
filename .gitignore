@@ -1,0 +1,11 @@
+node_modules/
+dist/
+out/
+*.log
+.DS_Store
+.env
+data/
+
+# 本地运行数据 / agent 工作数据
+.dev-userdata/
+.neox/

@@ -1,0 +1,8 @@
+{
+  "name": "yike-product-release-check",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": { "test": "node run.cjs" },
+  "devDependencies": { "playwright-core": "1.60.0" }
+}

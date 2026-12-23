@@ -1,0 +1,7 @@
+/*
+ * vendor: 来自智客AI v3.0.75 的注入脚本（逆向提取，仅内部研究用）
+ * 原始片段: 185-script.js (1183 字符)
+ * 分组: common
+ * 由 scripts/vendorize.js 自动导入，请勿手工修改。
+ */
+(function(){function vis(e){if(!e)return false;var r=e.getBoundingClientRect();return r.width>0&&r.height>0;}function clk(e){if(!e)return false;try{e.scrollIntoView({block:'center'});}catch(x){}var seq=['pointerdown','mousedown','pointerup','mouseup','click'];for(var i=0;i<seq.length;i++){try{e.dispatchEvent(new MouseEvent(seq[i],{bubbles:true,cancelable:true,view:window}));}catch(x){}}try{e.click();}catch(x){}return true;}function cen(e){var r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};}function dis(a,b){var dx=a.x-b.x,dy=a.y-b.y;return dx*dx+dy*dy;}var t=document.getElementById('textareaID');var f=document.getElementById('flag');var a=t||f;var ac=a?cen(a):{x:window.innerWidth/2,y:window.innerHeight/2};var list=[].slice.call(document.querySelectorAll('button.ecom-btn-primary,.ecom-btn-primary'));if(!list.length){list=[].slice.call(document.querySelectorAll('button')).filter(function(b){var s=(b.innerText||b.textContent||'').trim();return s=='确定'||s=='确认'||s=='保存'||s=='提交';});}list=list.filter(vis);if(!list.length)return '0|no_button';list.sort(function(a,b){return dis(cen(a),ac)-dis(cen(b),ac);});clk(list[0]);return '1|confirmed';})()

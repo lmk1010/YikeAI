@@ -1,0 +1,15 @@
+[
+  {
+    "id": "backdrop",
+    "size": "1536x1024",
+    "model": "gpt-image-2.6-flare",
+    "prompt": "Premium abstract desktop wallpaper for a frosted-glass app UI. Large soft flowing translucent silk ribbons and gentle folds, extremely soft focus, airy and bright. Palette strictly: pale mist blue #DCE6F7, mint #BFEBDD, soft periwinkle #C9D3F2, a touch of deep navy #233C61 in one lower corner fold, lots of near-white #F4F7FB. Calm, expensive, like a high-end macOS wallpaper. No objects, no text, no logos, no hard edges, no light orbs, no bokeh dots, no grain."
+  },
+  {
+    "id": "status",
+    "size": "1024x1024",
+    "model": "gpt-image-2.6-flare",
+    "inputs": ["../../shared/raw/icons-a.png"],
+    "prompt": "Make a NEW 3x3 icon sheet in exactly the same soft 3D glossy clay style, lighting, camera angle and size as the reference image, but each object partly made of frosted translucent glass with soft inner glow. Palette: navy #233C61, mint #8DD9C5, mist blue #9EBAE7, sky blue #0099FF, small coral #FF6B5A and amber #FFB547 accents; object interiors never pure white. Do not copy the reference objects. Row 1: a headset with a glowing mint ring (on duty); an unplugged power plug with its cable loose and a small coral spark (disconnected); a crescent moon resting on a small pause symbol (on break). Row 2: a gold coin with a curved return arrow (refund / money); a speech bubble containing a question mark (unsure); a raised open hand (wants a human). Row 3: a small storm cloud with an amber lightning bolt (angry buyer); a shield with a check mark (secure); a slim hourglass with mint sand (waiting). Each icon centered in its own cell with generous margins, pure flat white background #FFFFFF, no grid lines, no shadows on background, no text."
+  }
+]

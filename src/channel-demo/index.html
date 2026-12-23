@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>禾作商店 · 商家接待</title>
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+ <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mark" viewBox="0 0 32 32"><path d="M16 25V10M16 18c-6 .5-9-3-10-8 6 0 10 3 10 8Zm0-2c0-6 3.5-9.5 9-10-1 5.5-4 9-9 10Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></symbol>
+  <symbol id="search-glyph" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7m-7-7v15"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+ </svg>
+ <header class="merchant">
+  <div class="logo"><svg aria-hidden="true"><use href="#mark"/></svg></div>
+  <h1 id="merchant">禾作商店</h1><span class="header-slash" aria-hidden="true">/</span><span class="merchant-area">商家接待</span>
+  <span class="local">本地演示</span>
+ </header>
+ <main class="work">
+  <aside class="inbox">
+   <div class="section-title"><h2>客户会话</h2><span id="total"></span></div>
+   <label class="search"><svg class="icon" aria-hidden="true"><use href="#search-glyph"/></svg><input type="search" id="search" placeholder="搜索客户或消息" aria-label="搜索客户或消息" autocomplete="off"></label>
+   <div class="filters" aria-label="会话筛选"><button id="all" aria-pressed="true">全部</button><button id="pending" aria-pressed="false">待回复<span id="pending-count"></span></button></div>
+   <div id="rows" class="rows"></div>
+  </aside>
+  <section class="thread" aria-label="当前对话">
+   <header class="thread-head">
+    <button id="return" class="icon-only" aria-label="返回客户会话"><svg class="icon" aria-hidden="true"><use href="#back"/></svg></button>
+    <div class="who"><h2 id="person"></h2><span id="topic"></span></div>
+    <button id="status" class="quiet"></button>
+   </header>
+   <div class="history" id="history" role="log" aria-label="会话历史"></div>
+   <form class="composer" id="form">
+    <label class="sr" for="reply">演示回复</label>
+    <textarea id="reply" rows="2" placeholder="写一条回复…" maxlength="2000"></textarea>
+    <div class="composer-foot"><small>仅演示 · 不会发给真实客户</small>
+     <button class="submit" type="submit" id="submit" disabled>回复<svg class="icon" aria-hidden="true"><use href="#send"/></svg></button>
+    </div>
+   </form>
+  </section>
+ </main>
+</body></html>

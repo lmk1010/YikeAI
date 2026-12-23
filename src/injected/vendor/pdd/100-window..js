@@ -1,0 +1,7 @@
+/*
+ * vendor: 来自智客AI v3.0.75 的注入脚本（逆向提取，仅内部研究用）
+ * 原始片段: 100-window..js (1430 字符)
+ * 分组: pdd
+ * 由 scripts/vendorize.js 自动导入，请勿手工修改。
+ */
+(function(){var q=window.__zkPddPositionQueue;if(!q||q.__visiblePendingPatch)return;q.__visiblePendingPatch=true;function T(v){return v===undefined||v===null?'':String(v);}function N(v){return T(v).replace(/\s+/g,' ').trim();}function load(){try{var a=JSON.parse(sessionStorage.getItem('zk_pdd_filtered_msg_ids')||'[]');return new Set(Array.isArray(a)?a:[]);}catch(e){return new Set();}}function save(s){try{sessionStorage.setItem('zk_pdd_filtered_msg_ids',JSON.stringify(Array.from(s).slice(-800)));}catch(e){}}function visibleRows(){return Array.prototype.slice.call(document.querySelectorAll('div.chat-item-box.transition')).map(function(e){return N(e.innerText||e.textContent||'');}).filter(Boolean);}function active(t){return /待回复|已等待|已超时|NEW|新消息|预警|纠纷预警|请立即跟进|\d+分\d+秒|\d+分钟|\d+秒|\d+小时/.test(t);}function stale(t){return /昨天|前天|\d{4}\/\d{1,2}\/\d{1,2}|\d{1,2}月\d{1,2}日/.test(t);}function matches(row,texts){var name=T(row.name);if(name){for(var i=0;i<texts.length;i++){if(texts[i].indexOf(name)>=0)return active(texts[i])||!stale(texts[i]);}}return false;}var orig=q.next.bind(q);q.next=function(){var texts=visibleRows();for(var n=0;n<50;n++){var r=orig();if(!r||!r.row)return r;var row=r.row;if(row.review)return r;if(matches(row,texts))return r;var s=load(),key=T(row.key)||T(row.uid)+'::not_visible';s.add(key);save(s);}return {ok:false,reason:'no_visible_pending',index:-1,count:0,currentUid:'',row:null,rows:[]};};})()

@@ -1,0 +1,9 @@
+[
+  {
+    "id": "plan-icons",
+    "size": "1024x1024",
+    "model": "gpt-image-2.6-flare",
+    "inputs": ["../../shared/raw/icons-a.png"],
+    "prompt": "Make a NEW 3x3 icon sheet in exactly the same soft 3D glossy clay style, lighting, camera angle, object size and white background as the reference image. Each object centered in its cell with generous empty margin, no shadows on the ground, no text, no letters, no numbers. Palette: navy #233C61, mint #8DD9C5, mist blue #9EBAE7, sky blue #1664FF, amber #FFB547, small coral #FF6B5A accents; object interiors never pure white. Do not copy the reference objects. Row 1: a small seedling sprout in a tiny pot (starter plan); a polished mint gemstone (pro plan); a navy and sky-blue crown-shaped shield badge (enterprise plan). Row 2: a golden faceted diamond with a small amber glow (premium plan); a navy trophy cup with a mint ribbon (custom plan); a sleek laptop computer with a mint screen glow (computers / devices). Row 3: a photo picture frame with a small magnifying glass over it (image recognition); a document sheet with a downward arrow into a tray (data export); two small rounded person figures standing together, navy and mint (sub accounts / team)."
+  }
+]

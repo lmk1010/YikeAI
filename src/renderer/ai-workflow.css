@@ -1,0 +1,58 @@
+#inbox .wf-controls { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+#wf-badge { color:var(--yk-muted); font-size:11px; padding:2px 5px; background:var(--yk-inset); border-radius:4px; }
+#wf-badge[data-held=true] { color:var(--yk-amber); background:var(--yk-amber-bg); }
+.wf-controls .btn { font-size:11px; min-height:25px; padding:2px 4px; }
+.wf-muted { color:var(--muted); font-size:12px; }
+#wf-trail { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+#wf-trail li { display:grid; grid-template-columns:32px minmax(0,1fr); align-items:baseline; column-gap:6px; font-size:11px; }
+#wf-trail time { color:var(--muted); font-variant-numeric:tabular-nums; }
+#wf-trail small { grid-column:2; color:var(--muted); overflow-wrap:anywhere; }
+#wf-dialog { background:var(--yk-surface); color:var(--ink); width:min(465px,90vw); max-height:76vh; overflow:auto; margin:auto; padding:21px; border:1px solid var(--line); border-radius:10px; }
+#wf-dialog::backdrop { background:var(--yk-scrim); }
+#wf-dialog h2 { margin:0 0 3px; font-size:18px; }
+#wf-dialog h3 { font-size:12px; margin:15px 0 5px; color:var(--yk-muted); }
+#wf-dialog p { margin:4px 0; line-height:1.55; overflow-wrap:anywhere; }
+#wf-recipient { font-size:12px; color:var(--yk-muted); }
+#wf-copy,.wf-citation p { white-space:pre-wrap; }
+#wf-dialog footer { display:flex; justify-content:flex-end; gap:6px; margin-top:18px; }
+.wf-citation { border-left:2px solid var(--yk-line); padding-left:8px; margin-top:7px; font-size:12px; }
+#wf-effect { font-size:12px; color:var(--yk-muted); }
+#queue-route { min-width:0; color:var(--yk-muted); padding:2px 1px; font-size:11px; max-width:75px; background:transparent; border:none; }
+#inbox .queue-filter { flex-wrap:wrap; gap:3px; }
+.composer-head { flex-wrap:wrap; gap:5px; }
+@media(max-width:990px) { #inbox .wf-controls { margin-left:2px; } }
+#inbox .draft-input {
+ display:block; min-width:0; max-width:100%; height:auto;
+ min-height:50px; max-height:min(185px,25vh); line-height:1.6;
+ padding:5px 3px; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word;
+ overflow-x:hidden; overflow-y:auto; resize:none; tab-size:4;
+}
+#inbox .draft-input[aria-invalid=true] { box-shadow:inset 2px 0 var(--yk-danger); }
+.wf-compose-info { min-width:0; flex:1; display:flex; gap:7px; align-items:baseline; flex-wrap:wrap; }
+#wf-input-hint,#wf-length { color:var(--yk-muted); font-size:10px; }
+#inbox .draft-input[aria-invalid=true] + .composer-actions #wf-length { color:var(--yk-danger); }
+#inbox .composer-actions { align-items:flex-end; }
+@media(max-width:1050px){#wf-input-hint { flex-basis:100%; } .wf-compose-info { gap:0 5px; }}
+#inbox #draft { min-height:50px; max-height:min(185px,25vh); }
+
+.manual-followup{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;color:var(--yk-muted);font-size:12px;padding:4px 0;}
+.manual-followup span{flex:1 1 170px;line-height:1.45}.manual-followup button{min-height:30px}.manual-followup #wf-mark-replied{color:var(--yk-accent)}
+#inbox .queue-pending{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px;min-height:23px;padding:2px 6px;margin:0 0 5px;color:var(--yk-muted);background:transparent;border:0;text-align:start;font-size:11px}
+#inbox .queue-pending[aria-pressed=true]{background:var(--yk-selected);color:var(--yk-accent)}
+#inbox .queue-pending strong{font-variant-numeric:tabular-nums}
+#wf-undo-reply{align-self:flex-start;margin:2px 0;width:fit-content;color:var(--yk-muted);font-size:11px}
+#wf-save-status{font-size:11px;color:var(--yk-muted)}
+#wf-save-status[data-error=true]{color:var(--yk-danger)}
+.msg-confirmation{display:block;line-height:1.3;font-size:10px;color:var(--yk-muted);margin-top:3px}
+#inbox{container:yike-inbox / inline-size}
+#inbox .queue-narrow-control{display:none}
+@container yike-inbox (max-width:560px){
+ #inbox .queue-narrow-control{display:inline-flex;align-items:center;flex:none;min-height:32px}
+ #inbox:not([data-chat-selected=true])>.chat-pane,#inbox[data-queue-open=true]>.chat-pane,#inbox:not([data-chat-selected=true]) #queue-current{display:none}
+ #inbox[data-chat-selected=true]:not([data-queue-open=true])>.side{display:none}
+ #inbox:not([data-chat-selected=true])>.side,#inbox[data-queue-open=true]>.side{flex:1;border:0}
+ #inbox .chat-heading{flex:1;min-width:0}.chat-actions{flex:none}
+ #inbox .compose-tools,#inbox .composer-actions{flex-wrap:wrap}
+ #inbox .composer{padding-inline:10px}
+ #inbox .queue-totals{gap:7px} #inbox .queue-totals span{font-size:12px}
+}

@@ -1,0 +1,184 @@
+{
+  "_comment": "选择器来自 vendor 脚本（智客AI v3.0.75）里实际使用的 DOM 查询，不是猜的。命中优先级高于适配器内置的通用候选。",
+  "_sources": {
+    "pdd": "vendor/pdd: div.chat-item-box.transition x7, [data-random]/[data-uid]/[data-user-id]",
+    "douyin": "vendor/douyin: div[data-qa-id=qa-conversation-chat-item]",
+    "xhs": "vendor/xhs: .chat-item[data-key]",
+    "kuaishou": "vendor/kuaishou: .SessionListGroupItem / .SessionBaseCard",
+    "jd": "vendor/jd: div.alluser-item[id^=u_], span.alluser-item-name, .message_left/.message_right",
+    "taobao": "vendor/common: li.bar-item, div.alluser-item",
+    "wechat": "vendor/wechat: 未提取到会话项选择器"
+  },
+  "pdd": {
+    "convItem": [
+      "div.chat-item-box.transition",
+      "[data-uid]",
+      "[data-user-id]",
+      "[data-random]"
+    ],
+    "convTitle": [
+      "[class*=\"nickname\"]",
+      "[class*=\"user-name\"]",
+      ".user-name"
+    ],
+    "msgItem": [
+      "ul.msg-list > li.onemsg",
+      "[class*=\"message-item\"]",
+      "[class*=\"msg-item\"]"
+    ],
+    "input": [
+      "#replyTextarea",
+      "#jarvis-reply-textarea",
+      "textarea",
+      "[contenteditable=\"true\"]"
+    ],
+    "sendBtn": [
+      "div.send-btn",
+      "[class*=\"send-btn\"]",
+      "button[class*=\"send\"]"
+    ],
+    "msgList": [
+      "ul.msg-list"
+    ]
+  },
+  "douyin": {
+    "convItem": [
+      "div[data-qa-id=\"qa-conversation-chat-item\"]",
+      "div[data-qa-id*=\"conversation\"]"
+    ],
+    "convTitle": [
+      "[data-qa-id*=\"nickname\"]",
+      "[class*=\"nickname\"]"
+    ],
+    "msgItem": [
+      "[data-qa-id*=\"message\"]",
+      "[class*=\"message-item\"]"
+    ],
+    "input": [
+      "[contenteditable=\"true\"]",
+      "textarea"
+    ],
+    "sendBtn": [
+      "[data-qa-id*=\"send\"]",
+      "button[class*=\"send\"]"
+    ],
+    "convLast": [
+      "[class*=\"last\"]",
+      "[class*=\"preview\"]"
+    ]
+  },
+  "xhs": {
+    "convItem": [
+      ".chat-item[data-key]",
+      "[data-key].chat-item"
+    ],
+    "convTitle": [
+      "[class*=\"name\"]",
+      "[class*=\"nickname\"]"
+    ],
+    "msgItem": [
+      "[class*=\"message\"]"
+    ],
+    "input": [
+      "[contenteditable=\"true\"]",
+      "textarea"
+    ],
+    "sendBtn": [
+      "[class*=\"send\"]"
+    ]
+  },
+  "kuaishou": {
+    "convItem": [
+      ".SessionListGroupItem",
+      ".SessionBaseCard"
+    ],
+    "convTitle": [
+      "[class*=\"name\"]",
+      "[class*=\"nickname\"]"
+    ],
+    "msgItem": [
+      "[class*=\"message\"]"
+    ],
+    "input": [
+      "[contenteditable=\"true\"]",
+      "textarea"
+    ],
+    "sendBtn": [
+      "[class*=\"send\"]"
+    ]
+  },
+  "jd": {
+    "convItem": [
+      "div.alluser-item",
+      "div[class~=\"alluser-item\"]"
+    ],
+    "convTitle": [
+      "span.alluser-item-name",
+      "[class*=\"alluser-item-name\"]"
+    ],
+    "convLast": [
+      ".alluser-item-briefmsg-w",
+      ".alluser-item-breifmsg-w"
+    ],
+    "convUnread": [
+      ".alluser-item-nonereadmsg",
+      "[class*=\"noneread\"]"
+    ],
+    "msgItem": [
+      ".message_left",
+      ".message_right"
+    ],
+    "input": [
+      ".EditorContent[contenteditable=\"true\"]",
+      "[contenteditable=\"true\"]",
+      "div.pell-editor-wrapper > div",
+      "textarea"
+    ],
+    "sendBtn": [
+      "span.send-button",
+      "[class*=\"send-button\"]"
+    ],
+    "msgList": [
+      ".chat-content-w",
+      ".chat-wrap"
+    ]
+  },
+  "taobao": {
+    "convItem": [
+      "li.bar-item",
+      "div.alluser-item"
+    ],
+    "convTitle": [
+      "[class*=\"name\"]"
+    ],
+    "msgItem": [
+      "[class*=\"message\"]"
+    ],
+    "input": [
+      "textarea",
+      "[contenteditable=\"true\"]"
+    ],
+    "sendBtn": [
+      "[class*=\"send\"]"
+    ]
+  },
+  "wechat": {
+    "convItem": [
+      "[class*=\"conversation\"]",
+      "[class*=\"session\"]"
+    ],
+    "convTitle": [
+      "[class*=\"name\"]"
+    ],
+    "msgItem": [
+      "[class*=\"message\"]"
+    ],
+    "input": [
+      "[contenteditable=\"true\"]",
+      "textarea"
+    ],
+    "sendBtn": [
+      "[class*=\"send\"]"
+    ]
+  }
+}

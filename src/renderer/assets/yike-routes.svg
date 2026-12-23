@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" fill="none">
+ <defs><linearGradient id="jet" x1="54" y1="262" x2="394" y2="65" gradientUnits="userSpaceOnUse"><stop stop-color="#3E536D" stop-opacity=".46"/><stop offset=".52" stop-color="#7895B6"/><stop offset="1" stop-color="#D1E4F9"/></linearGradient></defs>
+ <!-- Original routing diagram: three incoming service paths, a shared straight approach, one outgoing path. -->
+ <g stroke="#657E9D" stroke-opacity=".24" stroke-dasharray="2 7"><path d="M31 79h416M31 160h416M31 245h416M91 42v222m142-222v222m157-222v222"/></g>
+ <g stroke-width="1.2" stroke-linecap="round"><path d="M34 245h94c22 0 29-4 45-20l53-53c12-12 20-12 36-12h92c21 0 31-5 46-20l50-50" stroke="url(#jet)"/><path d="M34 160h320c21 0 31-5 46-20l50-50" stroke="#8DD9C5"/><path d="M34 79h94c22 0 29 4 45 20l49 49c12 12 24 12 40 12h92" stroke="#8DABC9"/></g>
+ <g stroke="#829AB6" stroke-width="1" fill="#23344B"><circle cx="90" cy="79" r="4"/><circle cx="90" cy="245" r="4"/></g><circle cx="90" cy="160" r="4" fill="#9ADACB"/>
+ <circle cx="303" cy="160" r="13" fill="#253C4B" stroke="#6A998F"/><circle cx="303" cy="160" r="4" fill="#A2DCCA"/>
+ <path d="m444 90 6-.2.1 6" stroke="#CADDED" stroke-width="1.3" stroke-linecap="round"/>
+</svg>

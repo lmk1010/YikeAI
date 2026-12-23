@@ -1,0 +1,195 @@
+name: yike-cloud
+services:
+  # Serve HTTP-01 only: no redirect, no application or login routes on public HTTP.
+  acme:
+    image: nginx:stable-alpine
+    entrypoint: ["nginx", "-g", "daemon off;"]
+    restart: unless-stopped
+    ports: ["80:8080"]
+    volumes:
+      - ./acme.conf:/etc/nginx/nginx.conf:ro
+      - type: bind
+        source: /var/lib/yike-acme/http
+        target: /srv/acme
+        read_only: true
+        bind: {create_host_path: false}
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    networks: [public]
+
+  gateway:
+    image: nginx:stable-alpine
+    entrypoint: ["nginx", "-g", "daemon off;"]
+    restart: unless-stopped
+    depends_on:
+      auth: {condition: service_healthy}
+    ports: ["${YIKE_HTTPS_PORT:-8443}:8443"]
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - type: bind
+        source: /etc/letsencrypt/live/yike-auth-ip
+        target: /etc/letsencrypt/live/yike-auth-ip
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: /etc/letsencrypt/archive/yike-auth-ip
+        target: /etc/letsencrypt/archive/yike-auth-ip
+        read_only: true
+        bind: {create_host_path: false}
+      # 官网静态站（location / 提供）。目录随代码 rsync 更新，无需重建镜像。
+      - type: bind
+        source: ../../apps/site
+        target: /srv/site
+        read_only: true
+        bind: {create_host_path: false}
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    networks: [public, api]
+
+  auth:
+    build: ../../apps/auth
+    environment:
+      AUTH_DB: mysql
+      AUTH_HOST: 0.0.0.0
+      AUTH_PORT: "4815"
+      MYSQL_HOST: db
+      MYSQL_DATABASE: yike_auth
+      MYSQL_USER: yike_auth
+      MYSQL_PASSWORD_FILE: /run/secrets/mysql_app_password
+      MYSQL_SOCKET_PATH: /run/yike-mysql/mysqld.sock
+      # 内网管理接口（/internal/admin/*）：独立端口 4817，只在 api 内部网络可达，gateway 不代理；
+      # 每个请求须带与此 secret 相同的 X-Yike-Internal-Token。
+      AUTH_INTERNAL_PORT: "4817"
+      AUTH_INTERNAL_TOKEN_FILE: /run/secrets/internal_admin_token
+    depends_on:
+      db: {condition: service_healthy}
+    secrets: [mysql_app_password, internal_admin_token]
+    # mysql:8.4 runs as GID 999; other containers have no access to this volume.
+    group_add: ["999"]
+    volumes:
+      - mysql-socket:/run/yike-mysql:ro
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    networks: [api]
+
+  # 易客大脑（AI 代理/额度/用量）。在 api 网络上供网关访问、访问 auth；
+  # 额外加入可出网的 egress 网络，仅用于访问 api.deepseek.com。db/auth/gateway 不在 egress 中。
+  brain:
+    build: ../../apps/brain
+    environment:
+      BRAIN_DB: mysql
+      BRAIN_HOST: 0.0.0.0
+      BRAIN_PORT: "4816"
+      BRAIN_DAILY_TOKENS: "${BRAIN_DAILY_TOKENS:-200000}"
+      BRAIN_PER_MINUTE: "${BRAIN_PER_MINUTE:-30}"
+      AUTH_INTERNAL_ORIGIN: http://auth:4815
+      # 易客后台：经 auth 内网管理接口做账号写操作
+      AUTH_INTERNAL_ADMIN_ORIGIN: http://auth:4817
+      INTERNAL_ADMIN_TOKEN_FILE: /run/secrets/internal_admin_token
+      DEEPSEEK_API_KEY_FILE: /run/secrets/deepseek_api_key
+      MYSQL_HOST: db
+      MYSQL_DATABASE: yike_auth
+      MYSQL_USER: yike_auth
+      MYSQL_PASSWORD_FILE: /run/secrets/mysql_app_password
+      MYSQL_SOCKET_PATH: /run/yike-mysql/mysqld.sock
+    depends_on:
+      db: {condition: service_healthy}
+      auth: {condition: service_healthy}
+    secrets: [mysql_app_password, deepseek_api_key, internal_admin_token]
+    group_add: ["999"]
+    volumes:
+      - mysql-socket:/run/yike-mysql:ro
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    networks: [api, egress]
+
+  socket-init:
+    image: mysql:8.4
+    # An empty named volume may first have been mounted by the node image.
+    # Set permissions explicitly; only this initializer and mysqld mount it writable.
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ["chown mysql:mysql /var/run/mysqld && chmod 0750 /var/run/mysqld"]
+    user: "0:0"
+    restart: "no"
+    network_mode: none
+    volumes: [mysql-socket:/var/run/mysqld]
+    security_opt: ["no-new-privileges:true"]
+
+  db:
+    image: mysql:8.4
+    command: ["--socket=/var/run/mysqld/mysqld.sock", "--skip-networking", "--mysqlx=OFF"]
+    depends_on:
+      socket-init: {condition: service_completed_successfully}
+    environment:
+      MYSQL_DATABASE: yike_auth
+      MYSQL_USER: yike_auth
+      MYSQL_ROOT_HOST: localhost
+      MYSQL_PASSWORD_FILE: /run/secrets/mysql_app_password
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root_password
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - mysql-socket:/var/run/mysqld
+      - type: bind
+        source: ../../apps/auth/sql/001-init.sql
+        target: /docker-entrypoint-initdb.d/001-init.sql
+        read_only: true
+        bind: {create_host_path: false}
+      # 仅对全新空数据卷生效；已有数据库按 README 手动执行一次。
+      - type: bind
+        source: ../../apps/brain/sql/001-brain.sql
+        target: /docker-entrypoint-initdb.d/002-brain.sql
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../../apps/brain/sql/002-brain-images.sql
+        target: /docker-entrypoint-initdb.d/003-brain-images.sql
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../../apps/brain/sql/003-brain-admin.sql
+        target: /docker-entrypoint-initdb.d/004-brain-admin.sql
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../../apps/auth/sql/002-user-meta.sql
+        target: /docker-entrypoint-initdb.d/005-auth-user-meta.sql
+        read_only: true
+        bind: {create_host_path: false}
+      - ./099-app-grants.sql:/docker-entrypoint-initdb.d/099-app-grants.sql:ro
+    secrets: [mysql_root_password, mysql_app_password]
+    healthcheck:
+      # During first initialization mysqld runs as a child; wait for the final PID 1 server.
+      test: ["CMD-SHELL", 'test "$$(cat /proc/1/comm)" = mysqld && mysqladmin --protocol=SOCKET --socket=/var/run/mysqld/mysqld.sock ping --silent']
+      interval: 10s
+      timeout: 4s
+      retries: 10
+      start_period: 45s
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    network_mode: none
+
+networks:
+  public: {}
+  api: {internal: true}
+  # 仅 brain 加入：访问 DeepSeek 的出网通道，不发布任何端口。
+  egress: {}
+volumes:
+  mysql-data: {}
+  mysql-socket: {}
+secrets:
+  mysql_root_password:
+    file: /etc/yike-cloud/secrets/mysql_root_password
+  mysql_app_password:
+    file: /etc/yike-cloud/secrets/mysql_app_password
+  deepseek_api_key:
+    file: /etc/yike-cloud/secrets/deepseek_api_key
+  internal_admin_token:
+    file: /etc/yike-cloud/secrets/internal_admin_token

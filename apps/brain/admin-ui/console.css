@@ -1,0 +1,114 @@
+/* 易客后台 v7 · 在 app.css 之后加载，只改观感不改结构。
+   原则：少线条。侧栏和顶栏落在页面底色上，内容是一整张无描边的工作面；
+   模块之间靠留白和标题分组，不再给每块套描边卡片。品牌色取自易客玻璃 Y：钴蓝 + 深海军蓝。 */
+
+/* ---------- token ---------- */
+:root{
+ --bg:#f3f4f7;--surface:#ffffff;--surface-2:#f6f7f9;--surface-3:#eef0f4;--hover:#f3f5f8;
+ --line:#eef0f3;--line-2:#e3e6ec;--line-3:#c9ced8;
+ --ink:#0e1320;--ink-2:#3b4254;--muted:#6b7385;--faint:#9ba2b1;
+ --nav-active:#ffffff;--side-ink:#3b4254;
+ --good:#13804f;--good-bg:#e6f6ee;--warn:#b25a07;--warn-bg:#fff3e2;--bad:#c4372b;--bad-bg:#fdeeec;--info-bg:#eef2ff;
+ --c1:#2f5bff;--c2:#16b3a3;--c3:#f08a24;--c4:#8b7cf6;--c5:#e0559a;--c6:#2aa866;--c7:#64748b;--c8:#ef5a3c;
+ --grid:#f0f2f5;--axis:#a1a8b6;
+ --shadow-1:none;--shadow-2:0 6px 20px -8px rgb(14 19 32 /.12);
+ --shadow-pop:0 18px 48px -12px rgb(14 19 32 /.18),0 2px 8px rgb(14 19 32 /.06);
+ --r-lg:14px;--r-xl:18px;
+ --accent:#2f5bff;--accent-2:#1f47e0;--accent-soft:rgb(47 91 255 /.09);--accent-ink:#ffffff;--accent-line:rgb(47 91 255 /.32);
+ --page-pad:clamp(24px,2.8vw,48px);
+}
+:root[data-theme="dark"]{
+ --bg:#0a0d12;--surface:#11151c;--surface-2:#161b23;--surface-3:#1e242e;--hover:#1a2029;
+ --line:#1c222b;--line-2:#262d38;--line-3:#3a4250;
+ --ink:#eef1f6;--ink-2:#c2c8d3;--muted:#8d95a5;--faint:#626a7a;
+ --nav-active:#171c25;--side-ink:#c2c8d3;
+ --good:#4fd18f;--good-bg:rgb(42 168 102 /.15);--warn:#ffb25e;--warn-bg:rgb(240 138 36 /.15);--bad:#ff8577;--bad-bg:rgb(239 90 60 /.15);--info-bg:rgb(111 141 255 /.13);
+ --c1:#6f8dff;--c2:#38cdbd;--c3:#ffa24a;--c4:#a99cff;--c5:#ff7ab6;--c6:#4fd18f;--c7:#94a3b8;--c8:#ff7a5c;
+ --grid:#1b2029;--axis:#6e7686;
+ --shadow-2:0 6px 20px -8px rgb(0 0 0 /.5);
+ --accent:#6f8dff;--accent-2:#8ca4ff;--accent-soft:rgb(111 141 255 /.14);--accent-ink:#0a0d12;--accent-line:rgb(111 141 255 /.4);
+}
+/* 默认主色（ark）改为易客钴蓝；其余预设沿用 app.css */
+:root[data-accent="ark"]{--accent:#2f5bff;--accent-2:#1f47e0;--accent-soft:rgb(47 91 255 /.09);--accent-line:rgb(47 91 255 /.32)}
+:root[data-theme="dark"][data-accent="ark"]{--accent:#6f8dff;--accent-2:#8ca4ff;--accent-soft:rgb(111 141 255 /.14);--accent-line:rgb(111 141 255 /.4)}
+
+/* ---------- 外框：顶栏 + 侧栏落在底色上，内容是一整张工作面 ---------- */
+.topbar{background:var(--bg);border-bottom:0}
+.topbar-brand b{letter-spacing:.01em}
+.brand-edition{border:0;background:var(--surface-3);color:var(--muted)}
+.topbar-nav a[aria-current="page"]{background:var(--surface);box-shadow:0 1px 2px rgb(14 19 32 /.06)}
+:root[data-theme="dark"] .topbar-nav a[aria-current="page"]{box-shadow:none}
+.top-search .input{background:var(--surface);border-color:transparent}
+:root[data-theme="dark"] .top-search .input{background:var(--surface-2)}
+.top-search kbd{border:0;background:var(--surface-3)}
+.workbench{background:transparent;border:0;border-radius:0;margin:0 auto;width:100%;
+ min-height:calc(100vh - var(--top-h));min-height:calc(100dvh - var(--top-h))}
+.side{padding:6px 10px 12px;height:calc(100vh - var(--top-h));height:calc(100dvh - var(--top-h))}
+.nav-group{font-size:11.5px;letter-spacing:.04em;color:var(--faint)}
+.nav a{height:38px}
+.nav a:hover{background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.nav a[aria-current="page"]{background:var(--surface);box-shadow:0 1px 2px rgb(14 19 32 /.06);color:var(--ink)}
+.nav a[aria-current="page"] .icon{color:var(--accent)}
+:root[data-theme="dark"] .nav a[aria-current="page"]{box-shadow:none}
+.collapse-btn:hover{background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.main{background:var(--surface);border-radius:var(--r-xl) 0 0 0;min-height:100%}
+.page-lead{padding-top:32px}
+.lead-copy h1{font-size:24px;line-height:32px;letter-spacing:0}
+.lead-copy p{margin-top:6px;color:var(--faint)}
+.page{padding-top:24px;padding-bottom:56px}
+
+/* ---------- 模块：去描边，靠留白分组 ---------- */
+.grid{gap:44px 48px}
+.panel{background:transparent;border:0;border-radius:0}
+.panel-head{padding:0;min-height:32px}
+.panel-head h3{font-size:15px}
+.panel-head .sub{color:var(--faint)}
+.panel-body{padding:16px 0 0}
+.panel-body.flush{padding:16px 0 0}
+/* 数据表页面：表格本身就是结构，外面不再套卡片 */
+.table th{background:transparent;border-bottom:1px solid var(--line-2);color:var(--muted);font-weight:500}
+.table td{border-bottom-color:var(--line)}
+
+/* 指标带：四个数，不画框；大数字为主角 */
+.kpi-band{gap:0 48px}
+.kpi{background:transparent;border:0;border-radius:0;padding:4px 0 0}
+.kpi .ico-chip{display:none}
+.kpi .k-label{color:var(--muted)}
+.kpi .k-value,.kpi:first-child .k-value{font-size:34px;line-height:44px;margin-top:2px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .k-value small{font-size:14px;color:var(--faint)}
+.kpi .k-foot{margin-top:10px}
+.delta{padding:0;background:transparent!important}
+.delta-note{color:var(--faint)}
+.kpi .k-foot{flex-direction:column;align-items:stretch;gap:12px;flex-wrap:nowrap}
+.kpi .k-foot>div{min-height:18px}
+.kpi .k-foot>.chart,.kpi:first-child .k-foot>.chart{max-width:none;flex:none;width:100%}
+.kpi .chart svg.spark,.kpi:first-child .chart svg.spark{width:100%;height:40px}
+.kpi.link{border-radius:var(--r-md)}
+.kpi.link:hover{box-shadow:none;border:0}
+
+/* 商业指标：整条一个浅色带，是概览里唯一带底色的区域 */
+.overview-grid>[data-module="biz"]{background:var(--surface-2);border-radius:var(--r-lg);padding:18px 24px 14px}
+.overview-grid>[data-module="biz"] .kpi{padding:8px 12px;margin:0 -12px}
+.overview-grid>[data-module="biz"] .kpi:hover{background:var(--surface)}
+.overview-grid>[data-module="biz"] .k-value,.overview-grid>[data-module="biz"] .kpi:first-child .k-value{font-size:24px;line-height:32px}
+
+/* 小统计块、列表：去掉灰底方块，改成纯数字 */
+.health-stats div,.quota-foot div{background:transparent;padding:6px 0;text-align:start}
+.health-stats,.quota-foot{gap:16px;padding-top:12px}
+.feed-item,.warn-item{padding:10px 10px;margin:0 -10px}
+.rank-table th{color:var(--faint)}
+.rank-no{background:transparent;width:auto;color:var(--faint)}
+.rank-no.podium{background:transparent;color:var(--accent)}
+.seg{background:var(--surface-3)}
+:root[data-theme="dark"] .seg button[aria-pressed="true"],:root[data-theme="dark"] .seg button.on{background:var(--surface)}
+
+/* 图表：网格线更轻，去掉底轴实线 */
+.chart .grid-line{stroke:var(--grid);stroke-dasharray:2 4}
+.chart .base-line{stroke:var(--line-2)}
+
+@media(max-width:900px){
+ .main{border-radius:0}
+ .grid{gap:36px}
+ .kpi-band{gap:24px 32px}
+}
+.kpi .k-value{height:46px;display:flex;align-items:baseline;gap:2px}

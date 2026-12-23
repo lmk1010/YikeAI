@@ -1,0 +1,76 @@
+/* Navigation and channel menus belong to the workspace, not the merchant page. */
+.hub-context .hub-heading {padding:0 max(9px,var(--nav-inset,7px));min-height:40px}
+#nav-fold {display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:6px 7px;border:0;border-radius:5px;background:none;color:var(--yk-ink);font:inherit;text-align:start}
+#nav-fold svg {width:14px;height:14px;flex:none;color:var(--yk-muted);fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .14s ease}
+#nav-fold[aria-expanded=false] svg{transform:rotate(-90deg)}
+#nav-fold:hover,#nav-fold:focus-visible {background:var(--yk-hover)}
+#hub-functions[hidden],#channel-filter-line[hidden],#archived-shops[hidden],#channel-filter-clear[hidden],.desk-error[hidden]{display:none}
+.hub-context {container-type:inline-size}
+.hub-rail .hub-group {gap:2px;padding-top:4px;padding-bottom:4px}
+.hub-group h2 {flex:1;min-width:0}
+.hub-group #channel-filter-toggle,#channel-filter-clear {flex:none;display:grid;place-items:center;padding:0;width:27px;height:27px;border:0;border-radius:5px;background:transparent;color:var(--yk-muted)}
+#channel-filter-toggle svg {width:15px;height:15px;stroke:currentColor}
+#channel-filter-toggle[aria-expanded=true] {background:var(--yk-selected);color:var(--yk-selected-text)}
+#channel-filter-toggle:disabled {opacity:.5}
+.hub-group #add-shop {font-weight:520}
+@container (min-width:205px){.hub-context .hub-group #add-shop span{display:inline}}
+#channel-filter-line {display:flex;align-items:center;margin:0 7px 5px;border-radius:6px;border:1px solid var(--yk-stroke);background:var(--yk-field);color:var(--yk-body)}
+#channel-filter-line:focus-within {border-color:var(--yk-focus);box-shadow:0 0 0 1px var(--yk-focus)}
+#channel-filter {width:100%;min-width:0;height:30px;background:transparent;border:0;outline:0;padding:4px 8px;font:inherit;font-size:12px;color:var(--yk-ink)}
+#channel-filter::-webkit-search-cancel-button {display:none}
+#channel-filter-clear {width:24px;height:24px;font-size:18px;margin-right:2px}
+.hub-rail .hub-channels #shops{flex:1;min-height:0;overscroll-behavior:contain;padding-bottom:5px}
+.hub-rail #shops .shop{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center;margin:1px 0;border-radius:7px;color:var(--yk-body)}
+.hub-rail #shops .shop.active {background:var(--yk-inset)}
+.hub-rail #shops .shop.active .shop-link,.hub-rail #shops .shop .shop-link {background:none;}
+.hub-rail #shops .shop:hover,.hub-rail #shops .shop:focus-within {background:var(--yk-hover)}
+.hub-rail #shops .shop.active:hover,.hub-rail #shops .shop.active:focus-within {background:var(--yk-selected)}
+.hub-rail #shops .shop-link {padding-inline:7px 2px;min-width:0}
+.hub-rail #shops .channel-label small {display:flex;align-items:center;gap:4px}
+.desk-pin {width:10px;height:10px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5}
+.hub-rail #shops .shop-overflow {display:grid;place-items:center;width:30px;height:32px;border-radius:6px;border:0;background:transparent;color:var(--yk-muted);padding:4px;justify-self:start;cursor:pointer}
+.hub-rail #shops .shop.active .shop-overflow,.hub-rail #shops .shop:hover .shop-overflow,.hub-rail #shops .shop:focus-within .shop-overflow {color:var(--yk-body)}
+@media(pointer:coarse){.hub-rail #shops .shop{grid-template-columns:minmax(0,1fr) 44px}.hub-rail #shops .shop-overflow{width:44px;height:44px}}
+.hub-rail #shops .shop-overflow:hover,.hub-rail #shops .shop-overflow:focus-visible,.hub-rail #shops .shop-overflow[aria-expanded=true]{color:var(--yk-ink);background:var(--yk-field)}
+.shop-overflow svg,.desk-menu-action svg {width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.desk-list-empty{display:grid;justify-items:start;gap:7px;padding:10px 8px;color:var(--yk-muted);font-size:12px}
+.desk-link,#archived-shops {border:0;background:transparent;color:var(--yk-accent);font:inherit;font-size:12px;text-align:left;padding:2px 0}
+#archived-shops {padding:6px 9px;margin:0 6px;align-self:flex-start;color:var(--yk-muted);border-radius:5px}
+#archived-shops:hover,.desk-link:hover {color:var(--yk-selected-text);background:var(--yk-hover)}
+.desk-menu-dialog,.desk-sheet {box-sizing:border-box;border:1px solid var(--yk-line);border-radius:10px;background:var(--yk-surface);color:var(--yk-ink);box-shadow:0 5px 25px #1112,0 1px 5px #1111;font-family:var(--yk-type);overflow-wrap:anywhere;}
+.desk-menu-dialog {position:fixed;inset:auto;margin:0;padding:5px;inline-size:min(208px,calc(100vw - 16px));max-block-size:calc(100vh - 16px);overflow:auto}
+.desk-menu-dialog::backdrop {background:transparent}
+.desk-menu-caption {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--yk-muted);font-size:11px;padding:6px 9px 7px;border-bottom:1px solid var(--yk-line);margin-bottom:4px}
+.desk-menu-items {display:grid;gap:1px}
+.desk-menu-action {display:flex;width:100%;align-items:center;min-height:32px;gap:9px;border:0;background:none;color:var(--yk-ink);padding:6px 8px;font-size:13px;border-radius:5px;text-align:start}
+.desk-menu-action svg{color:var(--yk-muted);flex:none}
+.desk-menu-action:focus,.desk-menu-action:hover {background:var(--yk-selected);color:var(--yk-selected-text);outline:none}
+.desk-menu-action[data-action=archive]{margin-top:4px}
+.desk-sheet {width:min(384px,calc(100vw - 28px));padding:20px;max-height:min(80vh,560px);overflow:auto}
+.desk-sheet::backdrop{background:#16203442}
+.desk-sheet h2 {font-size:17px;font-weight:620;margin:0 0 7px}
+.desk-help {font-size:12px;line-height:1.6;color:var(--yk-muted);margin:0 0 16px}
+.desk-form {display:grid;gap:6px}
+.desk-form label {font-size:12px}
+.desk-input {min-height:35px;padding:6px 9px;border:1px solid var(--yk-stroke);border-radius:6px;background:var(--yk-field);color:var(--yk-ink);font:inherit}
+.desk-sheet-actions {margin-top:14px;display:flex;justify-content:flex-end;gap:7px}
+.desk-error {font-size:12px;color:var(--yk-danger,#a93131);margin:3px 0}
+.desk-archived-list{list-style:none;max-height:40vh;overflow:auto;margin:0;padding:0}
+.desk-archived-list li{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:9px;align-items:center;padding:7px 0;border-bottom:1px solid var(--yk-line)}
+.desk-archive-name{display:grid;gap:1px;min-width:0}
+.desk-archive-name strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:560}
+.desk-archive-name small{font-size:11px;color:var(--yk-muted)}
+@media(max-height:600px){.hub-context .hub-heading{min-height:30px}.hub-context .tabs{padding-bottom:4px}.hub-context .tabs button{min-height:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){#nav-fold svg{transition:none}}
+@media(forced-colors:active){.desk-menu-action:focus,.desk-menu-action:hover,.hub-rail .shop-overflow:focus-visible{outline:2px solid Highlight;outline-offset:-2px}.desk-menu-dialog,.desk-sheet{border-color:CanvasText}}
+.cb-entry-actions {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+#channel-workspace .cb-entry-actions #cb-manual.ghost {color:var(--yk-ink);background:var(--yk-field);border:1px solid var(--yk-stroke)}
+#channel-workspace .cb-entry-actions #cb-manual.ghost:hover {background:var(--yk-hover)}
+/* Even when folded, native Mac window controls sit wholly inside their own vertical
+   column. The expand control at x >= 77 remains clickable, in the content pane. */
+html[data-chrome=mac] body.rail-compact {--icon-rail-width:76px;--shell-nav-width:76px}
+html[data-chrome=mac] body.rail-compact header.topbar::before {left:var(--shell-nav-width);border-radius:0}
+html[data-chrome=mac] body.rail-compact .shell-caption-nav {background:linear-gradient(to right,var(--yk-sidebar) calc(var(--shell-nav-width) - 1px),var(--yk-line) calc(var(--shell-nav-width) - 1px),var(--yk-line) var(--shell-nav-width),var(--yk-surface) var(--shell-nav-width));border-inline-end:0}
+#queue-data-issue {display:flex;align-items:start;justify-content:space-between;gap:5px;color:var(--yk-body);line-height:1.5;font-size:11px;padding:6px 4px}
+#queue-data-issue[hidden]{display:none}
+#queue-retry-data {flex:none;border:0;color:var(--yk-accent);background:none;padding:0 3px;font:inherit}

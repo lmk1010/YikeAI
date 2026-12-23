@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+  <script src="theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>易客 AI</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ai-workflow.css">
+  <link rel="stylesheet" href="recent-history.css">
+  <link rel="stylesheet" href="inbox-queue.css">
+  <link rel="stylesheet" href="conversation-actions.css">
+  <link rel="stylesheet" href="channel-identity.css">
+  <script defer src="shell.js"></script>
+  <script defer src="shell-channel.js"></script>
+  <script defer src="channel-browser.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="appearance-settings.css">
+  <link rel="stylesheet" href="settings-center.css">
+  <link rel="stylesheet" href="business-pages.css">
+  <script defer src="sidebar-splitter.js"></script>
+  <link rel="stylesheet" href="channel-desk.css">
+  <link rel="stylesheet" href="login-accounts.css">
+  <link rel="stylesheet" href="billing-meter.css">
+  <link rel="stylesheet" href="shop-onboarding.css">
+  <link rel="stylesheet" href="product-pull-log.css">
+  <link rel="stylesheet" href="v6.css">
+  <script defer src="overlay-motion.js"></script>
+  <script defer src="window-controls.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icon-set" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-channel-sheet" viewBox="0 0 64 64"><path d="M15 17v-3a4 4 0 0 1 4-4h31a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4h-2" opacity=".48"/><rect x="8" y="20" width="39" height="30" rx="4.5"/><path d="M8 29h39m-32-4.4h1.5m4 0H22"/><path d="M26.5 43.5 34 36m-6.7 0H34v6.7" stroke-width="2.3"/></symbol>
+    <symbol id="i-channel-empty" viewBox="0 0 64 64"><rect x="8" y="14" width="45" height="34" rx="4.5"/><path d="M8 23h45m-37-4.5h2m4 0h2M29 30v10m-5-5h10"/></symbol>
+    <symbol id="i-channel-error" viewBox="0 0 64 64"><path d="M30 48H13a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5h35a5 5 0 0 1 5 5v11M8 23h45m-37-4.5h2m4 0h2"/><circle cx="45" cy="43" r="10"/><path d="M45 38v6m0 3h.01"/></symbol>
+    <symbol id="i-hub" viewBox="0 0 24 24"><path d="m3.5 9 8.5-6 8.5 6v10a1.6 1.6 0 0 1-1.6 1.6h-4.8v-6.4H10v6.4H5.1A1.6 1.6 0 0 1 3.5 19z"/></symbol>
+    <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 5v14"/></symbol>
+    <symbol id="i-recent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 14a3 3 0 0 1-3 3H9l-5 4v-4a3 3 0 0 1-2-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/><path d="M7 9h8m-8 4h5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19a2 2 0 0 1 2-2h14m-14 0V4h14v16H6a2 2 0 0 1 0-4M10 8h6m-6 4h4"/></symbol>
+    <symbol id="i-task" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2m-6 8 2 2 4-4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h17m-12-4v-4m5 4V7m5 9v-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M14 5v14"/></symbol>
+  </svg>
+
+  <div id="window-controls" class="window-controls" role="group" aria-label="窗口控制" hidden>
+    <button id="win-min" type="button" aria-label="最小化" title="最小化"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9"/></svg></button>
+    <button id="win-max" type="button" aria-label="最大化" title="最大化"><svg viewBox="0 0 12 12" aria-hidden="true"><rect class="wc-box" x="2" y="2" width="8" height="8" rx="1.2"/><path class="wc-restore" d="M2 4V2.8A.8.8 0 0 1 2.8 2H8M10 4v5.2a.8.8 0 0 1-.8.8H4"/></svg></button>
+    <button id="win-close" type="button" aria-label="关闭" title="关闭"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 2.5 7 7m0-7-7 7"/></svg></button>
+  </div>
+  <main id="auth-screen" aria-labelledby="auth-heading">
+    <div class="auth-drag" aria-hidden="true"></div>
+    <div class="auth-layout">
+      <aside class="auth-brand" aria-label="易客工作台">
+        <div class="auth-brand-id"><img src="assets/yike-mark.svg" alt="" width="38" height="38"><strong>易客 <span>AI</span></strong><span id="auth-mode" class="auth-mode" hidden></span></div>
+        <img class="auth-art" src="assets/auth-confluence.webp" alt="" width="1086" height="1448" fetchpriority="high">
+        <div class="auth-brand-copy"><p>商家客服工作台</p><span>渠道、客户消息与售后跟进</span></div>
+      </aside>
+      <section class="auth-entry">
+        <div class="auth-content">
+          <div class="auth-heading-block">
+            <h1 id="auth-heading"><span class="auth-form-text">登录易客</span><span class="auth-demo-text">演示工作台</span></h1>
+            <p class="auth-intro auth-demo-text">仅使用示例数据，不连接店铺。</p>
+          </div>
+          <form id="auth-form">
+            <div id="auth-account-field" class="auth-field">
+              <label for="auth-username" id="auth-username-label">账号</label>
+              <div class="auth-account-anchor">
+                <input id="auth-username" name="username" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="48" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="auth-account-list" required>
+                <button type="button" id="auth-history-toggle" aria-label="历史账号" title="历史账号" aria-haspopup="listbox" aria-controls="auth-account-list" aria-expanded="false" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 8 4.5 4.5L14.5 8"/></svg></button>
+                <div id="auth-account-pop" hidden>
+                  <div class="auth-history-heading"><span>本机历史账号</span><button type="button" id="auth-history-manage" hidden>管理</button></div>
+                  <ul id="auth-account-list" role="listbox" aria-label="本机历史账号"></ul>
+                  <div id="auth-history-edit" hidden></div>
+                  <p id="auth-history-empty" role="status" hidden></p>
+                  <div id="auth-history-confirm" role="group" aria-label="移除历史账号" hidden>
+                    <p id="auth-history-prompt"></p>
+                    <div class="auth-history-buttons"><button type="button" id="auth-history-cancel">取消</button><button type="button" id="auth-history-forget">移除</button></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="auth-field"><label for="auth-password">密码</label><div class="auth-password-wrap"><input id="auth-password" name="password" type="password" autocomplete="current-password" maxlength="128" required><button type="button" id="auth-reveal" aria-controls="auth-password" aria-label="显示密码" title="显示密码" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/><path class="closed-eye" d="m4 3 16 18"/></svg></button></div></div>
+            <div class="auth-login-options">
+              <label class="auth-remember" id="auth-remember-row" hidden><input id="auth-remember" type="checkbox" autocomplete="off"><span>记住账号</span></label>
+              <label class="auth-remember" id="auth-save-row" hidden><input id="auth-save" type="checkbox" autocomplete="off" aria-describedby="auth-save-hint"><span>记住密码</span></label>
+              <label class="auth-remember" id="auth-keep-row" hidden><input id="auth-keep" type="checkbox" autocomplete="off" aria-describedby="auth-keep-hint"><span>保持登录</span></label>
+            </div>
+            <small id="auth-save-hint" hidden></small>
+            <small id="auth-keep-hint" hidden></small>
+            <button id="auth-submit" type="submit" disabled>登录</button>
+          </form>
+          <p id="auth-error" role="alert" aria-live="polite" aria-atomic="true"></p>
+          <button id="auth-retry" type="button" hidden>重试已保存的登录</button>
+          <button id="auth-demo" type="button" hidden>进入本地演示</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <header class="topbar">
+    <div class="topbar-drag" aria-hidden="true"></div>
+    <div class="shell-caption-nav"><div class="brand-name"><img src="assets/yike-mark.svg" alt="" width="16" height="16"><strong>易客</strong></div></div>
+    <label class="queue-search" for="inbox-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="inbox-search" aria-label="搜索会话、店铺或消息" placeholder="搜索买家、店铺或消息" autocomplete="off" spellcheck="false"><kbd aria-hidden="true" id="search-shortcut">Ctrl K</kbd></label>
+    <span id="mode" class="shell-mode" aria-live="polite"></span>
+  </header>
+  <div class="shell">
+    <nav class="yk-nav" aria-label="工作台导航">
+      <div class="yk-nav-main tabs">
+        <button type="button" data-view="duty" aria-pressed="false" title="值守" aria-label="值守"><img src="assets/v6/ic-bot.webp" alt="" width="26" height="26"><span>值守</span><em class="yk-count" id="nav-duty-count" hidden></em></button>
+        <button type="button" data-view="channel" aria-pressed="false" title="店铺" aria-label="店铺"><img src="assets/v6/ic-store.webp" alt="" width="26" height="26"><span>店铺</span></button>
+        <button type="button" data-view="inbox" aria-pressed="false" title="会话" aria-label="会话"><img src="assets/v6/ic-chat.webp" alt="" width="26" height="26"><span>会话</span></button>
+        <button type="button" data-view="ticket" aria-pressed="false" title="售后" aria-label="售后"><img src="assets/v6/ic-return.webp" alt="" width="26" height="26"><span>售后</span></button>
+        <button type="button" data-view="knowledge" aria-pressed="false" title="知识" aria-label="知识"><img src="assets/v6/ic-book.webp" alt="" width="26" height="26"><span>知识</span></button>
+        <button type="button" data-view="report" aria-pressed="false" title="数据" aria-label="数据"><img src="assets/v6/ic-chart.webp" alt="" width="26" height="26"><span>数据</span></button>
+        <button type="button" data-view="recent" aria-pressed="false" title="最近" aria-label="最近"><img src="assets/v6/ic-order.webp" alt="" width="26" height="26"><span>最近</span></button>
+      </div>
+      <div class="yk-nav-foot">
+        <div id="shell-actions"></div>
+        <button type="button" data-view="appearance" aria-pressed="false" title="设置" aria-label="设置"><img src="assets/v6/ic-gear.webp" alt="" width="26" height="26"><span>设置</span></button>
+        <button type="button" id="account-card" class="yk-me" title="账号与登录" aria-label="账号与登录"><span class="yk-me-av" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg></span><span class="sr-only"><span id="auth-user">当前账号</span><small id="auth-role"></small></span></button>
+        <button id="auth-logout" class="yk-ib yk-out" type="button" aria-label="退出登录" title="退出登录"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 3.8H5a1.8 1.8 0 0 0-1.8 1.8v12.8A1.8 1.8 0 0 0 5 20.2h4.5M14.5 7.7l4.3 4.3-4.3 4.3m4.1-4.3H8"/></svg></button>
+      </div>
+    </nav>
+    <aside class="yk-shops" id="hub-context" aria-label="店铺">
+      <header class="yk-shops-h">
+        <button id="channel-disclosure" type="button" aria-label="店铺列表" aria-controls="shops" aria-expanded="true"><span>店铺</span><small id="rail-channel-count"></small></button>
+        <button type="button" id="channel-filter-toggle" class="yk-ib" aria-expanded="false" aria-controls="channel-filter-line" aria-label="筛选店铺" title="筛选店铺"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+        <button id="add-shop" class="yk-ib" type="button" aria-label="添加店铺" title="添加店铺"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <button id="rail-width" class="yk-ib" type="button" aria-label="收起店铺列" aria-controls="hub-context" title="收起店铺列" aria-expanded="true"><svg aria-hidden="true"><use href="#i-sidebar"/></svg></button>
+      </header>
+      <div id="channel-filter-line" hidden><input id="channel-filter" type="search" placeholder="按店铺或平台筛选" aria-label="按店铺或平台筛选" autocomplete="off"><button id="channel-filter-clear" type="button" aria-label="清除渠道筛选" title="清除筛选">×</button></div>
+      <div id="shops" aria-label="店铺"></div>
+      <button id="archived-shops" type="button" hidden></button>
+      <footer class="hub-account yk-shops-f"><img src="assets/v6/st-duty.webp" alt="" width="24" height="24"><div><b>小易当班</b><small id="duty-summary">—</small></div></footer>
+      <div class="yk-hidden" hidden><button id="nav-fold" type="button" aria-expanded="true"></button><div id="hub-functions"></div></div>
+      <div id="sidebar-splitter" tabindex="0" role="separator" aria-orientation="vertical" aria-label="店铺列宽度" aria-controls="hub-context" aria-valuemin="200" aria-valuemax="420" aria-valuenow="248" title="拖动调整店铺列；双击恢复默认"></div>
+    </aside>
+    <main class="channel-workspace" id="channel-workspace">
+      <header class="channel-header"><div><h1 id="channel-name">渠道工作区</h1><p id="channel-platform"></p></div><div class="channel-controls"><button id="pdd-read-current" class="btn ghost" type="button" aria-haspopup="dialog" title="在官方后台先打开要查看的买家" hidden disabled>只查看当前会话</button><button id="wf-back-to-chat" class="btn ghost" type="button" hidden>返回待发送会话</button><button id="channel-preview" class="btn ghost" hidden>返回本地预览</button><button id="channel-start" class="btn primary" hidden>打开官方后台</button></div></header>
+      <nav class="channel-browser-tools" aria-label="渠道浏览器工具栏">
+        <strong class="cb-app-name">内嵌浏览器</strong>
+        <div id="cb-tabs" class="cb-tabs" role="tablist" aria-label="渠道页签" hidden>
+          <button id="cb-tab-main" class="cb-tab" type="button" role="tab" data-tab="main" aria-selected="true">客服工作台</button>
+          <button id="cb-tab-admin" class="cb-tab" type="button" role="tab" data-tab="admin" aria-selected="false">商家后台</button>
+        </div>
+        <div class="cb-navigation">
+          <button id="cb-back" title="后退" aria-label="浏览器后退" disabled><svg viewBox="0 0 20 20"><path d="m10.8 4.4-5.6 5.6 5.6 5.6"/></svg></button>
+          <button id="cb-forward" title="前进" aria-label="浏览器前进" disabled><svg viewBox="0 0 20 20"><path d="m8.8 4.4 5.6 5.6-5.6 5.6"/></svg></button>
+          <button id="cb-reload" title="刷新当前页" aria-label="刷新当前网页" disabled><svg viewBox="0 0 20 20"><path d="M15.9 8a6.2 6.2 0 1 0-.3 5.2M16 3.8V8h-4.2"/></svg></button>
+          <button id="cb-home" title="渠道首页" aria-label="转到渠道首页" disabled><svg viewBox="0 0 20 20"><path d="M2.7 8.9 10 3l7.3 5.9M4.5 8.6v7.8h4v-4.8h3v4.8h4V8.6"/></svg></button>
+        </div>
+        <button type="button" id="cb-source" class="cb-address" title="查看页面来源" aria-haspopup="dialog" aria-controls="cb-source-dialog" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 9v4"/><circle cx="10" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span id="cb-origin">页面来源</span></button>
+        <span id="cb-state" role="status" aria-live="polite"></span>
+        <button id="cb-collapse" type="button" aria-label="收起浏览器" title="收起浏览器，保留网页" hidden>收起浏览器</button>
+      </nav>
+      <dialog id="cb-source-dialog" aria-labelledby="cb-source-title"><form method="dialog"><h2 id="cb-source-title">页面来源</h2><p id="cb-source-description"></p><dl><dt id="cb-source-location-label">当前位置</dt><dd><bdi id="cb-source-location" dir="ltr"></bdi></dd></dl><button class="btn" type="submit" autofocus>关闭</button></form></dialog>
+      <dialog id="pdd-official-history" aria-labelledby="pdd-official-title" aria-describedby="pdd-official-note"><form method="dialog"><h2 id="pdd-official-title">当前官方会话 · 仅查看</h2><p id="pdd-official-note">这里显示官方页面当前打开的会话，不与原记录合并，也不会发送消息或恢复接待。</p><ol id="pdd-official-messages" aria-label="官方会话消息"></ol><button type="submit" class="btn" autofocus>关闭</button></form></dialog>
+      <div id="pdd-preview-error" class="pdd-preview-error" role="status" hidden></div>
+      <div class="browser-body"><div id="channel-host" aria-label="渠道浏览器" data-active="false" data-preview="true" data-live-approved="false">
+        <section id="cb-launcher" class="cb-launcher" aria-label="打开渠道浏览器" hidden>
+          <svg class="cb-window-icon" aria-hidden="true"><use href="#i-channel-sheet"/></svg>
+          <h2 id="cb-launch-heading">打开渠道后台</h2>
+          <p id="cb-launch-description">登录后会话自动接入 AI 客服</p>
+          <div class="cb-entry-actions"><button id="cb-launch" class="btn primary" type="button">打开店铺后台</button></div>
+        </section>
+        <div class="channel-placeholder"><svg class="cb-state-icon" aria-hidden="true"><use class="cb-empty-glyph" href="#i-channel-empty"/><use class="cb-loading-glyph" href="#i-channel-sheet"/><use class="cb-error-glyph" href="#i-channel-error"/></svg><strong id="channel-empty-title">还没有店铺</strong><p id="channel-status" role="status">载入中</p><button id="channel-empty-add" class="btn primary" hidden>添加店铺</button><button id="channel-jd-admin" class="btn primary" type="button" hidden>切到京麦后台</button><button id="channel-retry" class="btn ghost" hidden>重新加载</button></div>
+      </div><section id="shop-onboarding" class="shop-onboarding" hidden aria-live="polite" aria-label="新店初始化向导"></section></div>
+    </main>
+    <main class="layout" id="inbox" hidden>
+      <aside class="side" aria-label="会话">
+        <header class="queue-header"><h2 id="queue-title">会话</h2><button type="button" class="btn ghost queue-narrow-control" id="queue-current">返回当前会话</button></header>
+        <section class="conv-pane" aria-label="会话列表">
+          <div class="queue-summary">
+            <div class="queue-scope-line"><button type="button" id="inbox-all" class="queue-scope" aria-pressed="true" title="切换全部渠道或当前渠道"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-2.8-5H5.8L3 10Zm2 0v9h14v-9M9 19v-5h6v5"/></svg><span id="scope-name">全部渠道</span></button></div>
+            <div class="queue-totals" role="group" aria-label="按接待状态筛选">
+              <button type="button" data-queue="unread" aria-pressed="false" title="仍有未读消息的会话数"><strong id="q-unread">0</strong><span>未读</span></button>
+              <button type="button" data-queue="review" aria-pressed="false" title="已保存或本次起草、尚未核对的会话数"><strong id="q-review">0</strong><span>待核</span></button>
+              <button type="button" data-queue="handoff" aria-pressed="false" title="已进入本机人工队列的会话数"><strong id="q-handoff">0</strong><span>待人工</span></button>
+            </div>
+            <div id="queue-data-issue" hidden><span id="queue-data-label" role="status"></span><button id="queue-retry-data" type="button">重新读取</button></div>
+            <div class="queue-section-head"><span id="queue-results">会话 · <span id="queue-count">0</span></span><button id="queue-clear" class="btn ghost" type="button" hidden>清除筛选</button></div>
+          </div>
+          <div id="conversations" class="pane-body"></div>
+        </section>
+      </aside>
+      <section class="chat-pane" aria-label="对话">
+        <div class="pane-head chat-head">
+          <button type="button" id="queue-show" class="btn ghost queue-narrow-control">会话列表</button><div class="chat-heading"><h1 id="chat-title">客服接待</h1><span id="chat-shop" class="muted-small" hidden></span></div>
+          <div class="chat-actions">
+            <button type="button" class="conv-more chat-more" id="chat-more" aria-haspopup="menu" aria-controls="conversation-actions" aria-expanded="false" aria-label="当前会话操作" title="当前会话操作" hidden>•••</button>
+            <button id="toggle-details" class="icon-button" aria-label="接待资料" aria-controls="details" aria-expanded="false" title="接待资料"><svg><use href="#i-panel"/></svg></button>
+          </div>
+        </div>
+        <div id="messages" class="messages"></div>
+        <div class="composer" id="composer" hidden>
+          <div id="wf-controls" class="wf-controls"><span id="wf-badge">待核对</span><button id="wf-evidence" class="btn ghost" type="button">查看依据</button><button id="wf-takeover" class="btn ghost" type="button" title="人工接管此会话，暂停 AI 自动回复" hidden>人工接管</button><button id="wf-handoff" class="btn ghost" type="button">转人工</button><button id="wf-transfer" class="btn ghost" type="button" title="把这位买家转给店里其他在线客服（飞鸽转接）" hidden>转接</button></div>
+          <div class="composer-head">
+            <div class="compose-tools">
+              <span class="tool-select"><svg><use href="#i-book"/></svg><select id="insert-snippet" aria-label="插入快捷话术"><option value="">快捷话术</option></select></span>
+              <button id="regen" class="btn ghost" title="重新生成回复草稿"><svg viewBox="0 0 24 24"><path d="m12 4 2 5 5 2-5 2-2 5-2-5-5-2 5-2zm7 12 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg>重新生成</button>
+              <button id="wf-xiaotu" class="btn ghost" type="button" hidden disabled>用小途起草</button>
+              <button id="make-ticket" class="btn ghost" title="新建工单" aria-label="新建工单"><svg><use href="#i-task"/></svg>建工单</button>
+            </div>
+          </div>
+          <label class="sr-only" for="draft">回复草稿</label>
+          <textarea id="draft" class="draft-input" placeholder="输入回复…" rows="1" wrap="soft" aria-describedby="wf-input-hint wf-length" spellcheck="false"></textarea>
+          <div class="composer-actions">
+            <div class="wf-compose-info"><span id="draft-source" class="muted-small"></span><small id="wf-save-status" role="status"></small><button type="button" class="btn ghost" id="wf-retry-save" hidden>重试保存</button><small id="wf-input-hint"></small><small id="wf-length" hidden></small></div>
+            <button id="send-image" class="btn ghost" title="从本机选择图片发给买家（仅官方后台会话）" hidden>图片</button>
+            <button id="send-video" class="btn ghost" title="从本机选择视频发给买家（仅官方后台会话）" hidden>视频</button>
+            <button id="send" class="btn primary" title="⌘/Ctrl + Enter">发送</button>
+          </div>
+        </div>
+      </section>
+      <aside id="details" class="details" aria-label="接待资料" hidden>
+        <div class="pane-head"><h2>接待资料</h2></div>
+        <div class="details-body">
+          <section class="context-block"><h3>接待店铺</h3><strong id="shop-name">未选择店铺</strong><p id="detail-platform" class="muted-small"></p><div id="detail-shop-ops" class="shop-ops" hidden></div></section>
+          <section class="context-block" id="detail-history" hidden><h3>本次会话</h3><dl class="facts">
+            <div><dt>消息记录</dt><dd id="detail-count"></dd></div>
+            <div><dt>回复方式</dt><dd id="detail-delivery"></dd></div>
+          </dl></section>
+          <section class="context-block" id="detail-orders" hidden><h3>买家订单</h3><div id="detail-order-list" class="order-list" aria-live="polite"></div></section>
+          <section class="context-block"><h3>售后跟进</h3><div id="detail-tickets" class="support-list"></div></section>
+          <section class="context-block"><h3>处理记录</h3><ul id="wf-trail"></ul></section><section class="context-block"><h3>回复设置</h3><p id="ai-mode" class="muted-small">—</p></section>
+        </div>
+        <footer class="context-actions"><button id="login" class="btn ghost">打开官方后台 ↗</button><button id="refresh" class="btn ghost">刷新会话</button><p id="login-note" class="muted-small" hidden>该平台请在官方客户端操作。</p></footer>
+      </aside>
+    </main>
+    <section id="module" class="module" hidden></section>
+  </div>
+  <dialog id="wf-dialog" aria-labelledby="wf-dialog-title">
+    <h2 id="wf-dialog-title">确认回复</h2><p id="wf-recipient"></p>
+    <h3>接待判断</h3><p id="wf-note"></p>
+    <h3>参考知识</h3><div id="wf-sources"></div>
+    <section id="wf-preview"><h3>回复内容</h3><p id="wf-copy"></p></section><p id="wf-effect"></p>
+      <footer><button id="wf-cancel" class="btn ghost" type="button">返回编辑</button><button id="wf-confirm" class="btn primary" type="button">确认</button></footer>
+  </dialog>
+  <dialog id="product-pull-log-dialog" class="pull-log-dialog" aria-labelledby="pull-log-title" aria-describedby="pull-log-subtitle">
+    <header class="pull-log-head">
+      <div class="pull-log-head-main">
+        <h2 id="pull-log-title">商品同步日志</h2>
+        <p id="pull-log-subtitle" class="pull-log-subtitle"></p>
+      </div>
+      <button type="button" id="pull-log-close" class="btn ghost pull-log-close" aria-label="关闭">关闭</button>
+    </header>
+    <div id="pull-log-body" class="pull-log-body" aria-live="polite"></div>
+    <footer class="pull-log-foot">
+      <span id="pull-log-retention" class="pull-log-retention"></span>
+      <span class="pull-log-actions">
+        <button type="button" id="pull-log-clear" class="btn ghost">清空本店日志</button>
+        <button type="button" id="pull-log-done" class="btn primary">关闭</button>
+      </span>
+    </footer>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <header><h2 id="editor-title"></h2><button type="button" id="editor-cancel-top" class="btn ghost editor-close" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <div id="editor-fields"></div>
+      <p id="editor-error" class="error-line" role="alert"></p>
+      <footer class="editor-foot"><button type="button" id="editor-cancel" class="btn ghost">取消</button><button class="btn primary">保存</button></footer>
+    </form>
+  </dialog>
+  <div id="conversation-actions" class="conv-actions-menu" role="menu" aria-labelledby="conversation-actions-title" hidden></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="yk-ui.js"></script>
+  <script src="channel-identity.js"></script>
+  <script src="channel-desk.js"></script>
+  <script src="inbox-queue.js"></script>
+  <script src="duty.js"></script>
+  <script src="conversation-actions.js"></script>
+  <script src="case-picker.js"></script>
+  <script src="ai-workflow.js"></script>
+  <script src="business-pages.js"></script>
+  <script src="recent-history.js"></script>
+  <script src="appearance-settings.js"></script>
+  <script src="settings-center.js"></script>
+  <script src="feige-tools.js"></script>
+  <script src="shop-onboarding.js"></script>
+  <script src="product-pull-log.js"></script>
+  <script src="app.js"></script>
+  <script src="auth-visibility.js"></script>
+  <script src="login-accounts.js"></script>
+  <script src="auth-shell.js"></script>
+  <script src="billing-meter.js"></script>
+</body>
+</html>

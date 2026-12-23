@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>易客 AI · 电商客服工作台</title>
+<meta name="description" content="抖店、拼多多多店会话聚合，AI 查商品、查订单、看图起草回复；售后与投诉直接转人工。Windows / macOS 客户端内测中。">
+<meta name="theme-color" content="#0e1828">
+<link rel="icon" href="assets/favicon.webp" type="image/webp">
+<link rel="stylesheet" href="assets/site.css?v=8e54d975">
+<script src="assets/config.js?v=8e54d975" defer></script>
+<script src="assets/site.js?v=8e54d975" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="./"><img src="assets/yike-mark.svg" alt="" width="34" height="28">易客 AI</a>
+  <nav class="nav" aria-label="主导航"><a href="product/">产品</a><a href="pricing/">价格</a><a href="download/">下载</a><a href="help/">帮助</a></nav>
+  <div class="top-cta"><a class="btn btn-outline btn-sm" href="/admin/">后台登录</a><a class="btn btn-ink btn-sm" href="#contact">申请试用</a>
+   <button class="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false">≡</button></div>
+ </div>
+</header>
+<main id="main">
+<section class="hero2" aria-labelledby="hero-title">
+ <div class="wrap">
+  <h1 class="mega" id="hero-title">
+   <span class="ln"><span class="ai">AI<img class="brush" src="assets/img/brush.webp" alt="" width="520" height="60"></span>接待<span class="bubble"><span class="bubble-t" data-words="抖店,拼多多,多家店">抖店</span></span>买家</span>
+   <span class="ln">从一个窗口<img class="inline-ico" src="assets/icons/headset.webp" alt="" width="144" height="144">开始</span>
+  </h1>
+  <p class="hero-sub">送达回执<i>·</i>发送前回读防抢答<i>·</i>售后与投诉直转人工<i>·</i>不存店铺密码</p>
+  <div class="hero-btns"><a class="btn btn-ink btn-xl" href="#contact">申请试用</a><a class="btn btn-outline btn-xl" href="product/">了解产品</a></div>
+  <div class="ptabs" role="tablist" aria-label="产品功能">
+   <button type="button" role="tab" id="pt-1" aria-controls="pp-1" aria-selected="true">AI 客服</button>
+   <button type="button" role="tab" id="pt-2" aria-controls="pp-2" aria-selected="false" tabindex="-1">回复规则</button>
+   <button type="button" role="tab" id="pt-3" aria-controls="pp-3" aria-selected="false" tabindex="-1">智能工单</button>
+   <button type="button" role="tab" id="pt-4" aria-controls="pp-4" aria-selected="false" tabindex="-1">运营后台</button>
+  </div>
+  <div class="stage">
+   <div class="stage-panel" role="tabpanel" id="pp-1" aria-labelledby="pt-1"><div class="shot"><picture><source media="(max-width:768px)" srcset="assets/img/m-chat.webp" width="318" height="580"><img src="assets/img/inbox.webp" alt="易客收件箱：左侧三家店铺，中间是全部会话与未读、草稿待核、待人工计数，右侧打开一位买家的对话，底部是按商品知识起草的回复" width="1120" height="720" fetchpriority="high"></picture></div></div>
+   <div class="stage-panel" role="tabpanel" id="pp-2" aria-labelledby="pt-2" hidden><div class="shot shot-fit"><img src="assets/img/settings-reply-panel.webp" alt="本店回复规则：欢迎语、避让人工、转人工关键词、自动接待开关" width="1580" height="1340" loading="lazy"></div></div>
+   <div class="stage-panel" role="tabpanel" id="pp-3" aria-labelledby="pt-3" hidden><div class="shot shot-fit"><img src="assets/img/ticket-main.webp" alt="智能工单：售后类型、状态与处理记录" width="1632" height="1290" loading="lazy"></div></div>
+   <div class="stage-panel" role="tabpanel" id="pp-4" aria-labelledby="pt-4" hidden><div class="shot shot-fit"><img src="assets/img/admin-overview.webp" alt="易客后台概览：用量趋势、用途构成、服务健康与额度预警" width="1440" height="982" loading="lazy"></div></div>
+  </div>
+  <p class="hero-foot small">截图为离线演示，店铺与买家均为虚构</p>
+ </div>
+</section>
+
+<section class="sec-l" aria-label="关键数字">
+ <div class="wrap">
+  <div class="stats">
+   <div class="stat"><div class="num">≈15<small>秒</small></div><h3 class="h4">发现店铺掉线</h3><p>自动重连一次，并弹系统通知</p></div>
+   <div class="stat"><div class="num">4<small>秒</small></div><h3 class="h4">有人操作就让开</h3><p>官方页面有人工操作时不自动发</p></div>
+   <div class="stat"><div class="num">0<small>次</small></div><h3 class="h4">售后、投诉转人工</h3><p>不调用模型、不扣算力，不替店铺做承诺</p></div>
+   <div class="stat"><div class="num">4<small>种工具</small></div><h3 class="h4">起草前先查资料</h3><p>商品、订单、知识库、买家图片</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec-l bg-soft" aria-labelledby="plat-title">
+ <div class="wrap">
+  <div class="sec-head"><h2 class="h2" id="plat-title">接入的平台</h2><p class="lead">抖店已在真实店铺实测收发；拼多多已接通会话与售后动作；其余平台陆续开放。</p></div>
+  <ul class="logos">
+   <li class="logo"><img src="assets/platforms/douyin.webp" alt="" width="48" height="48"><b>抖店</b><span class="tag tag-ok">已接入</span></li>
+   <li class="logo"><img src="assets/platforms/pdd.webp" alt="" width="48" height="48"><b>拼多多</b><span class="tag tag-ok">已接入</span></li>
+   <li class="logo wip"><img src="assets/platforms/taobao.webp" alt="" width="48" height="48"><b>淘宝</b><span class="tag tag-wip">接入中</span></li>
+   <li class="logo wip"><img src="assets/platforms/jd.webp" alt="" width="48" height="48"><b>京东</b><span class="tag tag-wip">接入中</span></li>
+   <li class="logo wip"><img src="assets/platforms/kuaishou.webp" alt="" width="48" height="48"><b>快手</b><span class="tag tag-wip">接入中</span></li>
+   <li class="logo wip"><img src="assets/platforms/xhs.webp" alt="" width="48" height="48"><b>小红书</b><span class="tag tag-wip">接入中</span></li>
+   <li class="logo wip"><img src="assets/platforms/wechat.webp" alt="" width="48" height="48"><b>视频号</b><span class="tag tag-wip">接入中</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="ai-title">
+ <div class="wrap">
+  <div class="sec-head"><h2 class="h2" id="ai-title">AI 先查资料，<span class="hl">再起草回复</span></h2><p class="lead">每条草稿都能看到依据。自动接待关着时，草稿等你核对后再发。</p></div>
+  <div class="stage evid"><div class="shot shot-fit"><img src="assets/img/evidence.webp" alt="回复依据：命中本店商品知识，引用实木置物架尺寸" width="918" height="547" loading="lazy"></div></div>
+  <div class="feats mt-64">
+   <div class="feat"><img src="assets/icons/product.webp" alt="" width="64" height="64"><h3 class="h4">查商品</h3><p>按关键词查在售商品的价格、库存、销量与活动。</p></div>
+   <div class="feat"><img src="assets/icons/order.webp" alt="" width="64" height="64"><h3 class="h4">查订单</h3><p>当前买家最近的订单状态、商品、金额与物流。</p></div>
+   <div class="feat"><img src="assets/icons/knowledge.webp" alt="" width="64" height="64"><h3 class="h4">知识库</h3><p>本店整理的尺寸、材质、发货与退换规则，抖店另并入飞鸽快捷短语。</p></div>
+   <div class="feat"><img src="assets/icons/vision.webp" alt="" width="64" height="64"><h3 class="h4">识图</h3><p>买家发来的最近 2 张图片，一起交给识图模型。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="guard-title">
+ <div class="wrap">
+  <div class="sec-head"><h2 class="h2" id="guard-title">不抢答、不串号，<span class="hl">掉线有人管</span></h2><p class="lead">一条消息从进线到「对方已收到」，每一步都有判断和记录。</p></div>
+  <div class="grid items-center">
+   <div class="c-7">
+    <div class="deep-log" role="list" aria-label="一条消息的处理过程（示意）">
+     <div class="log-row" role="listitem"><time>23:14:02</time><span class="who">买家</span><span class="what">「四层的放 1 米宽阳台可以吗？高度多少？」</span></div>
+     <div class="log-row" role="listitem"><time>23:14:02</time><span class="who">易客</span><span class="what">归入青禾家居旗舰店待回复；转人工词未命中</span></div>
+     <div class="log-row" role="listitem"><time>23:14:03</time><span class="who">AI · 查商品</span><span class="what"><code>search_products("置物架")</code> 在售 2 款</span></div>
+     <div class="log-row" role="listitem"><time>23:14:03</time><span class="who">AI · 知识库</span><span class="what">命中「实木置物架尺寸」</span></div>
+     <div class="log-row" role="listitem"><time>23:14:09</time><span class="who">易客 · 回读</span><span class="what">最后一条仍是这位买家，没被抢答 → 发送</span></div>
+     <div class="log-row ok" role="listitem"><time>23:14:10</time><span class="who">平台回执</span><span class="what"><b>对方已收到</b></span></div>
+     <div class="log-row stop" role="listitem"><time>23:20:31</time><span class="who">转人工</span><span class="what">「层板裂了怎么处理」→ 售后诉求，不调模型，建工单</span></div>
+    </div>
+    <p class="small mt-16">示意数据；流程与回执状态来自抖店真实店铺实测。</p>
+   </div>
+   <div class="c-5 m-hide"><div class="shot"><img src="assets/img/settings-reply-panel.webp" alt="AI 接待设置：AI 接待开关、避让人工、转人工规则与触发词、欢迎语" width="790" height="670" loading="lazy"></div></div>
+  </div>
+  <div class="feats c3 mt-64">
+   <div class="feat"><img src="assets/icons/shield.webp" alt="" width="64" height="64"><h3 class="h4">防重复回复</h3><p>会话已被其他客服或别的工具回过，就跳过这条。</p></div>
+   <div class="feat"><img src="assets/icons/yield.webp" alt="" width="64" height="64"><h3 class="h4">避让人工</h3><p>4 秒内有人在官方客服台操作，本轮不自动发送。</p></div>
+   <div class="feat"><img src="assets/icons/delivered.webp" alt="" width="64" height="64"><h3 class="h4">送达回执</h3><p>显示平台回传的状态：已发出、对方已收到、失败。</p></div>
+   <div class="feat"><img src="assets/icons/welcome.webp" alt="" width="64" height="64"><h3 class="h4">欢迎语只发首条</h3><p>新会话第一条才发；平台自带的欢迎语也算数。</p></div>
+   <div class="feat"><img src="assets/icons/bell.webp" alt="" width="64" height="64"><h3 class="h4">掉线提醒</h3><p>约 15 秒发现登录失效，自动重连一次并弹通知。</p></div>
+   <div class="feat"><img src="assets/icons/refresh.webp" alt="" width="64" height="64"><h3 class="h4">卡消息自动刷新</h3><p>客服台长时间没有新消息时，自动刷新一次。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="as-title">
+ <div class="wrap grid items-center">
+  <div class="c-5">
+   <span class="kicker">售后</span>
+   <h2 class="h2" id="as-title">售后单按平台规则提交</h2>
+   <p class="lead mt-16">拼多多六种售后动作在易客里直接发起，提交前先按平台规则拦一遍。抖店的售后诉求记成工单，到抖店后台处理。</p>
+   <ul class="chips"><li>退款</li><li>退货退款</li><li>补发</li><li>换货</li><li>维修</li><li>同意改地址</li></ul>
+   <ol class="rules">
+    <li><span>1</span><div><b>已有售后</b><p>同一订单默认不重复提交</p></div></li>
+    <li><span>2</span><div><b>订单未发货</b><p>只能退款，其余类型一律拦下</p></div></li>
+    <li><span>3</span><div><b>平台不支持</b><p>直接拒绝，并列出这笔订单可用的类型</p></div></li>
+   </ol>
+  </div>
+  <div class="c-7">
+   <div class="as-shot m-hide">
+    <div class="shot shot-float m-hide"><img src="assets/img/ticket-main.webp" alt="智能工单：补发、改地址、质量问题退款等售后事项，可编辑与记为已核对" width="816" height="645" loading="lazy"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec bg-blue" aria-labelledby="adm-title">
+ <div class="wrap">
+  <div class="sec-head"><h2 class="h2" id="adm-title">账号、额度、用量，<span class="hl">一个后台管住</span></h2><p class="lead">管理员在浏览器里打开后台，给每个人开号、设每日 AI 额度，看调用量和失败率。</p></div>
+  <div class="shot m-hide"><img src="assets/img/admin-overview.webp" alt="易客后台概览：今日 token、失败率、平均延迟、账号数、默认每日额度，近 30 天每日用量和今日用量排行" width="1192" height="813" loading="lazy"></div>
+  <div class="feats mt-64">
+   <div class="feat"><img src="assets/icons/account.webp" alt="" width="64" height="64"><h3 class="h4">账号</h3><p>建号、停用、强制下线、重置密码。</p></div>
+   <div class="feat"><img src="assets/icons/quota.webp" alt="" width="64" height="64"><h3 class="h4">额度</h3><p>按人设每日上限，设 0 即停用 AI，立即生效。</p></div>
+   <div class="feat"><img src="assets/icons/chart.webp" alt="" width="64" height="64"><h3 class="h4">用量</h3><p>1–90 天的调用、token、失败率、耗时、图片数。</p></div>
+   <div class="feat"><img src="assets/icons/audit.webp" alt="" width="64" height="64"><h3 class="h4">审计</h3><p>最近 200 条管理操作：谁、何时、对谁、做了什么。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="mx-title">
+ <div class="wrap">
+  <div class="sec-head"><h2 class="h2" id="mx-title">各平台做到了哪一步</h2><p class="lead">只写已经做到的。「接入中」的平台可以在客户端里添加店铺、打开官方后台，自动收发还没开放。</p></div>
+  <div class="table-box"><div class="table-scroll">
+   <table class="tbl tbl-stack">
+    <thead><tr><th scope="col">平台</th><th scope="col">状态</th><th scope="col">收发消息</th><th scope="col">AI 起草 · 自动接待</th><th scope="col">售后动作</th></tr></thead>
+    <tbody>
+     <tr><th scope="row"><span class="plat"><img src="assets/platforms/douyin.webp" alt="" width="32" height="32">抖店（飞鸽）</span></th><td><span class="tag tag-ok">已接入</span></td><td data-k="收发">文字、图片、商品卡片<small>带送达回执</small></td><td data-k="AI">查商品、订单、快捷短语，识图</td><td data-k="售后" class="muted">记成工单，到抖店后台处理</td></tr>
+     <tr><th scope="row"><span class="plat"><img src="assets/platforms/pdd.webp" alt="" width="32" height="32">拼多多</span></th><td><span class="tag tag-ok">已接入</span></td><td data-k="收发">文字</td><td data-k="AI">按本店知识起草</td><td data-k="售后">退款、退货退款、补发、换货、维修、同意改地址</td></tr>
+     <tr class="tr-wip"><th scope="row"><span class="plat"><img src="assets/platforms/taobao.webp" alt="" width="32" height="32">淘宝 / 千牛</span></th><td><span class="tag tag-wip">接入中</span></td><td class="muted no-m" colspan="3" rowspan="5">可在客户端添加店铺、打开官方后台；自动收发与 AI 接待开发中</td></tr>
+     <tr class="tr-wip"><th scope="row"><span class="plat"><img src="assets/platforms/jd.webp" alt="" width="32" height="32">京东 / 京麦</span></th><td><span class="tag tag-wip">接入中</span></td></tr>
+     <tr class="tr-wip"><th scope="row"><span class="plat"><img src="assets/platforms/kuaishou.webp" alt="" width="32" height="32">快手小店</span></th><td><span class="tag tag-wip">接入中</span></td></tr>
+     <tr class="tr-wip"><th scope="row"><span class="plat"><img src="assets/platforms/xhs.webp" alt="" width="32" height="32">小红书</span></th><td><span class="tag tag-wip">接入中</span></td></tr>
+     <tr class="tr-wip"><th scope="row"><span class="plat"><img src="assets/platforms/wechat.webp" alt="" width="32" height="32">视频号 / 微信小店</span></th><td><span class="tag tag-wip">接入中</span></td></tr>
+    </tbody>
+   </table>
+  </div></div>
+ </div>
+</section>
+
+<section class="cta sec" id="contact" aria-labelledby="contact-title">
+ <div class="wrap">
+  <h2 class="h2" id="contact-title">先用一家店，把流程跑通</h2>
+  <p class="lead">Windows / macOS 客户端内测中。告诉我们店铺所在平台、店铺数和客服人数，我们开通试用账号并协助接入。</p>
+  <div class="btn-row"><a class="btn btn-ink btn-lg" href="#contact-info">申请试用</a><a class="btn btn-outline btn-lg" href="pricing/">查看价格</a></div>
+  <div class="contact" id="contact-info" data-contact><span class="pending">商务联系方式即将公布</span></div>
+ </div>
+</section>
+
+</main>
+<footer class="foot">
+ <div class="wrap">
+  <div class="foot-grid">
+   <div><a class="brand" href="./"><img src="assets/yike-mark.svg" alt="" width="28" height="28">易客 AI</a>
+    <p>电商客服工作台。会话与知识库保存在本机；云端只记 AI 用量，不保存对话内容。</p></div>
+   <div><h4>产品</h4><ul><li><a href="product/#reception">接待</a></li><li><a href="product/#ai">AI 回复</a></li><li><a href="product/#aftersale">售后</a></li><li><a href="product/#admin">后台管理</a></li></ul></div>
+   <div><h4>平台</h4><ul><li><a href="product/#platforms">抖店</a></li><li><a href="product/#platforms">拼多多</a></li><li><a href="product/#platforms">更多平台接入中</a></li></ul></div>
+   <div><h4>开始使用</h4><ul><li><a href="pricing/">价格</a></li><li><a href="download/">下载</a></li><li><a href="help/">帮助中心</a></li><li><a href="#contact">申请试用</a></li></ul></div>
+   <div><h4>账号</h4><ul><li><a href="/admin/">后台登录</a></li><li><a href="help/#account">忘记密码</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 易客 AI</span><span id="icp" hidden></span></div>
+ </div>
+</footer>
+</body>
+</html>

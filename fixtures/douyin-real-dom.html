@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>抖店客服页（按 vendor 真实选择器构造）</title>
+<style>
+  body{font:13px/1.6 -apple-system,"PingFang SC",sans-serif;margin:0;display:flex;height:100vh;background:#f5f6f8}
+  .side{width:270px;background:#fff;border-right:1px solid #e6e8eb;overflow:auto}
+  .side h4{margin:0;padding:10px 12px;font-size:12px;color:#888;border-bottom:1px solid #eee}
+  .conv{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid #f2f3f5;cursor:pointer}
+  .conv:hover{background:#f7f8fa}
+  .conv.active{background:#eef4ff}
+  .nick{font-weight:600;flex:1}
+  .last{color:#8a8f99;font-size:12px}
+  .main{flex:1;display:flex;flex-direction:column}
+  .msg{max-width:70%;margin:8px 14px;padding:8px 11px;background:#fff;border:1px solid #e6e8eb;border-radius:10px}
+  .msg[data-from="me"]{margin-left:auto;background:#d9e7ff}
+  .editor{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #e6e8eb}
+  .editable{flex:1;min-height:52px;border:1px solid #dcdfe6;border-radius:8px;padding:8px}
+  .btn-send{padding:0 18px;border:0;border-radius:8px;background:#fe2c55;color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+  <div class="side">
+    <h4>会话</h4>
+    <div class="conv active" data-qa-id="qa-conversation-chat-item" data-uid="d-2001">
+      <span class="nick" data-qa-id="qa-conversation-nickname">晴天小店</span>
+      <span class="last">这个还有货吗</span>
+    </div>
+    <div class="conv" data-qa-id="qa-conversation-chat-item" data-uid="d-2002">
+      <span class="nick" data-qa-id="qa-conversation-nickname">Lily</span>
+      <span class="last">什么时候发货呀</span>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="history" style="flex:1;overflow:auto">
+      <div class="msg" data-qa-id="qa-message-item" data-from="buyer">这个还有货吗</div>
+      <div class="msg" data-qa-id="qa-message-item" data-from="me">亲，有货的，今天下单明天发</div>
+      <div class="msg" data-qa-id="qa-message-item" data-from="buyer">好的我看看</div>
+    </div>
+    <div class="editor">
+      <div class="editable" contenteditable="true" data-qa-id="qa-chat-input"></div>
+      <button class="btn-send" data-qa-id="qa-send-btn" id="send">发送</button>
+    </div>
+  </div>
+
+<script>
+  const ed = document.querySelector('[data-qa-id="qa-chat-input"]');
+  const hist = document.querySelector('.history');
+  document.getElementById('send').addEventListener('click', () => {
+    const text = (ed.textContent || '').trim(); if (!text) return;
+    const n = document.createElement('div');
+    n.className = 'msg'; n.setAttribute('data-qa-id', 'qa-message-item');
+    n.setAttribute('data-from', 'me'); n.textContent = text;
+    hist.appendChild(n); ed.textContent = '';
+  });
+  document.querySelectorAll('.conv').forEach((el) => el.addEventListener('click', () => {
+    document.querySelectorAll('.conv').forEach((x) => x.classList.remove('active'));
+    el.classList.add('active');
+  }));
+</script>
+</body>
+</html>

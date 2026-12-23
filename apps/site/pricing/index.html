@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>价格 · 易客 AI</title>
+<meta name="description" content="按店铺、坐席与 AI 算力计费的套餐，以及加店铺、加坐席、算力包。">
+<meta name="theme-color" content="#0e1828">
+<link rel="icon" href="../assets/favicon.webp" type="image/webp">
+<link rel="stylesheet" href="../assets/site.css?v=8e54d975">
+<script src="../assets/config.js?v=8e54d975" defer></script>
+<script src="../assets/site.js?v=8e54d975" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="../"><img src="../assets/yike-mark.svg" alt="" width="34" height="28">易客 AI</a>
+  <nav class="nav" aria-label="主导航"><a href="../product/">产品</a><a href="../pricing/" aria-current="page">价格</a><a href="../download/">下载</a><a href="../help/">帮助</a></nav>
+  <div class="top-cta"><a class="btn btn-outline btn-sm" href="/admin/">后台登录</a><a class="btn btn-ink btn-sm" href="#contact">申请试用</a>
+   <button class="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false">≡</button></div>
+ </div>
+</header>
+<main id="main">
+<section class="page-head center">
+ <div class="wrap">
+  <h1 class="display">按店铺、电脑和 <span class="hl">AI 算力</span>计费</h1>
+  <p class="lead">每档包含一定 AI 算力：AI 回复计 1 次，识图另计 1 次，欢迎语计 1 次（可关）；转人工不扣。算力不够可加购算力包。</p>
+ </div>
+</section>
+
+<section class="sec-l" aria-label="套餐对比">
+ <div class="wrap">
+  <div class="plans-box"><div class="table-scroll"><table class="plans" id="plans" aria-label="套餐对比"></table></div></div>
+  <div id="plans-m" class="plans-m"></div>
+  <noscript><p class="small">价格表需要启用 JavaScript 显示，也可以直接<a href="#contact">联系我们</a>获取报价。</p></noscript>
+  <p class="small mt-24">价格与额度以签约为准。员工子账号 = 主账号之外的易客登录账号；电脑登录数量按同时在线的电脑计。</p>
+ </div>
+</section>
+
+<section class="sec bg-soft" aria-labelledby="pt-title">
+ <div class="wrap">
+  <div class="sec-head"><h2 class="h2" id="pt-title">一次 AI 回复，<span class="hl">计一次算力</span></h2><p class="lead">AI 在一次回复里查商品、查订单、查知识库，都算这一次。调用失败不扣。</p></div>
+  <div class="grid">
+   <div class="c-6">
+    <table class="rate">
+     <thead><tr><th scope="col">动作</th><th scope="col">扣算力</th></tr></thead>
+     <tbody id="rate"></tbody>
+    </table>
+   </div>
+   <div class="c-6">
+    <div class="calc" id="calc">
+     <h3 class="h3">估一下每月要多少算力</h3>
+     <label>每天咨询的买家数<input id="c-buyers" type="number" inputmode="numeric" min="0" max="100000" value="80"></label>
+     <label>每位买家平均 AI 回复几轮<input id="c-turns" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="3"></label>
+     <label>带图片的消息占比（%）<input id="c-img" type="number" inputmode="numeric" min="0" max="100" value="10"></label>
+     <output for="c-buyers c-turns c-img"><span class="res"><span id="c-res">—</span><small>次 / 月</small></span><span class="fit" id="c-fit"></span></output>
+     <p class="small mt-16">按 30 天估算，转人工的会话不计入。</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="ad-title">
+ <div class="wrap">
+  <div class="sec-head"><h2 class="h2" id="ad-title">哪样不够，加哪样</h2><p class="lead">加购在任一付费套餐上叠加，随时生效。算力包先扣套餐内算力，用完再扣算力包。</p></div>
+  <div class="table-box"><table class="tbl addons">
+   <thead><tr><th scope="col">项目</th><th scope="col">价格</th><th scope="col">说明</th></tr></thead>
+   <tbody id="addons"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="sec bg-soft" aria-labelledby="pq-title">
+ <div class="wrap grid">
+  <div class="c-4"><h2 class="h2" id="pq-title">价格相关问题</h2><p class="lead mt-16">还有其他问题，见<a href="../help/">帮助中心</a>。</p></div>
+  <div class="c-8 faq">
+   <details><summary>试用要准备什么？</summary><div class="ans"><p>一台 Windows 或 Mac 电脑、一家已开通客服的抖店或拼多多店铺。试用账号由我们开通，14 天内含 500 算力。</p></div></details>
+   <details><summary>算力用完了会怎样？</summary><div class="ans"><p>当月不再调用 AI 起草和自动回复；收发消息、欢迎语、快捷短语、转人工照常可用。可以随时买算力包。</p></div></details>
+   <details><summary>坐席和店铺怎么算？</summary><div class="ans"><p>坐席是易客登录账号，一个坐席可以接待套餐内的所有店铺；店铺数按同时接入的店铺计算，移除后可换成别的店。</p></div></details>
+   <details><summary>淘宝、京东这些平台的店算不算店铺数？</summary><div class="ans"><p>算。不过这些平台还在接入中，目前只能在客户端里打开官方后台；自动收发开放前，建议先只接抖店和拼多多。</p></div></details>
+  </div>
+ </div>
+</section>
+
+<section class="cta sec" id="contact" aria-labelledby="contact-title">
+ <div class="wrap">
+  <h2 class="h2" id="contact-title">先用一家店，把流程跑通</h2>
+  <p class="lead">Windows / macOS 客户端内测中。告诉我们店铺所在平台、店铺数和客服人数，我们开通试用账号并协助接入。</p>
+  <div class="btn-row"><a class="btn btn-ink btn-lg" href="#contact-info">申请试用</a><a class="btn btn-outline btn-lg" href="../pricing/">查看价格</a></div>
+  <div class="contact" id="contact-info" data-contact><span class="pending">商务联系方式即将公布</span></div>
+ </div>
+</section>
+
+</main>
+<footer class="foot">
+ <div class="wrap">
+  <div class="foot-grid">
+   <div><a class="brand" href="../"><img src="../assets/yike-mark.svg" alt="" width="28" height="28">易客 AI</a>
+    <p>电商客服工作台。会话与知识库保存在本机；云端只记 AI 用量，不保存对话内容。</p></div>
+   <div><h4>产品</h4><ul><li><a href="../product/#reception">接待</a></li><li><a href="../product/#ai">AI 回复</a></li><li><a href="../product/#aftersale">售后</a></li><li><a href="../product/#admin">后台管理</a></li></ul></div>
+   <div><h4>平台</h4><ul><li><a href="../product/#platforms">抖店</a></li><li><a href="../product/#platforms">拼多多</a></li><li><a href="../product/#platforms">更多平台接入中</a></li></ul></div>
+   <div><h4>开始使用</h4><ul><li><a href="../pricing/">价格</a></li><li><a href="../download/">下载</a></li><li><a href="../help/">帮助中心</a></li><li><a href="#contact">申请试用</a></li></ul></div>
+   <div><h4>账号</h4><ul><li><a href="/admin/">后台登录</a></li><li><a href="../help/#account">忘记密码</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 易客 AI</span><span id="icp" hidden></span></div>
+ </div>
+</footer>
+</body>
+</html>

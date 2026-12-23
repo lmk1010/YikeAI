@@ -1,0 +1,26 @@
+/* The native compact sign-in sheet keeps its size; history floats over the form. */
+.auth-account-anchor{position:relative;min-width:0}
+.auth-account-anchor:has(#auth-history-toggle:not([hidden])) input{padding-inline-end:40px}
+#auth-history-toggle{position:absolute;inset:1px 2px auto auto;display:grid;place-items:center;width:35px;height:35px;padding:0;border:0;background:transparent;color:var(--yk-muted);border-radius:5px;cursor:pointer}
+#auth-history-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+#auth-history-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#auth-history-toggle:hover,#auth-history-toggle[aria-expanded=true]{background:var(--yk-inset);color:var(--yk-body)}
+#auth-history-toggle:focus-visible,#auth-account-pop button:focus-visible{outline:2px solid var(--yk-focus);outline-offset:-2px}
+#auth-account-pop{position:absolute;z-index:16;top:calc(100% + 5px);inset-inline:0;background:var(--yk-raised);border:1px solid var(--yk-stroke);border-radius:9px;padding:5px;box-shadow:0 8px 24px var(--yk-shadow);max-height:var(--auth-menu-height,180px);overflow-y:auto;overscroll-behavior:contain;scroll-padding:5px;font-size:12px;font-weight:450}
+#auth-account-pop[data-place=above]{top:auto;bottom:calc(100% + 5px)}
+.auth-history-heading,.auth-history-buttons{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.auth-history-heading{padding:2px 5px;color:var(--yk-muted);font-size:11px;min-height:25px}
+#auth-account-pop button{min-height:26px;padding:3px 7px;border:0;border-radius:5px;background:transparent;color:var(--yk-selected-text);font:inherit;cursor:pointer}
+#auth-account-pop button:hover:not(:disabled){background:var(--yk-hover)}
+#auth-account-pop ul{list-style:none;margin:0;padding:0}
+#auth-account-list [role=option],#auth-history-edit button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:32px;padding:4px 8px;border-radius:5px;cursor:pointer;line-height:1.35;color:var(--yk-ink)}
+#auth-account-list [role=option]:hover,#auth-account-list [data-active=true]{background:var(--yk-selected);color:var(--yk-selected-text)}
+#auth-account-list span,#auth-history-edit span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#auth-account-list small,#auth-history-edit small{flex:none;font:400 10px/1.4 var(--yk-type);color:var(--yk-muted)}
+#auth-history-edit small,#auth-history-forget{color:var(--yk-danger)!important}
+#auth-history-empty,#auth-history-prompt{margin:4px 7px 8px;color:var(--yk-body);line-height:1.45;overflow-wrap:anywhere}
+.auth-history-buttons{justify-content:flex-end}
+.auth-login-options{column-gap:14px;row-gap:3px}
+#auth-save-hint{font-size:11px;color:var(--yk-muted);line-height:1.45;margin-top:-6px}
+#auth-account-pop[hidden],#auth-account-pop [hidden],#auth-history-toggle[hidden],#auth-save-hint[hidden],#auth-reveal[hidden]{display:none}
+#auth-error[data-kind=info]:not(:empty){border:0;padding:0;color:var(--yk-muted)}

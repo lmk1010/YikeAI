@@ -1,0 +1,7 @@
+/*
+ * vendor: 来自智客AI v3.0.75 的注入脚本（逆向提取，仅内部研究用）
+ * 原始片段: 201-script.js (1166 字符)
+ * 分组: common
+ * 由 scripts/vendorize.js 自动导入，请勿手工修改。
+ */
+(function(){function v(e){if(!e)return false;var r=e.getBoundingClientRect();var s=getComputedStyle(e);return r.width>0&&r.height>0&&s.display!='none'&&s.visibility!='hidden';}function fire(e,t){e.dispatchEvent(new MouseEvent(t,{bubbles:true,cancelable:true,view:window}));}var p=Array.from(document.querySelectorAll('.transfer-popover')).find(v);if(!p)return 'POPOVER_MISSING';var nodes=Array.from(p.querySelectorAll('.transfer-popover__footer button,.transfer-popover__footer .kf-btn')).filter(v);var host=nodes.find(function(x){return ((x.innerText||x.textContent||'').trim().indexOf('转接')>=0);});if(!host)return 'CONFIRM_MISSING';var e=host.tagName=='BUTTON'?host:host.querySelector('button');if(!e)e=host;if(!v(e))return 'CONFIRM_NOT_VISIBLE';if(e.disabled||host.disabled||e.getAttribute('aria-disabled')=='true'||host.getAttribute('aria-disabled')=='true'||e.classList.contains('is-disabled')||host.classList.contains('is-disabled'))return 'CONFIRM_DISABLED';e.scrollIntoView({block:'center'});e.focus();fire(e,'pointerdown');fire(e,'mousedown');fire(e,'pointerup');fire(e,'mouseup');if(typeof e.click=='function')e.click();else fire(e,'click');return '1';})()

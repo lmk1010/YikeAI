@@ -1,0 +1,7 @@
+/*
+ * vendor: 来自智客AI v3.0.75 的注入脚本（逆向提取，仅内部研究用）
+ * 原始片段: 025-script.js (1134 字符)
+ * 分组: common
+ * 由 scripts/vendorize.js 自动导入，请勿手工修改。
+ */
+(function(){function c(e){if(!e)return false;e.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,cancelable:true,view:window}));e.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,cancelable:true,view:window}));e.click();return true;}function has(t){return (t.innerText||t.textContent||'').indexOf('@账号')>=0;}var a=Array.from(document.querySelectorAll('@转接入口选择器')).find(function(x){var s=x.innerText||x.title||x.getAttribute('aria-label')||'';return s.indexOf('转接')>=0||s.indexOf('转移')>=0||s.indexOf('人工')>=0||x.matches('@转接强制选择器');});c(a);setTimeout(function(){var i=Array.from(document.querySelectorAll('@转接输入选择器')).find(function(x){return x.offsetParent!==null;});if(i){i.focus();if('value' in i){i.value='@账号';i.dispatchEvent(new Event('input',{bubbles:true}));}else{i.innerText='@账号';i.dispatchEvent(new Event('input',{bubbles:true}));}}},200);setTimeout(function(){var b=Array.from(document.querySelectorAll('@转接账号选择器')).find(has);c(b);var ok=Array.from(document.querySelectorAll('@转接确认选择器')).find(function(x){var s=x.innerText||x.textContent||'';return s=='确定'||s=='确认'||s=='转接'||s=='转移';});c(ok);},600);return '1';})()

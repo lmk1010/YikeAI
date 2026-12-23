@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>拼多多商家后台（模拟页面）</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 13px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; height: 100vh; display: flex; flex-direction: column; background: #f5f6f8; color: #222; }
+  header { padding: 10px 14px; background: #fff; border-bottom: 1px solid #e6e8eb; font-weight: 600; display: flex; justify-content: space-between; }
+  header small { color: #8a8f99; font-weight: 400; }
+  .body { flex: 1; display: grid; grid-template-columns: 260px 1fr; min-height: 0; }
+  .convs { background: #fff; border-right: 1px solid #e6e8eb; overflow-y: auto; }
+  .conversation-item { padding: 10px 12px; border-bottom: 1px solid #f2f3f5; cursor: pointer; display: flex; gap: 8px; align-items: flex-start; }
+  .conversation-item:hover { background: #f7f8fa; }
+  .conversation-item.active { background: #eef4ff; }
+  .nickname { font-weight: 600; font-size: 13px; flex: 1; }
+  .last-msg { color: #8a8f99; font-size: 12px; margin-top: 2px; }
+  .unread { background: #ff4d4f; color: #fff; border-radius: 9px; font-size: 11px; padding: 0 5px; min-width: 17px; height: 17px; display: grid; place-items: center; }
+  .chat { display: flex; flex-direction: column; min-height: 0; background: #f5f6f8; }
+  .message-list { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .msg-item { max-width: 66%; padding: 8px 11px; border-radius: 10px; background: #fff; border: 1px solid #e6e8eb; }
+  .msg-item[data-role="seller"] { align-self: flex-end; background: #d9e7ff; border-color: #c3d8ff; }
+  .composer { display: flex; gap: 8px; padding: 10px; background: #fff; border-top: 1px solid #e6e8eb; }
+  textarea { flex: 1; height: 54px; resize: none; border: 1px solid #dcdfe6; border-radius: 8px; padding: 8px 10px; font: inherit; }
+  button { padding: 0 18px; border: 0; border-radius: 8px; background: #ff5000; color: #fff; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+  <header>
+    <span>拼多多商家后台 · 客服工作台</span>
+    <small>模拟页面（ShopPilot smoke test）</small>
+  </header>
+
+  <div class="body">
+    <div class="convs">
+      <div class="conversation-item active" data-sp="conv" data-id="c-1001">
+        <div style="flex:1">
+          <div class="nickname" data-sp="conv-title">小鹿要装修</div>
+          <div class="last-msg" data-sp="conv-last">这个沙发能送货上门吗</div>
+        </div>
+        <span class="unread" data-sp="conv-unread">2</span>
+      </div>
+      <div class="conversation-item" data-sp="conv" data-id="c-1002">
+        <div style="flex:1">
+          <div class="nickname" data-sp="conv-title">阿May</div>
+          <div class="last-msg" data-sp="conv-last">昨天拍的什么时候发货</div>
+        </div>
+        <span class="unread" data-sp="conv-unread">1</span>
+      </div>
+      <div class="conversation-item" data-sp="conv" data-id="c-1003">
+        <div style="flex:1">
+          <div class="nickname" data-sp="conv-title">老王</div>
+          <div class="last-msg" data-sp="conv-last">谢谢，收到了</div>
+        </div>
+        <span class="unread" data-sp="conv-unread"></span>
+      </div>
+    </div>
+
+    <div class="chat">
+      <div class="message-list" data-sp="messages" data-chat-id="c-1001">
+        <div class="msg-item" data-sp="msg" data-role="buyer">你好，这个沙发能送货上门吗？</div>
+        <div class="msg-item" data-sp="msg" data-role="seller">亲，可以送货上门的，您家在几楼有无电梯呢？</div>
+        <div class="msg-item" data-sp="msg" data-role="buyer">六楼，有电梯</div>
+      </div>
+      <div class="composer">
+        <textarea data-sp="input" placeholder="输入回复…"></textarea>
+        <button data-sp="send" id="send">发送</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const list = document.querySelector('[data-sp="messages"]');
+  const input = document.querySelector('[data-sp="input"]');
+
+  function append(role, text) {
+    const node = document.createElement('div');
+    node.className = 'msg-item';
+    node.setAttribute('data-sp', 'msg');
+    node.setAttribute('data-role', role);
+    node.dataset.serverId='fixture-'+(list.children.length+1);
+    node.textContent = text;
+    list.appendChild(node);
+    list.scrollTop = list.scrollHeight;
+    return node;
+  }
+
+  document.getElementById('send').addEventListener('click', () => {
+    const text = input.value.trim();
+    if (!text) return;
+    append('seller', text);
+    input.value = '';
+  });
+
+  document.querySelectorAll('[data-sp="conv"]').forEach((item) => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('[data-sp="conv"]').forEach((n) => n.classList.remove('active'));
+      item.classList.add('active');
+      const unread = item.querySelector('[data-sp="conv-unread"]');
+      if (unread) unread.textContent = '';
+      const title = item.querySelector('[data-sp="conv-title"]').textContent;
+      list.innerHTML = '';
+      list.dataset.chatId = item.dataset.id;
+      append('buyer', title + '：我这边先看一下');
+    });
+  });
+
+  // 模拟买家持续发消息，用来验证轮询能发现新消息
+  let n = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    n += 1;
+    append('buyer', '模拟新消息 #' + n);
+  }, 15000);
+</script>
+</body>
+</html>

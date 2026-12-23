@@ -1,0 +1,32 @@
+[
+  {
+    "id": "icons-a",
+    "size": "1024x1024",
+    "model": "gpt-image-2.6-flare",
+    "prompt": "A 3x3 grid sheet of nine app icons for a merchant customer-service desktop app, in a soft 3D glossy clay style like modern Microsoft Fluent 3D / DingTalk product icons: rounded chunky shapes, smooth subsurface gradients, gentle top-left highlight, slightly translucent glassy accents. Strict palette: deep navy #233C61, mint #8DD9C5, sky blue #0099FF, mist blue #9EBAE7, accent coral #FF6B5A and warm amber #FFB547 used sparingly. Object interiors never pure white; use pale tints instead. Row 1: two overlapping chat speech bubbles (blue and mint); a small storefront with striped awning; an open book with a bookmark. Row 2: a clipboard ticket with a check mark; a rising bar chart on a small base; a cute round AI assistant robot head with headset. Row 3: a return parcel box with a curved arrow; a coin with a small bell (payment reminder); a gear. Each icon centered in its own cell, same size, same lighting, same camera angle (straight-on, very slight 3/4). Pure flat white background #FFFFFF, generous empty margin around each icon, no grid lines, no drop shadows on the background, no text, no letters, no labels."
+  },
+  {
+    "id": "mascot",
+    "size": "1536x1024",
+    "model": "gpt-image-2.6-flare",
+    "prompt": "Character sheet, 2 rows x 3 columns, six poses of the same cute mascot for a customer-service AI app: a chubby round little sea otter, mint green fur #8DD9C5 with a pale cream belly #F3EFE4, small navy #233C61 headset with microphone, tiny navy scarf, big friendly dark eyes. Soft 3D clay render, glossy subtle highlights, like premium 3D emoji. Poses: 1) waving hello; 2) thinking with paw on chin and a small sky-blue thought bubble; 3) typing on a tiny navy laptop; 4) happy thumbs-up with closed smiling eyes; 5) curled up sleeping on a small cushion; 6) worried, holding an unplugged cable. Same scale and lighting in every cell, each pose centered with large empty margins. Pure flat white background #FFFFFF, no ground shadow, no text, no grid lines."
+  },
+  {
+    "id": "avatars",
+    "size": "1024x1024",
+    "model": "gpt-image-2.6-flare",
+    "prompt": "A 3x3 grid of nine round profile avatar portraits of Chinese online shoppers, soft 3D stylized illustration (like Pixar-lite / 3D emoji people), head and shoulders, each inside its own circle with a different soft pastel circle background (mint, peach, lavender, sky, butter yellow, rose, sage, mist blue, apricot). Variety: young woman with long hair, middle-aged man with glasses, college guy with cap, auntie with short curly hair, young mom, guy in hoodie, woman with bun, young man with car keys, elderly man smiling. Friendly expressions, consistent lighting and render style. White background outside the circles, generous spacing, no text."
+  },
+  {
+    "id": "products",
+    "size": "1536x1024",
+    "model": "gpt-image-2.6-flare",
+    "prompt": "2 rows x 3 columns product photography sheet for an automotive paint-protection-film and car-care e-commerce store, clean studio e-commerce style, soft light, each product centered on a light warm-grey seamless backdrop square tile: 1) a roll of glossy transparent PPF car film with a peeled corner; 2) a matte-black luxury sedan side view with a glossy film shine; 3) a car wrap squeegee and heat gun kit; 4) a bottle of ceramic car coating spray with a microfiber cloth; 5) a roll of color-change vinyl wrap in metallic sky blue; 6) a car headlight protection film sample card. No brand logos, no text, white gaps between tiles."
+  },
+  {
+    "id": "scene-desk",
+    "size": "1536x1024",
+    "model": "gpt-image-2.6-flare",
+    "prompt": "Wide banner illustration, soft 3D clay render: a chubby mint-green sea otter mascot (#8DD9C5 fur, cream belly, small navy #233C61 headset) sitting at a tiny rounded white-and-mist-blue desk, cheerfully answering messages on a small laptop; floating around it: three chat bubbles (sky blue #0099FF, mint, pale navy), a small parcel box, and a coin. Composition on the right 45% of the frame; the left 55% is empty for text. Background pure flat white #FFFFFF, no shadows on background, no text."
+  }
+]

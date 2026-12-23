@@ -1,0 +1,9 @@
+[
+  {
+    "id": "login-panel-night",
+    "model": "gpt-image-2.6-flare",
+    "size": "1024x1536",
+    "inputs": ["raw/ref-confluence-night.png"],
+    "prompt": "Use the reference image as the exact subject and style: the same cast-glass Y-shaped sculpture (one clear fluted crystal ribbon and one deep cobalt-blue glass ribbon crossing each other, rising from a brushed dark-steel pedestal), same photorealistic premium studio photography. Re-compose it as a TALL PORTRAIT 2:3 image for the left brand panel of a software login page. The sculpture stands in the upper-middle of the frame, occupying about 55% of the frame height, horizontally centered. Background: seamless deep midnight navy (#0b1424 to #101c33) studio sweep with a very soft cool rim light from the upper right and a subtle bluish glow behind the sculpture; the lower 30% of the frame is a dark glossy floor with faint cobalt and teal caustic light reflections from the glass, fading to near-black (#070c16) at the very bottom so text can sit there. Calm, expensive, minimal, lots of dark negative space. 85mm lens, f/8, crisp detail on the glass flutes. Strictly no text, no logos, no letters, no people, no extra objects, no lines or grid, no vignette frame, no border."
+  }
+]

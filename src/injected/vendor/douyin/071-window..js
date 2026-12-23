@@ -1,0 +1,7 @@
+/*
+ * vendor: 来自智客AI v3.0.75 的注入脚本（逆向提取，仅内部研究用）
+ * 原始片段: 071-window..js (1232 字符)
+ * 分组: douyin
+ * 由 scripts/vendorize.js 自动导入，请勿手工修改。
+ */
+(function(){try{var req=window.__pigeonWebpackRequire;if(!req)return JSON.stringify({ok:false,reason:'req_missing'});var store=req(653005);if(!store||typeof store.Kw!='function')return JSON.stringify({ok:false,reason:'store_missing'});var raw='@目标',cid='@会话ID',parts=cid.split(':'),buyer=parts[0]||raw,service=parts[1]||'',before=store._2(function(s){return s.buyerMap.currentTalkingBuyerAndServiceEntityId||s.buyerMap.currentTalkingBuyerId||'';});store.Kw(function(s){s.buyerMap.setCurrentTalkingBuyerByNewId(raw);});var after=store._2(function(s){return s.buyerMap.currentTalkingBuyerAndServiceEntityId||s.buyerMap.currentTalkingBuyerId||'';});if(String(after).indexOf(raw)<0&&service){store.Kw(function(s){s.buyerMap.setCurrentTalkingBuyer(buyer,service);});after=store._2(function(s){return s.buyerMap.currentTalkingBuyerAndServiceEntityId||s.buyerMap.currentTalkingBuyerId||'';});}var conv=store._2(function(s){var c=s.conversationsInfo&&s.conversationsInfo.currentConversation;return c&&(c.id||c.currentTalkId)||'';});return JSON.stringify({ok:String(after).indexOf(raw)>=0||conv===cid,before:before,after:after,conv:conv,requested:raw,target:cid});}catch(e){return JSON.stringify({ok:false,error:String(e&&e.stack||e)});}})()

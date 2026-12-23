@@ -1,0 +1,26 @@
+{
+  "name": "yike-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "易客 AI：影子浏览器 + 多店登录态 + AI 草稿 + 页面内发送",
+  "main": "src/main/workbench-main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:prod": "electron .",
+    "dev": "electron . --remote-debugging-port=9335",
+    "start:mock": "SHOP_PILOT_MOCK=1 electron .",
+    "test": "node scripts/smoke-node.js && node scripts/test-stealth.cjs && node scripts/test-xiaotu.cjs && node scripts/test-douyin-adapter.cjs && node scripts/test-jd-adapter.cjs && node scripts/test-jd-api.cjs && node scripts/test-aftersale-monitor.cjs && node scripts/test-product-sync.cjs && node scripts/test-self-learning.cjs && node scripts/test-auto-learn.cjs && node scripts/test-notify.cjs && node scripts/test-fund-actions.cjs && node scripts/test-updater.cjs && node scripts/test-payment-reminder.cjs && node scripts/test-pdd-conversation-safety.cjs && node --test scripts/test-pdd-reception.cjs && node --test scripts/test-pdd-real-dom.cjs scripts/test-pdd-catalog.cjs scripts/test-channel-tools.cjs && node --test scripts/test-channel-view-lifecycle.cjs scripts/test-pdd-notification.cjs && node --test scripts/test-pdd-rea-parity.cjs && node --test scripts/test-channel-directory.cjs scripts/test-shop-onboarding.cjs scripts/test-shop-isolation.cjs && node --test scripts/test-release-boundaries.cjs && node --test scripts/test-ai-agent.cjs && node scripts/test-real-selectors.js && node scripts/test-all-platforms.js && node --test scripts/test-workspace.js && node --test scripts/test-cloud-billing.cjs",
+    "smoke": "electron scripts/smoke-electron.js",
+    "test:cookies": "node scripts/test-cookie-persistence.cjs",
+    "test:auth": "npm --prefix apps/auth test",
+    "test:auth:desktop": "node scripts/e2e-account-desktop.cjs",
+    "vendor": "node scripts/vendorize.js && node scripts/build-vendor.js",
+    "probe": "electron scripts/probe-pdd.js"
+  },
+  "devDependencies": {
+    "electron": "39.8.10",
+    "jsdom": "^31.0.1",
+    "ws": "^8.23.1"
+  },
+  "productName": "易客 AI"
+}

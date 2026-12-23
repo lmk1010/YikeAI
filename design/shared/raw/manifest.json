@@ -1,0 +1,53 @@
+{
+  "icons-a": {
+    "hash": "78eae828d4",
+    "model": "gpt-image-2.6-flare",
+    "size": "1024x1024",
+    "prompt": "A 3x3 grid sheet of nine app icons for a merchant customer-service desktop app, in a soft 3D glossy clay style like modern Microsoft Fluent 3D / DingTalk product icons: rounded chunky shapes, smooth subsurface gradients, gentle top-left highlight, slightly translucent glassy accents. Strict palette: deep navy #233C61, mint #8DD9C5, sky blue #0099FF, mist blue #9EBAE7, accent coral #FF6B5A and warm amber #FFB547 used sparingly. Object interiors never pure white; use pale tints instead. Row 1: two overlapping chat speech bubbles (blue and mint); a small storefront with striped awning; an open book with a bookmark. Row 2: a clipboard ticket with a check mark; a rising bar chart on a small base; a cute round AI assistant robot head with headset. Row 3: a return parcel box with a curved arrow; a coin with a small bell (payment reminder); a gear. Each icon centered in its own cell, same size, same lighting, same camera angle (straight-on, very slight 3/4). Pure flat white background #FFFFFF, generous empty margin around each icon, no grid lines, no drop shadows on the background, no text, no letters, no labels.",
+    "file": "icons-a.png",
+    "created": "2026-12-11T10:22:36.202Z"
+  },
+  "products": {
+    "hash": "f920ed9303",
+    "model": "gpt-image-2.6-flare",
+    "size": "1536x1024",
+    "prompt": "2 rows x 3 columns product photography sheet for an automotive paint-protection-film and car-care e-commerce store, clean studio e-commerce style, soft light, each product centered on a light warm-grey seamless backdrop square tile: 1) a roll of glossy transparent PPF car film with a peeled corner; 2) a matte-black luxury sedan side view with a glossy film shine; 3) a car wrap squeegee and heat gun kit; 4) a bottle of ceramic car coating spray with a microfiber cloth; 5) a roll of color-change vinyl wrap in metallic sky blue; 6) a car headlight protection film sample card. No brand logos, no text, white gaps between tiles.",
+    "file": "products.png",
+    "created": "2026-12-11T10:22:39.701Z"
+  },
+  "mascot": {
+    "hash": "ec6854e2ec",
+    "model": "gpt-image-2.6-flare",
+    "size": "1536x1024",
+    "prompt": "Character sheet, 2 rows x 3 columns, six poses of the same cute mascot for a customer-service AI app: a chubby round little sea otter, mint green fur #8DD9C5 with a pale cream belly #F3EFE4, small navy #233C61 headset with microphone, tiny navy scarf, big friendly dark eyes. Soft 3D clay render, glossy subtle highlights, like premium 3D emoji. Poses: 1) waving hello; 2) thinking with paw on chin and a small sky-blue thought bubble; 3) typing on a tiny navy laptop; 4) happy thumbs-up with closed smiling eyes; 5) curled up sleeping on a small cushion; 6) worried, holding an unplugged cable. Same scale and lighting in every cell, each pose centered with large empty margins. Pure flat white background #FFFFFF, no ground shadow, no text, no grid lines.",
+    "file": "mascot.png",
+    "created": "2026-12-11T10:22:44.658Z"
+  },
+  "avatars": {
+    "hash": "53af59c4a2",
+    "model": "gpt-image-2.6-flare",
+    "size": "1024x1024",
+    "prompt": "A 3x3 grid of nine round profile avatar portraits of Chinese online shoppers, soft 3D stylized illustration (like Pixar-lite / 3D emoji people), head and shoulders, each inside its own circle with a different soft pastel circle background (mint, peach, lavender, sky, butter yellow, rose, sage, mist blue, apricot). Variety: young woman with long hair, middle-aged man with glasses, college guy with cap, auntie with short curly hair, young mom, guy in hoodie, woman with bun, young man with car keys, elderly man smiling. Friendly expressions, consistent lighting and render style. White background outside the circles, generous spacing, no text.",
+    "file": "avatars.png",
+    "created": "2026-12-11T10:22:51.213Z"
+  },
+  "scene-desk": {
+    "hash": "caf664aaf9",
+    "model": "gpt-image-2.6-flare",
+    "size": "1536x1024",
+    "prompt": "Wide banner illustration, soft 3D clay render: a chubby mint-green sea otter mascot (#8DD9C5 fur, cream belly, small navy #233C61 headset) sitting at a tiny rounded white-and-mist-blue desk, cheerfully answering messages on a small laptop; floating around it: three chat bubbles (sky blue #0099FF, mint, pale navy), a small parcel box, and a coin. Composition on the right 45% of the frame; the left 55% is empty for text. Background pure flat white #FFFFFF, no shadows on background, no text.",
+    "file": "scene-desk.png",
+    "created": "2026-12-11T10:23:00.057Z"
+  },
+  "icons-b": {
+    "hash": "1025f92bd1",
+    "model": "gpt-image-2.6-flare",
+    "size": "1024x1024",
+    "prompt": "Make a NEW 3x3 icon sheet in exactly the same soft 3D glossy clay style, lighting, camera angle, size and palette as the reference image (navy #233C61, mint #8DD9C5, sky blue #0099FF, mist blue #9EBAE7, small coral #FF6B5A and amber #FFB547 accents; object interiors never pure white). Do not copy the reference objects. Row 1: a paper receipt / order slip with a folded corner; a small delivery truck; a wallet with a curved return arrow coin (refund). Row 2: a speech bubble with a lightning bolt (quick replies); a price tag hanging on a product box; a notification bell with a small coral dot. Row 3: a glowing mint energy crystal / battery (compute credits); a lightbulb with a tiny graduation cap (self-learning); a person bust wearing a headset (human agent). Each icon centered in its own cell with generous margins, pure flat white background #FFFFFF, no grid lines, no shadows on background, no text.",
+    "inputs": [
+      "../raw/icons-a.png"
+    ],
+    "file": "icons-b.png",
+    "created": "2026-12-11T10:26:34.946Z"
+  }
+}

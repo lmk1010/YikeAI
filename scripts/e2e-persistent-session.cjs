@@ -1,0 +1,35 @@
+'use strict';
+// Real app, API & temporary DB. Only the platform key service is substituted: no access to a developer's keychain.
+const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict'),{once}=require('node:events');
+const {_electron}=require(process.env.PLAYWRIGHT_CORE_PATH||'playwright-core'),{openStore}=require('../apps/auth/store'),{createApp}=require('../apps/auth/server');
+(async()=>{const root=path.join(__dirname,'..'),dir=await fs.mkdtemp(path.join(os.tmpdir(),'yike-session-e2e-'));let app,server,serviceUnavailable=false;
+const manager=openStore({dir:path.join(dir,'auth')}),pw=crypto.randomBytes(28).toString('base64url');
+try{
+ await manager.create('operator.qa',pw,'operator');server=createApp({store:{...manager,current:token=>{if(serviceUnavailable)throw Error('synthetic outage');return manager.current(token);}}});server.listen(0,'127.0.0.1');await once(server,'listening');
+ const fixture=path.join(dir,'fixture.cjs'),key=crypto.randomBytes(32).toString('hex'),pkg=require('../package.json');assert.equal(pkg.main,'src/main/workbench-main.js');
+ await fs.writeFile(fixture,`const e=require('electron'),crypto=require('node:crypto');e.app.on('browser-window-created',(_,w)=>{w.setFocusable(false);w.setOpacity(0);w.webContents.setBackgroundThrottling(false);for(const k of ['show','showInactive','focus'])w[k]=()=>{};});if(process.platform==='darwin')e.app.setActivationPolicy('accessory');
+ e.app.on('session-created',s=>s.webRequest.onBeforeRequest({urls:['http://*/*','https://*/*','ws://*/*','wss://*/*']},(_r,done)=>done({cancel:true})));
+ const v=require(${JSON.stringify(path.join(root,'src/main/secure-session-store'))}),api=v.createSessionVault,k=Buffer.from('${key}','hex');
+ const safe={isEncryptionAvailable:()=>process.env.QA_VAULT!=='off',encryptString:s=>{const n=crypto.randomBytes(12),c=crypto.createCipheriv('aes-256-gcm',k,n),b=Buffer.concat([c.update(s),c.final()]);return Buffer.concat([n,c.getAuthTag(),b]);},decryptString:b=>{const d=crypto.createDecipheriv('aes-256-gcm',k,b.subarray(0,12));d.setAuthTag(b.subarray(12,28));return Buffer.concat([d.update(b.subarray(28)),d.final()]).toString();},getSelectedStorageBackend:()=>'gnome_libsecret'};
+ v.createSessionVault=opts=>api({...opts,safeStorage:safe});require(${JSON.stringify(path.join(root,pkg.main))});`,{mode:0o600});
+ const launch=async(backend='on')=>{app=await _electron.launch({executablePath:require('electron'),args:[fixture,'--disable-background-networking'],env:{...process.env,QA_VAULT:backend,YIKE_TEST_BACKGROUND:'1',YIKE_USER_DATA:path.join(dir,'profile'),YIKE_LOCAL_DEV:'1',YIKE_AUTH_ORIGIN:'http://127.0.0.1:'+server.address().port,SHOP_PILOT_MOCK:'0',SHOP_PILOT_AI_KEY:'',YIKE_OPEN_OFFICIAL:''}});const p=await app.firstWindow();p.setDefaultTimeout(6000);return p;};
+ const close=async()=>{await app.close();app=null;};
+ const gated=async p=>{await p.waitForFunction(()=>document.documentElement.dataset.authState==='locked'&&!document.getElementById('auth-submit').disabled);assert.equal(await p.evaluate(()=>yike.collect().then(()=>false,()=>true)),true);};
+ const work=async p=>{await p.waitForFunction(()=>document.documentElement.dataset.authState==='authenticated'&&document.querySelector('.shell').getClientRects().length>0);assert.equal((await p.evaluate(()=>yike.authState())).user.username,'operator.qa');};
+ const fill=async(p,keep=true)=>{await p.locator('#auth-username').fill('operator.qa');await p.locator('#auth-password').fill(pw);if(keep)await p.locator('#auth-keep').check();await p.locator('#auth-submit').click();await work(p);};
+ let p=await launch();await gated(p);assert.equal(await p.locator('#auth-keep').isChecked(),false);assert.equal(await p.locator('#auth-remember').isChecked(),false);await p.locator('#auth-keep').check();
+ const dims=await p.evaluate(()=>({width:innerWidth,height:innerHeight,overflow:document.querySelector('#auth-screen').scrollHeight>innerHeight+1}));assert.deepEqual(dims,{width:440,height:510,overflow:false});await fill(p);
+ const a=await p.evaluate(()=>yike.authState());assert.equal('token'in a||'password'in a,false);await close();
+ p=await launch();await work(p);assert.equal(await p.locator('#auth-form').isVisible(),false);
+ serviceUnavailable=true;await p.evaluate(()=>yike.collect().catch(()=>{})).catch(()=>{});await gated(p);
+ await p.locator('#auth-retry').waitFor();assert.equal(await p.locator('#auth-password').inputValue(),'');
+  await p.locator('#auth-retry').click();await p.waitForFunction(()=>!document.querySelector('#auth-retry').disabled);assert.equal(await p.locator('.shell').isVisible(),false);
+  serviceUnavailable=false;await p.locator('#auth-retry').click();await work(p);assert.equal(await p.locator('#auth-retry').isVisible(),false);
+ await p.locator('.yk-nav [data-view=appearance]').click().then(()=>p.locator('#auth-logout').click());await gated(p);await close();
+ p=await launch();await gated(p);assert.equal(await p.locator('#auth-username').inputValue(),'');await fill(p);await close();manager.manage('operator.qa','revoke');
+ p=await launch();await gated(p);assert.equal(await p.locator('#auth-error').innerText(),'登录已失效，请重新登录。');await close();
+ const sealed=path.join(dir,'profile','remembered-sessions');assert.deepEqual(await fs.readdir(sealed),[]);
+ p=await launch('off');await gated(p);assert(await p.locator('#auth-keep').isDisabled());assert.match(await p.locator('#auth-keep-hint').innerText(),/系统安全存储不可用/);await p.locator('#auth-remember').check();await fill(p,false);await close();
+ p=await launch();await gated(p);assert.equal(await p.locator('#auth-username').inputValue(),'operator.qa');assert.equal(await p.locator('#auth-password').inputValue(),'');await p.locator('#auth-remember').uncheck();await close();
+ console.log('PASS real isolated Electron + SQLite: opt-in off by default, 440x510, close/reopen and same-window verified retry after service outage without password, revoke/logout stay locked, OS-store unavailable stays session-only, independent username recall. Test crypto in place of OS keychain.');
+}finally{await app?.close();if(server?.listening)await new Promise(r=>{server.close(r);server.closeAllConnections();});manager.close();await fs.rm(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e.stack);process.exitCode=1;});

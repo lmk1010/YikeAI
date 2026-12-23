@@ -1,0 +1,7 @@
+/*
+ * vendor: 来自智客AI v3.0.75 的注入脚本（逆向提取，仅内部研究用）
+ * 原始片段: 090-script.js (1268 字符)
+ * 分组: common
+ * 由 scripts/vendorize.js 自动导入，请勿手工修改。
+ */
+(function(t){function vis(e){if(!e)return false;var r=e.getBoundingClientRect();return r.width>0&&r.height>0;}function clk(e){if(!e)return false;try{e.scrollIntoView({block:'center'});}catch(x){}var seq=['pointerdown','mousedown','pointerup','mouseup','click'];for(var i=0;i<seq.length;i++){try{e.dispatchEvent(new MouseEvent(seq[i],{bubbles:true,cancelable:true,view:window}));}catch(x){}}try{e.click();}catch(x){}return true;}function setv(e,v){try{e.focus();}catch(x){}try{var d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');if(d&&d.set){d.set.call(e,v);}else{e.value=v;}}catch(x){try{e.value=v;}catch(y){}}try{e.dispatchEvent(new InputEvent('input',{bubbles:true,composed:true,data:v}));}catch(x){try{e.dispatchEvent(new Event('input',{bubbles:true}));}catch(y){}}try{e.dispatchEvent(new Event('change',{bubbles:true}));}catch(x){}return e.value===v;}var e=document.getElementById('textareaID');if(!e||!vis(e))return '0|no_textarea';var cur=e.value||'';var nv=cur?(cur+t):t;var ok=setv(e,nv);var f=document.getElementById('flag');if(f){var lb=f.querySelector('label:nth-child(6)');if(lb&&vis(lb)){var r=lb.querySelector('input[type=radio]');if(r){if(!r.checked)r.click();}else{clk(lb);}}}return (ok?'1':'0')+'|filled:'+nv.length;})('替换内容')

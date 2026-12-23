@@ -1,0 +1,68 @@
+/* Semantic roles for the workbench only. The embedded merchant view has its own native document. */
+:root {
+ color-scheme:light;
+ /* QQ NT 质感皮肤：冷灰层次 + QQ 蓝；字体优先 Segoe UI Variable / 微软雅黑，中文渲染更润。 */
+ --yk-type:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+ --yk-canvas:#eef1f6;--yk-login:#f7f9fc;--yk-chrome:#f2f4f8;--yk-sidebar:#f2f4f8;--yk-rail:#e9edf3;
+ --yk-surface:#ffffff;--yk-raised:#ffffff;--yk-field:#ffffff;--yk-inset:#e9edf3;--yk-hover:#e4e9f1;
+ --yk-ink:#1b2129;--yk-body:#333c48;--yk-muted:#5b6675;--yk-secondary:#677282;--yk-disabled:#8b95a3;
+ --yk-line:#e2e6ee;--yk-stroke:#c3cbd8;--yk-active-stroke:#93a1b5;
+ --yk-accent:#0099ff;--yk-accent-hover:#0087e0;--yk-accent-active:#0076c4;--yk-on-accent:#fff;
+ --yk-selected:#e3f2ff;--yk-selected-text:#0071c2;--yk-focus:#0099ff;
+ --yk-danger:#d93a4e;--yk-on-badge:#fff;--yk-badge:#f25555;--yk-status:#d6e9fb;
+ --yk-shadow:rgb(23 38 61 / .14);--yk-soft-shadow:rgb(23 38 61 / .06);--yk-scrim:rgb(15 23 36 / .38);
+ --yk-toast:#232a35;--yk-toast-text:#fff;--yk-danger-toast:#8c2f3d;--yk-focus-halo:rgb(0 153 255 / .2);
+ --yk-amber-bg:#f4e9d6;--yk-amber:#785318;--yk-rose-bg:#f6e5e9;--yk-rose:#93415b;
+ --yk-violet-bg:#ece7f5;--yk-violet:#644692;--yk-green-bg:#e2ede6;--yk-green:#39644b;
+ --yk-teal-bg:#e0edef;--yk-teal:#316470;
+ --yk-radius-small:6px;--yk-radius-control:8px;--yk-radius-dialog:14px;
+ --ink:var(--yk-ink);--muted:var(--yk-muted);--line:var(--yk-line);--chrome:var(--yk-chrome);
+ --side:var(--yk-sidebar);--canvas:var(--yk-canvas);--paper:var(--yk-surface);--surface:var(--yk-hover);
+ --blue:var(--yk-accent);--accent:var(--yk-accent);--active:var(--yk-selected);--danger:var(--yk-danger);
+}
+:root[data-theme=dark] {
+ color-scheme:dark;
+ --yk-canvas:#14161b;--yk-login:#16181d;--yk-chrome:#1b1e24;--yk-sidebar:#1b1e24;--yk-rail:#17191f;
+ --yk-surface:#21242b;--yk-raised:#282c34;--yk-field:#262a32;--yk-inset:#2a2e37;--yk-hover:#31363f;
+ --yk-ink:#eef1f6;--yk-body:#d7dce4;--yk-muted:#a8b1bf;--yk-secondary:#9aa4b2;--yk-disabled:#7f8996;
+ --yk-line:#31353e;--yk-stroke:#4a5160;--yk-active-stroke:#6b7688;
+ --yk-accent:#31a8ff;--yk-accent-hover:#54b7ff;--yk-accent-active:#2b96e6;--yk-on-accent:#fff;
+ --yk-selected:#123a5c;--yk-selected-text:#7cc4ff;--yk-focus:#31a8ff;
+ --yk-danger:#ff7a8a;--yk-badge:#e35d6a;--yk-on-badge:#fff;--yk-status:#274b6b;
+ --yk-shadow:rgb(0 0 0 / .42);--yk-soft-shadow:rgb(0 0 0 / .22);--yk-scrim:rgb(0 0 0 / .6);
+ --yk-toast:#e6eaf0;--yk-toast-text:#1c222b;--yk-danger-toast:#f0a3ae;--yk-focus-halo:rgb(49 168 255 / .28);
+ --yk-amber-bg:#3b3325;--yk-amber:#e4c894;--yk-rose-bg:#3c2c35;--yk-rose:#edb2c5;
+ --yk-violet-bg:#363044;--yk-violet:#cdbae7;--yk-green-bg:#27392f;--yk-green:#a6d5b7;
+ --yk-teal-bg:#243940;--yk-teal:#a1d2dc;
+}
+html,body { background:var(--yk-canvas);color:var(--yk-ink);font-family:var(--yk-type); }
+html:not([data-auth-state=authenticated]),html:not([data-auth-state=authenticated]) body,#auth-screen {background:var(--yk-login);}
+html input::placeholder,html textarea::placeholder{color:var(--yk-secondary);opacity:1;}
+:where(button,input,textarea,select,summary,[tabindex]):focus-visible{outline:2px solid var(--yk-focus);outline-offset:1px;}
+:where(button,input,textarea,select){accent-color:var(--yk-accent);}
+::selection{background:var(--yk-selected);color:var(--yk-selected-text);}
+:where(select,option,dialog){color-scheme:inherit;}
+option,optgroup{background:var(--yk-raised);color:var(--yk-ink);}
+::-webkit-scrollbar-thumb{background-color:var(--yk-stroke);}
+.appearance-picker{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:28px;height:28px;padding:0 6px;border-radius:var(--yk-radius-small);color:var(--yk-muted);white-space:nowrap;user-select:none;-webkit-app-region:no-drag;}
+.appearance-picker:hover{color:var(--yk-ink);background:var(--yk-hover);}
+.appearance-picker:focus-within{outline:2px solid var(--yk-focus);outline-offset:1px;}
+.appearance-picker svg{height:16px;width:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.65;}
+.appearance-picker select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;}
+.appearance-name{font-size:11px;font-weight:500;line-height:1.3;}
+.appearance-compact{width:32px;height:32px;}
+.appearance-compact .appearance-name{display:none;}
+.auth-brand-id>.appearance-picker{margin-inline-start:auto;}
+.auth-brand-id{width:100%;}
+:root[data-theme=dark] .auth-art{filter:brightness(.72) saturate(.74);}
+@media(forced-colors:active){.appearance-picker:focus-within{outline-color:Highlight;} }
+/* Legacy channel identity selectors have component-local palette names. Keep logos intact;
+   resolve the chrome, labels and active rows against the same palette as the rest of the shell. */
+.hub-rail {--rail-ink:var(--yk-body);--rail-secondary:var(--yk-muted);--rail-hover:var(--yk-hover);--rail-active:var(--yk-selected);--rail-blue:var(--yk-accent);}
+.hub-rail .tabs button svg {color:var(--yk-muted);}
+.hub-rail .tabs button[aria-pressed=true] svg {color:var(--yk-selected-text);}
+.hub-rail #shops .shop.active .shop-link {background:var(--yk-selected);color:var(--yk-selected-text);}
+.hub-rail #shops .shop.active .shop-name {color:var(--yk-selected-text);}
+.hub-rail .hub-group #add-shop,#rail-channel-count {color:var(--yk-muted);}
+.hub-rail button:focus-visible {outline-color:var(--yk-focus);}
+#mode::before {background:var(--yk-secondary);}

@@ -1,0 +1,7 @@
+/*
+ * vendor: 来自智客AI v3.0.75 的注入脚本（逆向提取，仅内部研究用）
+ * 原始片段: 023-window..js (1325 字符)
+ * 分组: common
+ * 由 scripts/vendorize.js 自动导入，请勿手工修改。
+ */
+(function(){try{var ins=document.querySelector('input.FORM_INPUT');if(!ins)return 'ERR:no-input';var b64=window.__jdMediaB64||'';if(!b64)return 'ERR:no-data';window.__jdMediaB64=null;var bin=atob(b64),n=bin.length,u8=new Uint8Array(n);for(var i=0;i<n;i++){u8[i]=bin.charCodeAt(i);}var mime='image/png',ext='png';if(u8[0]===255&&u8[1]===216){mime='image/jpeg';ext='jpg';}else if(u8[0]===137&&u8[1]===80&&u8[2]===78){mime='image/png';ext='png';}else if(u8[0]===71&&u8[1]===73&&u8[2]===70){mime='image/gif';ext='gif';}else if(u8[0]===66&&u8[1]===77){mime='image/bmp';ext='bmp';}else if(u8[0]===82&&u8[1]===73&&u8[2]===70){mime='image/webp';ext='webp';}else if(u8[4]===102&&u8[5]===116&&u8[6]===121&&u8[7]===112){mime='video/mp4';ext='mp4';}else if('@HINT'==='视频'){mime='video/mp4';ext='mp4';}var f=new File([u8],'@NAME.'+ext,{type:mime});var dt=null;try{dt=new DataTransfer();}catch(e0){dt=null;}if(dt){dt.items.add(f);ins.files=dt.files;}else{try{Object.defineProperty(ins,'files',{value:{0:f,length:1},configurable:true});}catch(e1){}}clearTimeout(window.__jdRestoreTimer);if(window.__jdRestoreClick){window.__jdRestoreClick();}ins.dispatchEvent(new Event('change',{bubbles:true}));return 'OK:injected:'+f.name+':'+f.size+':'+ins.accept+':'+(window.__jdBlockedClick||0);}catch(e){return 'ERR:'+(e&&e.message?e.message:e);}})()

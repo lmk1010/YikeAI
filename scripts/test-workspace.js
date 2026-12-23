@@ -1,0 +1,43 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {createWorkspace,matchKnowledge}=require('../src/main/workspace');
+const {draft,redact}=require('../src/main/ai');
+test('store data persists and remains store-specific',t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'yike-ws-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ const a=createWorkspace(dir);
+ const kb=a.add('shop-a','knowledge',{title:'收纳盒',body:'尺寸是 25 厘米。',tags:'收纳盒,尺寸'});
+ a.add('shop-a','snippet',{title:'确认信息',body:'我先核实后回复。'});
+ const c=a.add('shop-a','chat',{title:'虚构买家',body:'收纳盒的尺寸是多少？'});
+ a.chat('shop-a',c.id,true);assert.equal(a.conversations('shop-a')[0].unread,0);
+ a.append('shop-a',c.id,'另一条消息','buyer');assert.equal(a.conversations('shop-a')[0].unread,1);
+ assert.throws(()=>a.chat('shop-b',c.id),/会话不存在/);
+ const ticket=a.add('shop-a','ticket',{title:'核实售后',category:'refund',body:'回官方后台人工核对',chatId:c.id});
+ assert.equal(a.ticket('shop-a',ticket.id,'done','已核对本机资料').status,'done');
+ a.event('shop-a','draft');a.event('shop-b','copied');
+ const b=createWorkspace(dir);
+ assert.equal(b.view('shop-a').ticket[0].status,'done');assert.deepEqual(b.view('shop-b').knowledge,[]);
+ assert.equal(b.report(['shop-a']).counts.draft,1);assert.equal(b.report(['shop-a']).counts.copied,undefined);
+ assert.equal(matchKnowledge('这个收纳盒的尺寸',b.view('shop-a').knowledge)[0].id,kb.id);
+ assert.throws(()=>b.view('constructor'),/无效店铺/);
+});
+test('local AI cites knowledge and avoids refund promises',async()=>{
+ const knowledge=[{title:'收纳盒',body:'尺寸 25 厘米。',tags:['收纳盒','尺寸']}];
+ const r=await draft({messages:[{role:'buyer',text:'收纳盒的尺寸？'}],knowledge,mock:true,allowCloud:true});
+ assert.match(r.text,/25/);assert.equal(r.source,'knowledge');assert.deepEqual(r.references,['收纳盒']);
+ const x=await draft({messages:[{role:'buyer',text:'可以退货退款吗？'}],knowledge});
+ assert.match(x.text,/核实/);assert.doesNotMatch(x.text,/可以退/);
+ assert.doesNotMatch(redact('电话13800138000，地址：测试镇一号。A test@example.com'),/13800138000|测试镇一号|test@example.com/);
+});
+test('a human reply records only its own copy, never a receipt or a reply to a later incoming message',t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'yike-human-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ const w=createWorkspace(dir),chat=w.add('store-a','chat',{title:'本地顾客',body:'本地来信 A'}),cid='manual:'+chat.id;
+ const other=w.add('store-b','chat',{title:'本地顾客',body:'本地来信 B'}),alt='manual:'+other.id;
+ const a=w.markCopied('store-a',cid,'回复 A',0),b=w.markCopied('store-a',cid,'回复 A',0);assert.equal(a.id,b.id);
+ assert.throws(()=>w.confirmManualReply('store-a',cid,'wrong-id'));assert.throws(()=>w.confirmManualReply('store-b',alt,b.id));
+ assert.equal(w.report(['store-a']).counts.pending_replies,1);
+ w.append('store-a',chat.id,'本地新来信','buyer');w.confirmManualReply('store-a',cid,b.id);
+ assert.equal(w.confirmManualReply('store-a',cid,b.id).unchanged,true);assert.equal(w.report(['store-a']).counts.manual_replied,1);
+ assert.equal(w.conversations('store-a')[0].manualReplyState,null);assert.equal(w.chat('store-a',chat.id).messages.length,3);assert.equal(w.chat('store-a',chat.id).messages.at(-1).kind,'operator-attested');
+ w.add('store-a','review',{chatId:cid,action:'handoff',reason:'人工核对'});assert.throws(()=>w.markCopied('store-a',cid,'另一条',1));
+ assert.equal(w.report(['store-b']).counts.pending_replies,0);
+});

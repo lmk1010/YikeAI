@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>易客 AI · 设计稿 v6 · 全功能</title>
+<base href="../shared/">
+<link rel="stylesheet" href="../v6/style.css">
+<link rel="stylesheet" href="../v6/more.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="o-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></symbol>
+  <symbol id="o-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="o-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="o-sort" viewBox="0 0 24 24"><path d="M12 5v14M7 14l5 5 5-5"/></symbol>
+  <symbol id="o-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8m0-4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16m0 4v-4h-4"/></symbol>
+  <symbol id="o-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+  <symbol id="o-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="o-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+  <symbol id="o-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="o-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="o-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="o-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></symbol>
+  <symbol id="o-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="o-emoji" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5s1.2 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01"/></symbol>
+  <symbol id="o-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 16-5-5-8 8.5"/></symbol>
+  <symbol id="o-video" viewBox="0 0 24 24"><rect x="3.5" y="6" width="12" height="12" rx="2"/><path d="m15.5 10.5 5-3v9l-5-3"/></symbol>
+  <symbol id="o-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M15.5 12v1.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.4 6.8"/></symbol>
+  <symbol id="o-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0V8zM12 16v5"/></symbol>
+  <symbol id="o-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+  <symbol id="o-send" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <symbol id="o-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 10l5-5 5 5M5 19h14"/></symbol>
+  <symbol id="w-min" viewBox="0 0 10 10"><path d="M0 5h10"/></symbol>
+  <symbol id="w-max" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" rx="1"/></symbol>
+  <symbol id="w-x" viewBox="0 0 10 10"><path d="m0 0 10 10M10 0 0 10"/></symbol>
+</svg>
+
+<template id="tpl-tb">
+  <div class="app"><img src="assets/yike-mark.svg" alt="">易客</div>
+  <div class="r"><div class="cap"><span><svg class="i"><use href="#w-min"/></svg></span><span><svg class="i"><use href="#w-max"/></svg></span><span class="x"><svg class="i"><use href="#w-x"/></svg></span></div></div>
+</template>
+<template id="tpl-rail">
+  <div class="t" data-k="duty"><img src="assets/ic-bot.webp" alt="">值守<span class="cnt">4</span></div>
+  <div class="t" data-k="shop"><img src="assets/ic-store.webp" alt="">店铺</div>
+  <div class="t" data-k="af"><img src="assets/ic-return.webp" alt="">售后<span class="cnt">2</span></div>
+  <div class="t" data-k="kb"><img src="assets/ic-book.webp" alt="">知识</div>
+  <div class="t" data-k="bm"><img src="assets/ic-chart.webp" alt="">经营</div>
+  <div class="t" data-k="data"><img src="assets/ic-ticket.webp" alt="">数据</div>
+  <div class="sp"></div>
+  <div class="t" data-k="set"><img src="assets/ic-gear.webp" alt="">设置</div>
+  <div class="me"><img src="assets/a2.webp" alt=""></div>
+</template>
+
+<div class="page-title">易客 AI · 设计稿 v6 · 全功能（Windows）</div>
+
+<!-- ⑦ 店铺 -->
+<div class="lbl">⑦ 店铺（中间是抖店飞鸽官方页，截自智客演示视频的空态；易客只有左边店铺列和右边小易条）</div>
+<div class="win short" data-rail="shop">
+  <div class="tb"></div><div class="rail"></div>
+  <div class="layer shopv">
+    <div class="sc">
+      <div class="sc-h"><b>店铺</b><button class="ib" title="添加店铺"><svg class="i"><use href="#o-plus"/></svg></button></div>
+      <div class="pt"><span class="on">值班中 5</span><span>未登录 1</span></div>
+      <div class="si on"><span class="lg on"><img src="assets/douyin.png" alt=""></span><div><b>示例汽车用品店</b><small>小美 · 398</small></div><span class="aic on">AI</span></div>
+      <div class="si"><span class="lg on"><img src="assets/pdd.png" alt=""></span><div><b>示例车衣旗舰店</b><small>主账号 · 512</small></div><span class="aic on">AI</span><span class="badge2">3</span></div>
+      <div class="si"><span class="lg brk"><img src="assets/douyin.png" alt=""></span><div><b>示例改色膜店</b><small>小白 · 小休</small></div><span class="aic on">AI</span></div>
+      <div class="si"><span class="lg on"><img src="assets/douyin.png" alt=""></span><div><b>示例车品旗舰店</b><small>主账号 · 46</small></div><span class="aic">AI</span></div>
+      <div class="si"><span class="lg on"><img src="assets/pdd.png" alt=""></span><div><b>示例贴膜配件店</b><small>小美 · 221</small></div><span class="aic on">AI</span></div>
+      <div class="sc-f"><img src="../v5/assets/st-duty.webp" alt=""><div><b>小易当班</b><small>4 / 5 家</small></div><span class="sw on"></span></div>
+    </div>
+    <div class="web"><img class="shot" src="shots/feige-empty.webp" alt="抖店飞鸽客服页"></div>
+    <div class="ystrip"><img src="assets/yike-mark.svg" alt=""><span>小易</span><em>1</em></div>
+  </div>
+</div>
+
+<!-- ⑧ 客服设置 -->
+<div class="lbl">⑧ 客服设置（按店铺）</div>
+<div class="win" data-rail="shop">
+  <div class="tb"></div><div class="rail"></div>
+  <div class="layer cs">
+    <div class="title"><h2>客服设置</h2><span class="sel"><img src="assets/pdd.png" alt="">示例车衣旗舰店<svg class="i s"><use href="#o-down"/></svg></span>
+      <div class="r"><span style="font-size:12px;color:var(--muted)">接待模式</span><span class="seg"><span>仅起草</span><span>人机协同</span><span class="on">全自动</span><span>夜间值守</span></span></div></div>
+    <div class="cs-body">
+      <div>
+        <div class="blk"><div class="h-sec">进线欢迎语</div><div class="ta">亲，欢迎光临示例车衣旗舰店～车型告诉我，帮您查对应版型哦</div></div>
+        <div class="blk"><div class="h-sec">转接账号<span class="hint">按顺序轮流</span></div>
+          <div class="tokens"><span class="tok">小美<svg class="i"><use href="#o-x"/></svg></span><span class="tok">小白<svg class="i"><use href="#o-x"/></svg></span><span class="ph">输入账号 <kbd class="k">Enter</kbd></span></div></div>
+        <div class="blk"><div class="h-sec">转接话术 / 兜底话术<span class="hint">多条随机</span><span class="r ck on" style="font-weight:400"><i></i>分场景</span></div>
+          <div class="subtabs"><span class="on">按时间<em>1</em></span><span>无订单<em>2</em></span><span>待发货<em>1</em></span><span>已发货<em>1</em></span><span>已签收<em>0</em></span></div>
+          <div class="tokens"><span class="tok">亲，客服下班了，明早 9 点第一时间回复您<svg class="i"><use href="#o-x"/></svg></span><span class="ph">输入话术 <kbd class="k">Enter</kbd></span></div>
+          <div class="inline">启用<span class="mini">18:30<svg class="i s"><use href="#o-clock"/></svg></span>—<span class="mini">09:00<svg class="i s"><use href="#o-clock"/></svg></span></div></div>
+        <div class="blk"><div class="h-sec">转接关键词</div>
+          <div class="tokens"><span class="tok">投诉<svg class="i"><use href="#o-x"/></svg></span><span class="tok">人工<svg class="i"><use href="#o-x"/></svg></span><span class="tok">12315<svg class="i"><use href="#o-x"/></svg></span><span class="tok">差评<svg class="i"><use href="#o-x"/></svg></span><span class="ph">输入关键词 <kbd class="k">Enter</kbd></span></div></div>
+      </div>
+      <div>
+        <div class="blk"><div class="h-sec">会话结束语<span class="hint">催拍 / 催付 / 催评</span></div>
+          <div class="subtabs" style="margin-top:0"><span class="on">无订单<em>1</em></span><span>待付款<em>1</em></span><span>已发货<em>1</em></span><span>已签收<em>1</em></span></div>
+          <div class="tokens"><span class="tok">亲，还在犹豫吗？今天下单送运费险哦<svg class="i"><use href="#o-x"/></svg></span><span class="ph">输入话术 <kbd class="k">Enter</kbd></span></div>
+          <div class="inline">会话结束<span class="mini" style="width:48px;justify-content:center">2</span>分钟后发送</div></div>
+        <div class="blk"><div class="h-sec">违禁词替换<span class="r"><button class="btn link"><svg class="i s"><use href="#o-plus"/></svg>添加</button></span></div>
+          <table class="tbl"><tr><th>违禁词</th><th>替换为</th><th></th></tr>
+            <tr><td>最便宜</td><td>性价比高</td><td class="a"><button class="ib"><svg class="i s"><use href="#o-trash"/></svg></button></td></tr>
+            <tr><td>第一</td><td>很受欢迎</td><td class="a"><button class="ib"><svg class="i s"><use href="#o-trash"/></svg></button></td></tr>
+            <tr><td>永不发黄</td><td>长效抗黄变</td><td class="a"><button class="ib"><svg class="i s"><use href="#o-trash"/></svg></button></td></tr></table></div>
+        <div class="blk"><div class="h-sec">没把握就转人工<span class="hint">置信度低于</span><span class="r" style="font-weight:600">70%</span></div>
+          <div class="slider"><b></b><i></i></div><div class="sl-x"><span>更多自动回复</span><span>更多转人工</span></div></div>
+        <div class="blk" style="display:flex;align-items:center"><div class="h-sec" style="margin:0">允许订单备注</div><span class="sw on" style="margin-left:auto"></span></div>
+      </div>
+    </div>
+    <div class="footbar"><span class="l">已自动保存 · 14:42</span><button class="btn sec">复制到其他店铺</button></div>
+  </div>
+</div>
+
+<!-- ⑨ 系统设置 + 账号菜单 -->
+<div class="lbl">⑨ 系统设置（左下头像菜单展开）</div>
+<div class="win" data-rail="set">
+  <div class="tb"></div><div class="rail"></div>
+  <div class="layer prefs">
+    <div class="p-nav"><h2>设置</h2>
+      <div class="on"><img src="assets/ic-bot.webp" alt="">智能策略</div>
+      <div><img src="assets/ic-bell.webp" alt="">通知</div>
+      <div><img src="assets/ic-quick.webp" alt="">启动</div>
+      <div><img src="assets/ic-gear.webp" alt="">维护</div>
+      <div><img src="assets/ic-credit.webp" alt="">套餐与余量</div>
+      <div><img src="assets/ic-human.webp" alt="">子账号</div>
+    </div>
+    <div class="p-body">
+      <h3>智能策略</h3>
+      <div class="pr"><div class="t"><b>避让人工</b><span>检测到你在操作后，小易暂停</span></div><div class="c"><span class="seg"><span class="on">5 秒</span><span>10 秒</span><span>30 秒</span></span></div></div>
+      <div class="pr"><div class="t"><b>订单商品与浏览商品不一致时</b></div><div class="c"><span class="seg"><span class="on">以订单商品为准</span><span>以浏览商品为准</span></span></div></div>
+      <div class="pr"><div class="t"><b>学习人工回复</b><span>你的回复沉淀为智能词库，确认后生效</span></div><div class="c"><span class="sw on"></span></div></div>
+      <h3>通知</h3>
+      <div class="pr"><div class="t"><b>掉线、转人工提醒</b></div><div class="c"><span class="ck on"><i></i>桌面</span><span class="ck on" style="margin-left:10px"><i></i>微信</span><span class="ck" style="margin-left:10px"><i></i>短信</span><span class="ck" style="margin-left:10px"><i></i>Webhook</span></div></div>
+      <h3>启动</h3>
+      <div class="pr"><div class="t"><b>开机自动启动</b></div><div class="c"><span class="sw on"></span></div></div>
+      <div class="pr"><div class="t"><b>启动后打开售后面板</b></div><div class="c"><span class="sw"></span></div></div>
+      <h3>维护</h3>
+      <div class="pr"><div class="t"><b>日志级别</b></div><div class="c"><span class="sel" style="width:120px">详细<svg class="i s" style="margin-left:auto"><use href="#o-down"/></svg></span></div></div>
+      <div class="pr"><div class="t"><b>清理缓存</b><span>所有店铺需要重新登录</span></div><div class="c"><button class="btn sec">清理</button></div></div>
+    </div>
+    <div class="acct">
+      <div class="hd"><img src="assets/a2.webp" alt=""><div><b>项目维护者</b><span>138****0000</span></div><span class="tag money no-i" style="margin-left:auto">企业版</span></div>
+      <div class="plan"><div style="display:flex;justify-content:space-between"><span>AI 余量</span><b>41.2 万 / 60 万</b></div><div class="bar"><i></i></div>有效期至 2027-10-07</div>
+      <div class="it3 hv">充值</div>
+      <div class="it3">套餐</div>
+      <div class="it3">更新记录<span class="m">1.4.2</span></div>
+      <div class="it3">主题<span class="m">跟随系统</span></div>
+      <div class="it3">推荐好友</div>
+      <div class="it3">管理后台<svg class="i s" style="margin-left:auto;color:var(--faint)"><use href="#o-ext"/></svg></div>
+      <hr><div class="it3">退出登录</div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑩ 售后与工单 -->
+<div class="lbl">⑩ 售后与工单</div>
+<div class="win" data-rail="af">
+  <div class="tb"></div><div class="rail"></div>
+  <div class="layer af">
+    <div class="af-l">
+      <div class="title"><h2>售后</h2><div class="ftabs" style="margin-left:8px"><span class="on">售后<em>12</em></span><span>工单<em>5</em></span><span>留言<em>3</em></span></div>
+        <div class="r"><span class="tag ok no-i">监控中 · 5 家</span><button class="btn sec sm">自动处理规则</button></div></div>
+      <div class="af-f"><span class="seg"><span class="on">待处理</span><span>仅退款</span><span>退货退款</span><span>补发</span><span>已处理</span></span></div>
+      <div class="ar hd"><span></span><span>商品 / 买家</span><span>类型</span><span>剩余时间</span><span>小易</span></div>
+      <div class="ar on"><img src="assets/p2.webp" alt=""><div><b>哑光 TPU 车衣 全车</b><div class="sub">王女士 · 示例汽车用品店 · 膜贴完有气泡</div></div><span class="tag money"><img src="../v5/assets/st-money.webp" alt="">仅退款 ¥189</span><span class="dl red">5 时 12 分</span><span class="ai">已安抚</span></div>
+      <div class="ar"><img src="assets/p4.webp" alt=""><div><b>贴膜刮板工具套装</b><div class="sub">周同学 · 示例车衣旗舰店 · 刮板断了</div></div><span class="tag no-i">补发</span><span class="dl">21 时 40 分</span><span class="ai">已安抚</span></div>
+      <div class="ar"><img src="assets/p1.webp" alt=""><div><b>TPU 隐形车衣 全车 8.5mil</b><div class="sub">陈女士 · 示例改色膜店 · 物流太慢</div></div><span class="tag angry"><img src="../v5/assets/st-angry.webp" alt="">退货退款 ¥2,680</span><span class="dl">1 天 3 时</span><span class="ai">已安抚</span></div>
+      <div class="ar"><img src="assets/p3.webp" alt=""><div><b>大灯膜 熏黑款</b><div class="sub">郑大爷 · 示例车衣旗舰店 · 颜色不对</div></div><span class="tag no-i">换货</span><span class="dl">2 天</span><span class="ai">待你看</span></div>
+      <div class="ar"><img src="assets/p5.webp" alt=""><div><b>车衣专用清洗剂</b><div class="sub">赵女士 · 示例汽车用品店 · 漏液</div></div><span class="tag money"><img src="../v5/assets/st-money.webp" alt="">仅退款 ¥39</span><span class="dl">2 天 6 时</span><span class="ai">已安抚</span></div>
+      <div class="ar"><img src="assets/p6.webp" alt=""><div><b>改色膜 星空灰 整车</b><div class="sub">刘同学 · 示例改色膜店 · 未收到货</div></div><span class="tag money"><img src="../v5/assets/st-money.webp" alt="">仅退款 ¥1,980</span><span class="dl">2 天 9 时</span><span class="ai">已安抚</span></div>
+    </div>
+    <div class="af-r">
+      <div class="buyer"><img src="assets/a1.webp" alt=""><div><b>王女士</b><span>示例汽车用品店 · 订单 6928…4417</span></div></div>
+      <div class="evid"><div><img src="assets/p2.webp" alt=""><span>买家图 1</span></div><div><img src="assets/p1.webp" alt=""><span>买家图 2</span></div></div>
+      <div style="display:flex;gap:6px"><span class="tag ok no-i">识别：气泡</span><span class="tag no-i">无破损</span><span class="tag no-i">已签收 3 天</span></div>
+      <div class="judge"><b>小易判断</b>施工气泡，可补发刮板并发施工视频，不建议直接退款。</div>
+      <div class="kv"><span>退款金额</span>¥189<span>平台截止</span>12-11 20:05<span>已发安抚</span>「亲，气泡用刮板从中间往外推就能排出…」</div>
+      <div class="acts" style="margin-top:auto"><button class="btn pri">去抖店处理</button><button class="btn sec">发处理方案</button><button class="btn sub">建工单</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑪ 知识 -->
+<div class="lbl">⑪ 知识</div>
+<div class="win" data-rail="kb">
+  <div class="tb"></div><div class="rail"></div>
+  <div class="layer kb">
+    <div class="kb-l">
+      <div class="title"><h2>知识</h2><span class="sel"><img src="assets/pdd.png" alt="">示例车衣旗舰店<svg class="i s"><use href="#o-down"/></svg></span>
+        <div class="r"><button class="btn sec sm"><svg class="i s"><use href="#o-refresh"/></svg>同步商品</button><button class="btn pri sm"><svg class="i s"><use href="#o-upload"/></svg>导入</button></div></div>
+      <div class="af-f"><div class="ftabs"><span>商品词库<em>238</em></span><span class="on">智能词库<em>46</em></span><span>账号词库<em>20</em></span></div>
+        <div class="r"><div class="field" style="height:30px;width:220px;font-size:12.5px;border-radius:6px"><svg class="i s"><use href="#o-search"/></svg><span class="ph">搜索问题或回复</span></div></div></div>
+      <div class="kr hd"><span>问题 / 回复</span><span>来源</span><span style="text-align:right">命中</span><span></span></div>
+      <div class="kr"><div><div class="q">今天下单什么时候发</div><div class="a">下午 4 点前下单当天发，之后第二天发，默认中通。</div></div><span class="tag no-i">学自你的回复</span><span class="hit">212</span><span class="sw sm on"></span></div>
+      <div class="kr"><div><div class="q">能开发票吗</div><div class="a">可以开电子普票，确认收货后在订单页申请，3 个工作日内开好。</div></div><span class="tag no-i">试答时修改</span><span class="hit">41</span><span class="sw sm on"></span></div>
+      <div class="kr"><div><div class="q">贴膜要去哪贴，包施工吗</div><div class="a">全国 380 家合作施工店，下单后告诉我城市，帮您约最近的一家。</div></div><span class="tag no-i">学自你的回复</span><span class="hit">37</span><span class="sw sm on"></span></div>
+      <div class="kr"><div><div class="q">气泡怎么处理</div><div class="a">用刮板从中间往外推，48 小时内小气泡会自己消，大气泡发视频给我看看。</div></div><span class="tag no-i">学自你的回复</span><span class="hit">29</span><span class="sw sm on"></span></div>
+      <div class="kr"><div><div class="q">偏远地区能发顺丰吗</div><div class="a">可以，需要补 15 元运费差价。</div></div><span class="tag no-i">学自你的回复</span><span class="hit">18</span><span class="sw sm on"></span></div>
+      <div class="kr"><div><div class="q">白车贴哑光会显脏吗</div><div class="a">哑光膜有疏水涂层，日常灰尘清水一冲就掉。</div></div><span class="tag no-i">试答时确认</span><span class="hit">29</span><span class="sw sm"></span></div>
+    </div>
+    <div class="kb-r">
+      <div><div class="h-sec">待确认<span class="cnt">2</span></div>
+        <div class="learn"><div class="q">Model Y 2025 款能贴吗</div><div class="a">能贴，2025 款已出新版型，前杠单独一片，下单备注车型。</div><div class="acts"><button class="btn pri sm">采纳</button><button class="btn sec sm">修改</button><button class="btn sub sm">忽略</button></div></div>
+        <div class="learn"><div class="q">能开专票吗</div><div class="a">可以开增值税专票，需要提供公司名称和税号。</div><div class="acts"><button class="btn pri sm">采纳</button><button class="btn sec sm">修改</button><button class="btn sub sm">忽略</button></div></div></div>
+      <div><div class="h-sec">学习额度</div>
+        <div class="quota-row" style="margin-bottom:12px">商品学习<span>238 / 不限</span><i><b style="width:12%"></b></i></div>
+        <div class="quota-row">详情页学习<span>211 / 不限</span><i><b style="width:10%"></b></i></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑫ 生意管家 -->
+<div class="lbl">⑫ 生意管家 · 首页</div>
+<div class="win" data-rail="bm">
+  <div class="tb"></div><div class="rail"></div>
+  <div class="layer bm">
+    <h1>生意管家</h1>
+    <p class="sub">数字员工 7×24 帮你看店、找机会、做执行</p>
+    <div class="ask focus">
+      <div class="ph">描述任务，@ 选择文件，/ 使用技能或连接器</div>
+      <div class="bar2"><button class="ib"><svg class="i"><use href="#o-plus"/></svg></button><button class="btn sub"><img src="assets/yike-mark.svg" alt="">生意管家<svg class="i s"><use href="#o-down"/></svg></button><button class="btn sub"><svg class="i s"><use href="#o-spark"/></svg>技能</button><button class="btn sub"><svg class="i s"><use href="#o-plug"/></svg>连接器</button><button class="btn sub"><img src="assets/pdd.png" alt="" style="border-radius:3px">示例车衣旗舰店<svg class="i s"><use href="#o-down"/></svg></button><span class="sp"></span><button class="send"><svg class="i"><use href="#o-send"/></svg></button></div>
+    </div>
+    <div class="bm-sec">
+      <div class="h-sec">数字员工<span class="hint">13 位</span><span class="r"><button class="btn link">全部</button></span></div>
+      <div class="emps">
+        <div class="emp-g"><b>研究</b><div class="emp"><code>01</code>需求分析</div><div class="emp"><code>02</code>竞品对比</div><div class="emp"><code>03</code>决策因素</div><div class="emp"><code>04</code>目标客群</div></div>
+        <div class="emp-g"><b>卖点</b><div class="emp"><code>05</code>卖点方案</div><div class="emp"><code>06</code>标题文案</div><div class="emp"><code>07</code>页面方案</div></div>
+        <div class="emp-g"><b>测品</b><div class="emp"><code>08</code>素材要求</div><div class="emp"><code>09</code>测试方案</div><div class="emp"><code>10</code>效果分析</div></div>
+        <div class="emp-g"><b>经营</b><div class="emp"><code>11</code>调整建议</div><div class="emp"><code>12</code>活动方案</div><div class="emp"><code>13</code>风险巡检</div></div>
+      </div>
+    </div>
+    <div class="bm-sec" style="margin-top:22px">
+      <div class="h-sec">技能<span class="hint">已启用 33</span><span class="r ftabs"><span class="on">通用</span><span>汽车用品</span><span>美妆</span><span>服饰</span><span>食品</span></span></div>
+      <div class="skl"><img src="assets/ic-chart.webp" alt=""><b>实时投放监控</b><button class="btn sec sm">使用</button><p>花费暴涨、ROI 骤降时预警</p></div>
+      <div class="skl"><img src="assets/ic-goods.webp" alt=""><b>一品多链</b><button class="btn sec sm">使用</button><p>同一商品按不同卖点生成多条链接与主图</p></div>
+      <div class="skl"><img src="assets/ic-bell.webp" alt=""><b>店铺风险巡检</b><span class="tag ok no-i" style="grid-row:1/3">每天 9:00</span><p>退款率、库存、主图、竞品降价</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑬ 生意管家 · 任务 -->
+<div class="lbl">⑬ 生意管家 · 任务结果（涉及定价需审批）</div>
+<div class="win" data-rail="bm">
+  <div class="tb"></div><div class="rail"></div>
+  <div class="layer bmt">
+    <div class="hist">
+      <button class="btn sec"><svg class="i s"><use href="#o-plus"/></svg>新任务</button>
+      <div class="h">今天</div>
+      <div class="t2 on">店铺风险巡检 · 示例车衣旗舰店</div>
+      <div class="t2">关键词布局优化</div>
+      <div class="h">本周</div>
+      <div class="t2">Model Y 新版型卖点方案</div>
+      <div class="t2">双 12 活动到手价核对</div>
+      <div class="t2">一品多链 · 哑光车衣</div>
+    </div>
+    <div class="thread">
+      <div class="u-msg"><div>巡检示例车衣旗舰店，今天先处理什么？</div></div>
+      <div class="steps2"><img src="assets/yike-mark.svg" alt="" style="width:20px;height:20px"><span>调用</span><span class="tag no-i">店铺风险巡检</span><span class="tag no-i">退款分析</span><span class="tag no-i">库存扫描</span><span>· 用时 41 秒</span></div>
+      <div class="rep"><h3>核心指标</h3>
+        <table class="mt"><tr><th>指标</th><th>本店</th><th>同行优秀</th><th>本店较上周</th><th>同行较上周</th></tr>
+          <tr><td>退款率</td><td class="bad">18.3%</td><td>2.1%</td><td class="bad">+6.2%</td><td>-0.3%</td></tr>
+          <tr><td>支付金额</td><td>¥12,970</td><td>¥14,229</td><td class="good">+8.4%</td><td>+5.1%</td></tr>
+          <tr><td>支付转化率</td><td>3.2%</td><td>4.6%</td><td>-0.4%</td><td>+0.2%</td></tr>
+          <tr><td>访客数</td><td>4,052</td><td>3,880</td><td class="good">+12%</td><td>+3%</td></tr></table></div>
+      <div class="rep"><h3>先处理这些</h3>
+        <table class="pri-t">
+          <tr><td><span class="lv p0">P0</span></td><td>排查退款异常</td><td>3 款商品退款率超 40%，集中在「气泡」「版型不符」</td><td><button class="btn sec sm">去处理</button></td></tr>
+          <tr><td><span class="lv p0">P0</span></td><td>补库存</td><td>12 个 SKU 低库存，4 个缺货</td><td><button class="btn sec sm">去处理</button></td></tr>
+          <tr><td><span class="lv p1">P1</span></td><td>优化主图</td><td>5 款主图点击率低于同行一半</td><td><button class="btn sec sm">生成</button></td></tr></table></div>
+      <div class="approve"><img src="../v5/assets/st-money.webp" alt=""><div class="t">竞品降价 3 款，建议跟降 3%<span>涉及定价，需要你批准</span></div><button class="btn pri sm">批准</button><button class="btn sec sm">驳回</button></div>
+      <div class="file"><span class="ic">HTML</span><div><b>店铺风险巡检报告.html</b><span>107.5 KB</span></div><button class="btn sub sm">打开</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑭ 数据 -->
+<div class="lbl">⑭ 数据</div>
+<div class="win" data-rail="data">
+  <div class="tb"></div><div class="rail"></div>
+  <div class="layer" style="display:flex;flex-direction:column">
+    <div class="title"><h2>数据</h2><span class="seg"><span class="on">今天</span><span>7 天</span><span>30 天</span></span><div class="r"><span class="sel"><span class="stack"><img src="assets/pdd.png" alt=""><img src="assets/douyin.png" alt=""></span>全部店铺<svg class="i s"><use href="#o-down"/></svg></span><button class="btn sec sm">导出</button></div></div>
+    <div class="dash">
+      <div class="kpis">
+        <div><b>1,284</b><span>接待</span><em class="up">+12%</em></div>
+        <div><b>96<small>%</small></b><span>自动解决</span><em class="up">+2%</em></div>
+        <div><b>98.2<small>%</small></b><span>回复准确率</span></div>
+        <div><b>6<small>s</small></b><span>平均响应</span></div>
+        <div><b>53</b><span>转人工</span><em class="dn">+9</em></div>
+        <div><b>23<small>%</small></b><span>询单转化</span><em class="up">+3%</em></div>
+      </div>
+      <div><div class="h-sec">时段接待<span class="r legend"><span><i style="background:var(--accent)"></i>小易</span><span><i style="background:#F0A12E"></i>人工</span></span></div><div class="stack-bars" id="sb"></div><div class="bars-x"><span>0:00</span><span>12:00</span><span>24:00</span></div></div>
+      <div><div class="h-sec">买家在问</div>
+        <div class="tp-g" style="margin-top:0;gap:14px 36px">
+          <div class="tp"><span>发货时间</span><i><b style="width:100%"></b></i><em>412</em></div>
+          <div class="tp"><span>车型适配</span><i><b style="width:70%"></b></i><em>288</em></div>
+          <div class="tp"><span>质保</span><i><b style="width:40%"></b></i><em>164</em></div>
+          <div class="tp"><span>发票</span><i><b style="width:23%"></b></i><em>96</em></div>
+          <div class="tp"><span>施工店</span><i><b style="width:20%"></b></i><em>83</em></div>
+          <div class="tp"><span>其他</span><i><b style="width:46%"></b></i><em>188</em></div>
+        </div></div>
+      <div><div class="h-sec">店铺</div>
+        <table class="st-t"><tr><th>店铺</th><th>接待</th><th>自动解决</th><th>转人工</th><th>掉线</th></tr>
+          <tr><td><img src="assets/pdd.png" alt="">示例车衣旗舰店</td><td>512</td><td>95%</td><td>24</td><td>0</td></tr>
+          <tr><td><img src="assets/douyin.png" alt="">示例汽车用品店</td><td>398</td><td>97%</td><td>12</td><td>0</td></tr>
+          <tr><td><img src="assets/douyin.png" alt="">示例改色膜店</td><td>221</td><td>96%</td><td>9</td><td>1</td></tr>
+          <tr><td><img src="assets/pdd.png" alt="">示例贴膜工具店</td><td>153</td><td>94%</td><td>8</td><td>2</td></tr></table></div>
+      <div><div class="h-sec">客服与质检<span class="r tag angry no-i">风险会话 3</span></div>
+        <table class="st-t"><tr><th>客服</th><th>状态</th><th>人工接待</th><th>平均响应</th><th>服务分</th></tr>
+          <tr><td>小美</td><td>在线</td><td>31</td><td>42s</td><td>96</td></tr>
+          <tr><td>小白</td><td>小休</td><td>14</td><td>1m 05s</td><td>91</td></tr>
+          <tr><td>项目维护者</td><td>在线</td><td>8</td><td>38s</td><td>98</td></tr></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑮ 套餐 -->
+<div class="lbl">⑮ 套餐与余量（价格为示意）</div>
+<div class="win" data-rail="set">
+  <div class="tb"></div><div class="rail"></div>
+  <div class="layer" style="display:flex;flex-direction:column">
+    <div class="title"><h2>套餐与余量</h2></div>
+    <div class="plan-top">
+      <div class="cur"><b>企业版</b><span>有效期至 2027-10-07</span></div>
+      <div class="use"><div><span>AI 次数</span><span>41.2 万 / 60 万</span></div><div class="bar"><i></i></div><div><span>生意管家积分</span><span>8,400 / 12,000</span></div></div>
+      <div class="r"><button class="btn sec">加购次数</button><button class="btn pri">续费</button></div>
+    </div>
+    <table class="plans">
+      <thead><tr><th></th>
+        <th><b>轻享版</b><div class="p">¥368<small>/月</small></div><button class="btn sec sm">选择</button></th>
+        <th><b>专业版</b><div class="p">¥3,790<small>/年</small></div><button class="btn sec sm">选择</button></th>
+        <th class="curcol"><b>企业版</b><div class="p">¥8,990<small>/年</small></div><button class="btn sec sm dis">当前</button></th>
+        <th><b>尊享版</b><div class="p">¥14,990<small>/年</small></div><button class="btn pri sm">升级</button></th>
+        <th><b>定制版</b><div class="p">¥39,990<small>/年</small></div><button class="btn sec sm">联系我们</button></th></tr></thead>
+      <tr><td>AI 次数</td><td>6,000</td><td>19 万</td><td class="curcol">60 万</td><td>120 万</td><td>400 万</td></tr>
+      <tr><td>店铺数量</td><td>8</td><td>不限</td><td class="curcol">不限</td><td>不限</td><td>不限</td></tr>
+      <tr><td>电脑登录</td><td>1 台</td><td>5 台</td><td class="curcol">不限</td><td>不限</td><td>不限</td></tr>
+      <tr><td>商品 / 详情页学习</td><td>1,000</td><td>1 万</td><td class="curcol">不限</td><td>不限</td><td>不限</td></tr>
+      <tr><td>子账号</td><td class="no">—</td><td>5</td><td class="curcol">30</td><td>200</td><td>不限</td></tr>
+      <tr><td>图片识别</td><td class="no">—</td><td><svg class="i"><use href="#o-check"/></svg></td><td class="curcol"><svg class="i"><use href="#o-check"/></svg></td><td><svg class="i"><use href="#o-check"/></svg></td><td><svg class="i"><use href="#o-check"/></svg></td></tr>
+      <tr><td>仅退款拦截 · 售后监控</td><td><svg class="i"><use href="#o-check"/></svg></td><td><svg class="i"><use href="#o-check"/></svg></td><td class="curcol"><svg class="i"><use href="#o-check"/></svg></td><td><svg class="i"><use href="#o-check"/></svg></td><td><svg class="i"><use href="#o-check"/></svg></td></tr>
+      <tr><td>生意管家积分</td><td class="no">—</td><td>3,000</td><td class="curcol">12,000</td><td>50,000</td><td>不限</td></tr>
+      <tr><td>掉线提醒 · 自动登录</td><td><svg class="i"><use href="#o-check"/></svg></td><td><svg class="i"><use href="#o-check"/></svg></td><td class="curcol"><svg class="i"><use href="#o-check"/></svg></td><td><svg class="i"><use href="#o-check"/></svg></td><td><svg class="i"><use href="#o-check"/></svg></td></tr>
+      <tr><td>专员配置 · 驻场</td><td>1V1</td><td>1V1</td><td class="curcol">驻场</td><td>驻场</td><td>驻场</td></tr>
+    </table>
+    <div class="ref" style="margin-top:auto"><img src="assets/ic-credit.webp" alt="" style="width:22px;height:22px">推荐好友，双方各得 1 万次<code>YK8A2F</code><button class="btn sec sm r">复制邀请信息</button></div>
+  </div>
+</div>
+
+<script>
+const T=id=>document.getElementById(id).content;
+document.querySelectorAll('.win').forEach(w=>{
+  w.querySelector('.tb').append(T('tpl-tb').cloneNode(true));
+  const r=w.querySelector('.rail');r.append(T('tpl-rail').cloneNode(true));
+  r.querySelector(`[data-k="${w.dataset.rail}"]`)?.classList.add('on');
+});
+const a=[20,16,10,6,4,5,12,34,46,55,66,80,84,62,74,70,66,58,52,60,64,50,36,26],h=[0,0,0,0,0,0,1,3,5,6,7,8,7,6,8,6,5,4,3,2,1,1,0,0];
+const sb=document.getElementById('sb');
+a.forEach((v,i)=>{const d=document.createElement('div');d.innerHTML=`<i class="a" style="height:${v}px"></i><i class="h" style="height:${h[i]*2}px"></i>`;sb.append(d)});
+</script>
+</body>
+</html>

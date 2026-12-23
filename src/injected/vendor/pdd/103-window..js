@@ -1,0 +1,7 @@
+/*
+ * vendor: 来自智客AI v3.0.75 的注入脚本（逆向提取，仅内部研究用）
+ * 原始片段: 103-window..js (1170 字符)
+ * 分组: pdd
+ * 由 scripts/vendorize.js 自动导入，请勿手工修改。
+ */
+(function(){var q=window.__zkPddPositionQueue;if(!q||q.__preserveTabPatch)return;q.__preserveTabPatch=true;function T(v){return v===undefined||v===null?'':String(v);}function getRoot(){var e=document.querySelector('#app'),r=e&&e.__vue__;if(r)return r;var a=document.querySelectorAll('*');for(var i=0;i<a.length;i++){if(a[i].__vue__)return a[i].__vue__;}return null;}function findVm(vm,seen){if(!vm||seen.has(vm))return null;seen.add(vm);try{if(typeof vm.handleSelectChatByUid==='function')return vm;}catch(e){}var c=vm.$children||[];for(var i=0;i<c.length;i++){var x=findVm(c[i],seen);if(x)return x;}return null;}q.switchChat=function(uid,chatTypeId){try{var root=getRoot();if(!root)return {ok:false,reason:'root_missing'};var chatVm=findVm(root,new Set());if(!chatVm)return {ok:false,reason:'chat_vm_missing'};uid=T(uid);if(!uid)return {ok:false,reason:'uid_missing'};var before=T(chatVm.tab),result=chatVm.handleSelectChatByUid(uid,Number(chatTypeId)||1);return {ok:true,uid:uid,chatTypeId:Number(chatTypeId)||1,tabBefore:before,tabAfter:T(chatVm.tab),result:result===undefined||result===null?'':T(result)};}catch(e){return {ok:false,reason:T(e&&e.message||e)};}};})()

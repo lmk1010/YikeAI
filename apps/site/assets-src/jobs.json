@@ -1,0 +1,38 @@
+[
+ {
+  "id": "hero-desk",
+  "model": "gpt-image-2.6-flare",
+  "size": "1536x1024",
+  "prompt": "Editorial commercial photograph, late evening, of a small online-shop owner's packing and customer-service desk. On a dark walnut desk: neatly stacked kraft cardboard parcels with blank white shipping labels, a roll of clear packing tape, a ceramic mug, a slim black keyboard edge at the right border. Lighting: one warm desk lamp from the right, the rest of the room in deep navy shadow (color #16243A to #233C61). The left 55% of the frame is calm, dark, nearly empty navy wall with soft gradient falloff, reserved for headline text. Shallow depth of field, 35mm, realistic, subtle film grain. No people, no faces, no screens showing content, no readable text, no logos, no brand marks."
+ },
+ {
+  "id": "aftersale-box",
+  "model": "gpt-image-2.6-flare",
+  "size": "1536x1024",
+  "prompt": "Realistic top-down product photograph on a pale cool-grey table (#E9EDF3): an opened kraft shipping carton with crumpled packing paper, beside it one light pine-wood shelf board, a small zip bag of metal screws, and a folded white return slip with no writing. Soft diffuse daylight from the top-left, gentle natural shadows. Objects occupy the left 45% of the frame; the right side is clean empty table surface. Muted palette with one navy (#233C61) roll of tape as accent. No text, no logos, no hands, no people."
+ },
+ {
+  "id": "night-warehouse",
+  "model": "gpt-image-2.6-flare",
+  "size": "1536x1024",
+  "prompt": "Realistic photograph of a small e-commerce stockroom at night: metal shelving racks with neatly labeled kraft parcels and plastic bins receding into the distance, lights mostly off, a few cool white LED strips, deep navy blue ambience (#14223A), very low contrast, soft bokeh, lots of dark negative space in the upper half. Calm and orderly. No people, no readable text, no logos."
+ },
+ {
+  "id": "icons-a",
+  "model": "gpt-image-2.6-flare",
+  "size": "1024x1024",
+  "prompt": "A 3x3 grid sheet of nine separate product feature icons for a B2B SaaS website, in the polished soft-3D style of modern Chinese enterprise software sites (like Feishu or DingTalk feature icons): rounded chunky shapes, smooth matte-glossy plastic material, gentle gradients, soft inner highlights, slight isometric 3/4 view. Strict palette: deep navy #233C61, bright blue #3D6FE0, light blue #A9C4F5, mint green #8DD9C5, with small accents of warm amber #F2B84B only where noted. Object interiors must not be pure white (use #EEF3FB at lightest). Pure flat white background #FFFFFF, no drop shadows on the background, no ground shadow, no text, no letters, no numbers, no logos. Each icon centered in its own cell with generous empty margin (icon occupies about 55% of the cell), all nine icons the same visual size and same lighting from the top-left. Cells, left to right, top to bottom: (1) a shopping product box with a price tag; (2) a receipt/order slip with a small truck; (3) an open book with a bookmark (knowledge base); (4) a photo frame with a magnifying lens over it (image recognition); (5) a customer-service headset; (6) a notification bell with an amber dot; (7) a shield with a check mark; (8) a paper plane with a small check badge (delivered); (9) a chat speech bubble with a small wave hand shape (welcome message)."
+ },
+ {
+  "id": "icons-b",
+  "model": "gpt-image-2.6-flare",
+  "size": "1024x1024",
+  "prompt": "A 3x3 grid sheet of nine separate product feature icons for a B2B SaaS website, in the polished soft-3D style of modern Chinese enterprise software sites (like Feishu or DingTalk feature icons): rounded chunky shapes, smooth matte-glossy plastic material, gentle gradients, soft inner highlights, slight isometric 3/4 view. Strict palette: deep navy #233C61, bright blue #3D6FE0, light blue #A9C4F5, mint green #8DD9C5, with small accents of warm amber #F2B84B only where noted. Object interiors must not be pure white (use #EEF3FB at lightest). Pure flat white background #FFFFFF, no drop shadows on the background, no ground shadow, no text, no letters, no numbers, no logos. Each icon centered in its own cell with generous empty margin (icon occupies about 55% of the cell), all nine icons the same visual size and same lighting from the top-left. Cells, left to right, top to bottom: (1) a return parcel box with a circular arrow; (2) a clipboard with checklist (work ticket); (3) a rising bar chart on a small base; (4) a person ID card (account); (5) a semicircle gauge meter (quota); (6) a document with a magnifying glass (audit log); (7) a small storefront with awning, stacked two stores (multiple shops); (8) a raised hand palm with a pause symbol (yield to human); (9) a circular refresh arrow around a chat bubble."
+ },
+ {
+  "id": "brush-underline",
+  "model": "gpt-image-2.6-flare",
+  "size": "1536x1024",
+  "prompt": "A single confident hand-drawn brush marker stroke used as an underline, drawn quickly left to right with a slight upward swoosh and a small loop-back flick at the end, like a designer underlining a word on a whiteboard. Solid saturated azure blue (#2E9BF0) ink with natural dry-brush texture at the ends. Exactly one stroke, horizontal, occupying the middle band of the canvas, long and thin (about 8:1 length to height). Pure flat white background (#FFFFFF), no paper texture, no shadow, no other marks, no text."
+ }
+]

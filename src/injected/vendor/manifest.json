@@ -1,0 +1,655 @@
+{
+  "generatedAt": "2026-12-09T08:33:30.624Z",
+  "source": "~/AI/Project/text/zhike-rea/evidence/js",
+  "groups": {
+    "pdd": [
+      {
+        "file": "040-script.js",
+        "origin": "040-script.js",
+        "chars": 1517
+      },
+      {
+        "file": "041-script.js",
+        "origin": "041-script.js",
+        "chars": 957
+      },
+      {
+        "file": "098-window..js",
+        "origin": "098-window..js",
+        "chars": 1425
+      },
+      {
+        "file": "099-window..js",
+        "origin": "099-window..js",
+        "chars": 1047
+      },
+      {
+        "file": "100-window..js",
+        "origin": "100-window..js",
+        "chars": 1430
+      },
+      {
+        "file": "101-window..js",
+        "origin": "101-window..js",
+        "chars": 1018
+      },
+      {
+        "file": "102-window..js",
+        "origin": "102-window..js",
+        "chars": 3730
+      },
+      {
+        "file": "103-window..js",
+        "origin": "103-window..js",
+        "chars": 1170
+      },
+      {
+        "file": "104-window..js",
+        "origin": "104-window..js",
+        "chars": 3386
+      },
+      {
+        "file": "105-window..js",
+        "origin": "105-window..js",
+        "chars": 5336
+      },
+      {
+        "file": "106-window..js",
+        "origin": "106-window..js",
+        "chars": 1931
+      },
+      {
+        "file": "107-window..js",
+        "origin": "107-window..js",
+        "chars": 486
+      },
+      {
+        "file": "109-window..js",
+        "origin": "109-window..js",
+        "chars": 2308
+      },
+      {
+        "file": "110-window..js",
+        "origin": "110-window..js",
+        "chars": 520
+      },
+      {
+        "file": "111-window..js",
+        "origin": "111-window..js",
+        "chars": 1715
+      },
+      {
+        "file": "112-window..js",
+        "origin": "112-window..js",
+        "chars": 5473
+      },
+      {
+        "file": "117-window..js",
+        "origin": "117-window..js",
+        "chars": 26655
+      },
+      {
+        "file": "118-window..js",
+        "origin": "118-window..js",
+        "chars": 795
+      },
+      {
+        "file": "127-script.js",
+        "origin": "127-script.js",
+        "chars": 21317
+      }
+    ],
+    "douyin": [
+      {
+        "file": "042-script.js",
+        "origin": "042-script.js",
+        "chars": 793
+      },
+      {
+        "file": "043-script.js",
+        "origin": "043-script.js",
+        "chars": 677
+      },
+      {
+        "file": "059-window..js",
+        "origin": "059-window..js",
+        "chars": 3023
+      },
+      {
+        "file": "060-window..js",
+        "origin": "060-window..js",
+        "chars": 6160
+      },
+      {
+        "file": "061-window..js",
+        "origin": "061-window..js",
+        "chars": 2487
+      },
+      {
+        "file": "062-window..js",
+        "origin": "062-window..js",
+        "chars": 5254
+      },
+      {
+        "file": "063-window..js",
+        "origin": "063-window..js",
+        "chars": 2517
+      },
+      {
+        "file": "064-window..js",
+        "origin": "064-window..js",
+        "chars": 2381
+      },
+      {
+        "file": "065-window..js",
+        "origin": "065-window..js",
+        "chars": 1548
+      },
+      {
+        "file": "066-window..js",
+        "origin": "066-window..js",
+        "chars": 1632
+      },
+      {
+        "file": "067-window..js",
+        "origin": "067-window..js",
+        "chars": 4572
+      },
+      {
+        "file": "068-window..js",
+        "origin": "068-window..js",
+        "chars": 880
+      },
+      {
+        "file": "071-window..js",
+        "origin": "071-window..js",
+        "chars": 1232
+      },
+      {
+        "file": "072-window..js",
+        "origin": "072-window..js",
+        "chars": 316
+      },
+      {
+        "file": "079-window..js",
+        "origin": "079-window..js",
+        "chars": 2559
+      },
+      {
+        "file": "080-script.js",
+        "origin": "080-script.js",
+        "chars": 2469
+      },
+      {
+        "file": "081-window..js",
+        "origin": "081-window..js",
+        "chars": 2195
+      },
+      {
+        "file": "092-window..js",
+        "origin": "092-window..js",
+        "chars": 912
+      }
+    ],
+    "xhs": [
+      {
+        "file": "028-qf.js",
+        "origin": "028-qf.js",
+        "chars": 1699
+      },
+      {
+        "file": "029-window..js",
+        "origin": "029-window..js",
+        "chars": 8430
+      },
+      {
+        "file": "033-script.js",
+        "origin": "033-script.js",
+        "chars": 412
+      },
+      {
+        "file": "035-window..js",
+        "origin": "035-window..js",
+        "chars": 2255
+      },
+      {
+        "file": "046-window..js",
+        "origin": "046-window..js",
+        "chars": 2816
+      },
+      {
+        "file": "152-window..js",
+        "origin": "152-window..js",
+        "chars": 2238
+      }
+    ],
+    "kuaishou": [
+      {
+        "file": "045-window..js",
+        "origin": "045-window..js",
+        "chars": 2168
+      },
+      {
+        "file": "052-window..js",
+        "origin": "052-window..js",
+        "chars": 7378
+      },
+      {
+        "file": "135-window..js",
+        "origin": "135-window..js",
+        "chars": 812
+      }
+    ],
+    "taobao": [
+      {
+        "file": "116-window..js",
+        "origin": "116-window..js",
+        "chars": 3029
+      },
+      {
+        "file": "119-window..js",
+        "origin": "119-window..js",
+        "chars": 686
+      }
+    ],
+    "jd": [
+      {
+        "file": "012-window..js",
+        "origin": "012-window..js",
+        "chars": 2904
+      },
+      {
+        "file": "015-window..js",
+        "origin": "015-window..js",
+        "chars": 160
+      }
+    ],
+    "wechat": [
+      {
+        "file": "146-script.js",
+        "origin": "146-script.js",
+        "chars": 1302
+      },
+      {
+        "file": "151-window..js",
+        "origin": "151-window..js",
+        "chars": 5976
+      }
+    ],
+    "common": [
+      {
+        "file": "004-script.js",
+        "origin": "004-script.js",
+        "chars": 813
+      },
+      {
+        "file": "005-window..js",
+        "origin": "005-window..js",
+        "chars": 1622
+      },
+      {
+        "file": "006-script.js",
+        "origin": "006-script.js",
+        "chars": 523
+      },
+      {
+        "file": "007-script.js",
+        "origin": "007-script.js",
+        "chars": 535
+      },
+      {
+        "file": "008-script.js",
+        "origin": "008-script.js",
+        "chars": 773
+      },
+      {
+        "file": "009-script.js",
+        "origin": "009-script.js",
+        "chars": 1078
+      },
+      {
+        "file": "010-script.js",
+        "origin": "010-script.js",
+        "chars": 1749
+      },
+      {
+        "file": "011-script.js",
+        "origin": "011-script.js",
+        "chars": 1112
+      },
+      {
+        "file": "014-window..js",
+        "origin": "014-window..js",
+        "chars": 427
+      },
+      {
+        "file": "016-script.js",
+        "origin": "016-script.js",
+        "chars": 1264
+      },
+      {
+        "file": "017-script.js",
+        "origin": "017-script.js",
+        "chars": 2192
+      },
+      {
+        "file": "018-script.js",
+        "origin": "018-script.js",
+        "chars": 520
+      },
+      {
+        "file": "021-window..js",
+        "origin": "021-window..js",
+        "chars": 659
+      },
+      {
+        "file": "022-window..js",
+        "origin": "022-window..js",
+        "chars": 1192
+      },
+      {
+        "file": "023-window..js",
+        "origin": "023-window..js",
+        "chars": 1325
+      },
+      {
+        "file": "024-script.js",
+        "origin": "024-script.js",
+        "chars": 1026
+      },
+      {
+        "file": "025-script.js",
+        "origin": "025-script.js",
+        "chars": 1134
+      },
+      {
+        "file": "026-script.js",
+        "origin": "026-script.js",
+        "chars": 493
+      },
+      {
+        "file": "030-window..js",
+        "origin": "030-window..js",
+        "chars": 768
+      },
+      {
+        "file": "031-qf.js",
+        "origin": "031-qf.js",
+        "chars": 5452
+      },
+      {
+        "file": "034-script.js",
+        "origin": "034-script.js",
+        "chars": 920
+      },
+      {
+        "file": "036-script.js",
+        "origin": "036-script.js",
+        "chars": 896
+      },
+      {
+        "file": "037-script.js",
+        "origin": "037-script.js",
+        "chars": 1515
+      },
+      {
+        "file": "049-window..js",
+        "origin": "049-window..js",
+        "chars": 2478
+      },
+      {
+        "file": "051-window..js",
+        "origin": "051-window..js",
+        "chars": 6072
+      },
+      {
+        "file": "053-script.js",
+        "origin": "053-script.js",
+        "chars": 1814
+      },
+      {
+        "file": "055-window..js",
+        "origin": "055-window..js",
+        "chars": 3210
+      },
+      {
+        "file": "056-script.js",
+        "origin": "056-script.js",
+        "chars": 902
+      },
+      {
+        "file": "057-script.js",
+        "origin": "057-script.js",
+        "chars": 622
+      },
+      {
+        "file": "058-window..js",
+        "origin": "058-window..js",
+        "chars": 498
+      },
+      {
+        "file": "073-window..js",
+        "origin": "073-window..js",
+        "chars": 3315
+      },
+      {
+        "file": "076-script.js",
+        "origin": "076-script.js",
+        "chars": 3601
+      },
+      {
+        "file": "082-script.js",
+        "origin": "082-script.js",
+        "chars": 2477
+      },
+      {
+        "file": "083-script.js",
+        "origin": "083-script.js",
+        "chars": 2544
+      },
+      {
+        "file": "084-script.js",
+        "origin": "084-script.js",
+        "chars": 421
+      },
+      {
+        "file": "087-script.js",
+        "origin": "087-script.js",
+        "chars": 1930
+      },
+      {
+        "file": "088-script.js",
+        "origin": "088-script.js",
+        "chars": 602
+      },
+      {
+        "file": "089-script.js",
+        "origin": "089-script.js",
+        "chars": 559
+      },
+      {
+        "file": "090-script.js",
+        "origin": "090-script.js",
+        "chars": 1268
+      },
+      {
+        "file": "093-script.js",
+        "origin": "093-script.js",
+        "chars": 412
+      },
+      {
+        "file": "094-script.js",
+        "origin": "094-script.js",
+        "chars": 518
+      },
+      {
+        "file": "095-script.js",
+        "origin": "095-script.js",
+        "chars": 411
+      },
+      {
+        "file": "108-script.js",
+        "origin": "108-script.js",
+        "chars": 828
+      },
+      {
+        "file": "113-script.js",
+        "origin": "113-script.js",
+        "chars": 572
+      },
+      {
+        "file": "114-window..js",
+        "origin": "114-window..js",
+        "chars": 1292
+      },
+      {
+        "file": "115-script.js",
+        "origin": "115-script.js",
+        "chars": 3228
+      },
+      {
+        "file": "120-window..js",
+        "origin": "120-window..js",
+        "chars": 6833
+      },
+      {
+        "file": "121-window..js",
+        "origin": "121-window..js",
+        "chars": 637
+      },
+      {
+        "file": "122-script.js",
+        "origin": "122-script.js",
+        "chars": 430
+      },
+      {
+        "file": "124-script.js",
+        "origin": "124-script.js",
+        "chars": 1070
+      },
+      {
+        "file": "125-script.js",
+        "origin": "125-script.js",
+        "chars": 1061
+      },
+      {
+        "file": "126-script.js",
+        "origin": "126-script.js",
+        "chars": 488
+      },
+      {
+        "file": "130-window..js",
+        "origin": "130-window..js",
+        "chars": 4336
+      },
+      {
+        "file": "131-script.js",
+        "origin": "131-script.js",
+        "chars": 1137
+      },
+      {
+        "file": "132-window..js",
+        "origin": "132-window..js",
+        "chars": 578
+      },
+      {
+        "file": "133-window..js",
+        "origin": "133-window..js",
+        "chars": 1555
+      },
+      {
+        "file": "134-window..js",
+        "origin": "134-window..js",
+        "chars": 483
+      },
+      {
+        "file": "136-window..js",
+        "origin": "136-window..js",
+        "chars": 450
+      },
+      {
+        "file": "137-window..js",
+        "origin": "137-window..js",
+        "chars": 2969
+      },
+      {
+        "file": "138-window..js",
+        "origin": "138-window..js",
+        "chars": 6090
+      },
+      {
+        "file": "139-window..js",
+        "origin": "139-window..js",
+        "chars": 1335
+      },
+      {
+        "file": "140-window..js",
+        "origin": "140-window..js",
+        "chars": 593
+      },
+      {
+        "file": "144-script.js",
+        "origin": "144-script.js",
+        "chars": 822
+      },
+      {
+        "file": "145-window..js",
+        "origin": "145-window..js",
+        "chars": 919
+      },
+      {
+        "file": "147-script.js",
+        "origin": "147-script.js",
+        "chars": 785
+      },
+      {
+        "file": "148-script.js",
+        "origin": "148-script.js",
+        "chars": 554
+      },
+      {
+        "file": "150-script.js",
+        "origin": "150-script.js",
+        "chars": 876
+      },
+      {
+        "file": "153-window..js",
+        "origin": "153-window..js",
+        "chars": 2246
+      },
+      {
+        "file": "154-window..js",
+        "origin": "154-window..js",
+        "chars": 660
+      }
+    ]
+  },
+  "skipped": [
+    {
+      "file": "000-window..js",
+      "reason": "prototype/window 劫持",
+      "chars": 2757
+    },
+    {
+      "file": "038-window..js",
+      "reason": "prototype/window 劫持",
+      "chars": 4379
+    },
+    {
+      "file": "128-window..js",
+      "reason": "prototype/window 劫持",
+      "chars": 528
+    },
+    {
+      "file": "129-window..js",
+      "reason": "prototype/window 劫持",
+      "chars": 1828
+    },
+    {
+      "file": "149-window..js",
+      "reason": "prototype/window 劫持",
+      "chars": 2475
+    }
+  ],
+  "templates": []
+}

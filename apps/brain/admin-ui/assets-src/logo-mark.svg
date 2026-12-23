@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 易客品牌标：靛紫渐变圆角方 + 白色汇流缎带 Y，与登录页玻璃缎带主视觉同构 -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7a68ff"/>
+      <stop offset=".55" stop-color="#5252ff"/>
+      <stop offset="1" stop-color="#3d3dff"/>
+    </linearGradient>
+    <linearGradient id="h" x1="0" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset=".6" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/>
+  <rect width="64" height="64" rx="15" fill="url(#h)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round">
+    <path d="M20 15.5 C20 25.5 25.5 29.5 32 33.5" stroke-opacity=".78"/>
+    <path d="M44 15.5 C44 25.5 38.5 29.5 32 33.5"/>
+    <path d="M32 33.5 L32 48.5"/>
+  </g>
+</svg>

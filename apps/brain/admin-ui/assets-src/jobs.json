@@ -1,0 +1,95 @@
+[
+  {
+    "id": "avatars-1",
+    "model": "gpt-image-2.6-flare",
+    "size": "1024x1024",
+    "prompt": "A 3x3 grid sheet of 9 user avatar illustrations for a commercial SaaS admin dashboard, pure white (#ffffff) background. Style: modern flat vector illustration like the illustrated avatars in premium Figma dashboard templates — clean geometric shapes, smooth curves, soft simple two-tone shading (one shadow tone per color, no gradients, no outlines or very thin same-hue outlines), friendly but professional. Each avatar: head-and-shoulders portrait of one person, front-facing or slight three-quarter turn, centered inside a SOLID FILLED CIRCLE backdrop; the shoulders are cropped exactly by the circle's bottom edge so the whole figure stays inside the circle (circular avatar badge). Each circle uses a different soft color from this palette only: #dbe7f6, #d7efe8, #f4e6d3, #efdfe6, #e4e0f4, #dceee0, #f2e9cf, #dfe9ee, #e6ecf4. The 9 people are e-commerce customer-service and operations staff, diverse in age and gender: 1) young woman with long straight black hair and a slim headset microphone, 2) middle-aged man with short side-parted hair and thin glasses, 3) young man with curly hair and a hoodie, 4) older woman with grey bob haircut and pearl earrings, 5) young woman with high ponytail and cardigan, 6) man with beard and beanie, 7) woman with short pixie cut and round glasses, 8) older man with grey hair and a navy blazer, 9) young woman with bun hairstyle and a headset. Clothing uses muted colors including navy #213d63, mint #8fd6c4, light blue #a9c1ea, warm grey, terracotta, mustard. Skin tones varied and natural. Strict rules: no text, no letters, no numbers, no drop shadows, no glow; do NOT use pure white #ffffff anywhere inside the circles (shirts, eyes whites, highlights must be off-white or tinted); circles must be complete and not cut off by the image edge; generous even white spacing between every circle; all 9 circles the same size, evenly arranged in a 3x3 grid."
+  },
+  {
+    "id": "avatars-2",
+    "model": "gpt-image-2.6-flare",
+    "size": "1024x1024",
+    "inputs": [
+      "raw/avatars-1.png"
+    ],
+    "prompt": "Use the reference image as the exact style guide: same flat vector illustration technique, same line quality, same face construction (eyes, nose, mouth, blush), same soft two-tone shading, same circle size and layout. Create a NEW 3x3 grid sheet of 9 different people, pure white (#ffffff) background, each a head-and-shoulders portrait inside a solid filled circle, shoulders cropped by the circle's bottom edge so the figure stays fully inside the circle. Circle colors, one each, from: #e4e0f4, #dceee0, #f2e9cf, #dfe9ee, #dbe7f6, #efdfe6, #d7efe8, #f4e6d3, #e6ecf4. The 9 people (e-commerce customer service and operations staff, diverse ages and genders): 1) bald older man with a short grey beard and rectangular glasses, mint polo shirt, 2) young man with undercut hairstyle and a slim headset microphone, navy shirt, 3) young woman with two long braids and a light blue sweater, 4) middle-aged woman with wavy shoulder-length auburn hair and a mustard scarf, 5) young man with straight fringe bangs and round black glasses, grey cardigan, 6) woman with short bob and a small hair clip, terracotta blouse, 7) man with buzz cut and stubble, navy zip jacket, 8) middle-aged woman with hair tied back low, small hoop earrings and a lanyard badge strap (no text), 9) young man with wavy medium-length hair and a mint t-shirt with headset around neck. Strict rules: no text, no letters, no numbers, no drop shadows, no glow; do NOT use pure white #ffffff anywhere inside the circles (shirts, eye whites, highlights must be off-white or tinted); circles complete, never cut by the image edge; generous even white spacing between circles; all 9 circles the same size in an even 3x3 grid."
+  },
+  {
+    "id": "empty-states",
+    "model": "gpt-image-2.6-flare",
+    "size": "1536x1024",
+    "inputs": [
+      "raw/avatars-1.png"
+    ],
+    "prompt": "Use the reference image only as a style guide for the drawing technique: the same modern flat vector illustration style, same soft simple two-tone shading, same clean geometric shapes and smooth curves (do not draw people). Create ONE horizontal sheet with THREE separate empty-state spot illustrations for a SaaS admin dashboard, arranged left to right in a single row, evenly spaced with generous pure white (#ffffff) space between and around them. Each illustration sits on a soft pale light-blue-grey (#e6ecf4) rounded blob/ellipse ground shape, compact, minimal, lots of breathing room. Limited palette only: deep navy #213d63 (main), mint #8fd6c4, light blue #a9c1ea, pale blue-grey #dfe6f0 and #c9d5e6, with tiny touches of mint-darker #5fb8a2. 1) LEFT 'no data yet': an empty bar chart card (empty axes, a few faint placeholder bar outlines) leaning on an open empty folder, with a small potted plant with two mint leaves beside it. 2) MIDDLE 'no search results': a large magnifying glass with navy handle tilted over an empty list card whose rows are just blank pale placeholder lines. 3) RIGHT 'all clear, no alerts': a rounded shield in navy with a big mint check mark on it, a small notification bell beside it, a couple of tiny sparkle shapes. Strict rules: no text, no letters, no numbers, no drop shadows, no glow, no gradients; do NOT use pure white #ffffff inside the objects (cards, paper and screens must be tinted off-white like #f3f6fa or pale blue-grey); keep each illustration fully separate and fully inside the image, not cut off by the edges."
+  },
+  {
+    "id": "login-ribbon-day",
+    "model": "gpt-image-2.6-flare",
+    "size": "1536x1024",
+    "prompt": "Photorealistic premium studio photograph, wide 3:2 landscape composition for a software login page. LEFT 55%: abstract sculpture of two flowing cast-glass ribbons (indigo #5252ff + clear fluted crystal) twisting upward on a brushed-aluminum pedestal. RIGHT 45%: empty seamless pale lavender-white (#f6f6fc) backdrop, negative space for UI text. Pale floor with indigo caustics near pedestal. Soft high-key daylight, 85mm f/8. No people/text/logos."
+  },
+  {
+    "id": "login-ribbon-night",
+    "model": "gpt-image-2.6-flare",
+    "size": "1536x1024",
+    "inputs": [
+      "raw/login-ribbon-day.png"
+    ],
+    "prompt": "Relight the exact same scene as night studio: identical sculpture/pedestal/composition; backdrop near-black charcoal #0b0b0f, right 45% empty dark negative space; indigo ribbon glows periwinkle #7c7cff from within, crystal ribbon cool violet rim light; dark floor with faint violet caustics. Low-key moody lighting. No people/text/logos."
+  },
+  {
+    "id": "login-scene-day",
+    "model": "gpt-image-2.6-flare",
+    "size": "1536x1024",
+    "prompt": "Flat vector login scene, palette #5252ff/#8a8aff/#ebeaff/#f8f8fc + tiny #ff7d00; cluster confined to left 55% width & upper 55% height; rest plain #f6f6fc for UI text. AI chat bubble + order card + shield badge + coins/gauge + dashed flows."
+  },
+  {
+    "id": "login-scene-night",
+    "model": "gpt-image-2.6-flare",
+    "size": "1536x1024",
+    "inputs": [
+      "raw/login-scene-day.png"
+    ],
+    "prompt": "Dark-mode recolor of login-scene-day: identical shapes; bg #0b0b0f, blob #1b1b21, indigo→#7c7cff, periwinkle→#a5a5ff, off-white→#26262f with #c9c9d6 lines, dashes #33333e, amber→#ffb057."
+  },
+  {
+    "id": "logo-yike",
+    "model": "gpt-image-2.6-flare",
+    "size": "1024x1024",
+    "prompt": "Flat app icon: indigo #5252ff superellipse tile, two-tone #3d3dff lower-right; off-white chat bubble with indigo four-point spark; tiny amber sparkle top-right."
+  },
+  {
+    "id": "intro-agent",
+    "model": "gpt-image-2.6-flare",
+    "size": "1024x1024",
+    "prompt": "Single flat spot, white bg, no blob: indigo chat bubble with off-white agent head + periwinkle headset, amber sparkle. Used above login heading."
+  },
+  {
+    "id": "login-glass-day",
+    "model": "gpt-image-2.6-flare",
+    "size": "1536x1024",
+    "prompt": "macOS-style frosted+clear glass ribbon sculpture, internal indigo glow #5252ff→#8a8aff, frosted slab pedestal, pale studio backdrop; cluster left 55% width / upper 65% height, rest empty."
+  },
+  {
+    "id": "login-glass-night",
+    "model": "gpt-image-2.6-flare",
+    "size": "1536x1024",
+    "inputs": [
+      "raw/login-glass-day.png"
+    ],
+    "prompt": "Night relight: identical composition; backdrop #0b0b0f, glow #7c7cff→#a5a5ff, violet rim light and caustics."
+  },
+  {
+    "id": "glass-mark",
+    "model": "gpt-image-2.6-sunburst",
+    "size": "1024x1024",
+    "prompt": "Single frosted indigo glass chat bubble with clear-glass four-point spark + tiny amber sparkle, white bg. Used above login heading."
+  },
+  {
+    "id": "glass-icons",
+    "model": "gpt-image-2.6-flare/sunburst",
+    "size": "1536x1024",
+    "prompt": "FAILED twice (504 job timeout). Fallback: CSS frosted-glass icon chips with lucide icons in login-art.css (.access-point .ico)."
+  }
+]

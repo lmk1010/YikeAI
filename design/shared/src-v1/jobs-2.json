@@ -1,0 +1,9 @@
+[
+  {
+    "id": "icons-b",
+    "size": "1024x1024",
+    "model": "gpt-image-2.6-flare",
+    "inputs": ["../raw/icons-a.png"],
+    "prompt": "Make a NEW 3x3 icon sheet in exactly the same soft 3D glossy clay style, lighting, camera angle, size and palette as the reference image (navy #233C61, mint #8DD9C5, sky blue #0099FF, mist blue #9EBAE7, small coral #FF6B5A and amber #FFB547 accents; object interiors never pure white). Do not copy the reference objects. Row 1: a paper receipt / order slip with a folded corner; a small delivery truck; a wallet with a curved return arrow coin (refund). Row 2: a speech bubble with a lightning bolt (quick replies); a price tag hanging on a product box; a notification bell with a small coral dot. Row 3: a glowing mint energy crystal / battery (compute credits); a lightbulb with a tiny graduation cap (self-learning); a person bust wearing a headset (human agent). Each icon centered in its own cell with generous margins, pure flat white background #FFFFFF, no grid lines, no shadows on background, no text."
+  }
+]
